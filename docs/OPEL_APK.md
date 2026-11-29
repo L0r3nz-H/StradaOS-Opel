@@ -518,3 +518,37 @@ API17, vehicle hardware, real media/projection devices, premium-code redemption,
 exhaustive Cards layouts/interactions and the separate screenshot regression
 workflow remain outside the required checks. No Android builds/tools or key
 exports occur on the VPS.
+
+## Completed 2.39.0 and pending 2.40.0 sync — 2026-11-29
+
+[Opel 2.39.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.39.0-preview.1)
+was published from `df505e3471d212fe0a60f32e5ca75f0344a83df2` by successful
+hosted workflow `46153486013`. Build/unit/lint/signature/certificate/metadata checks
+and both full eight-API emulator matrices passed. Actual Opel lint XML had
+74 warnings and one information, no Error/Fatal findings (baseline 67 warnings
+and one information). APK SHA-256:
+`5069b4776b2c6fc76017d26c18b5c6fd3ea774ce07a49961c4908bd60a6baeb5`.
+The immutable tag and published APK/checksum digests match the tested commit and
+preflight assets. Stable Latest remains 2.22.0.
+
+The new candidate merges only stable `v2.40.0`, release ID 461707125, resolved
+commit `c9a21ed5669ecb6df9528498cb1a45b5fe2f1506`, against that Opel main baseline.
+Version `2.40.0-opel`, versionCode 77, adds upstream Sport Cockpit and its
+Cabin/Map/Video transitions. Opel retains its compact layout, fixed palette,
+independent themes/projection choices, Astra fallback, migrations, package/name
+and official-update isolation. New Cockpit references/animations and old map hole
+focus are cleared before either layout builds. The compact clock return and
+standard-only settings wrapper remain; Cockpit's player-side and RPM controls
+are integrated inside the standard controls without duplicating its player choice.
+
+The hosted API30 theme gate additionally checks Sport Cockpit → Opel → restart →
+Sport Cockpit, including the actual Cockpit gauge and preserved settings. Cards,
+gallery, controls, OBD and video regressions remain. Both complete debug UI and
+signed Opel startup matrices, strict lint XML comparison, existing-key signing,
+certificate/metadata gates and publication dependencies remain required. Pages
+stays removed, official release/debug/license jobs remain original-repo-only,
+and official update.json is unchanged. The license workflow only gains upstream's
+updated input description. All candidate hosted validation is pending; no Android
+builds/tools or signing-key exports occur on the VPS. API17, vehicle hardware,
+real projection/decoder behavior, premium redemption, exhaustive Cockpit gestures
+and the separate screenshot regression workflow remain test limits.
