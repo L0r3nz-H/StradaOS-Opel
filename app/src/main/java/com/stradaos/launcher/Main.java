@@ -12410,11 +12410,12 @@ public class Main extends Activity {
             }
             LinearLayout lay = section(body, "Tarjetas");
             // Cockpit exposes its player-side choice in the premium-theme controls.
-            if (!(premiumActive() && Cockpit.ID.equals(prefs.getString("premium_theme", null))))
-            segmented(lay, "Reproductor de música", "Ponlo del lado del conductor para tenerlo a la mano", new String[]{"Izquierda", "Derecha"},
-                playerLeft ? 0 : 1, new IntCb() { public void on(int i) {
-                    prefs.edit().putString("player_side", i == 0 ? "left" : "right").apply(); rebuild();
-                }});
+            if (!(premiumActive() && Cockpit.ID.equals(prefs.getString("premium_theme", null)))) {
+                segmented(lay, "Reproductor de música", "Ponlo del lado del conductor para tenerlo a la mano", new String[]{"Izquierda", "Derecha"},
+                    playerLeft ? 0 : 1, new IntCb() { public void on(int i) {
+                        prefs.edit().putString("player_side", i == 0 ? "left" : "right").apply(); rebuild();
+                    }});
+            }
             toggle(lay, "Tarjeta del reproductor", "Si la ocultas, el mapa gana espacio", showPlayer, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("show_player", i == 1).apply(); rebuild();
             }});
