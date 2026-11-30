@@ -15,10 +15,11 @@ el modo actual; después, Opel recuerda su propia selección.
 
 En **Apariencia** puedes elegir el panel, la velocidad GPS y la barra
 configurable. En **Conexiones** puedes elegir CarPlay o Android Auto.
-La foto del vehículo sustituye al Astra incluido; quitarla restaura el Astra.
+En **Tu vehículo** se configuran el nombre del conductor, el nombre del vehículo,
+la etiqueta y la foto, también cuando el panel principal muestra el mapa.
+El inicio y la miniatura usan esos mismos datos. Sin foto se muestra un espacio
+para añadirla; no se incluye un vehículo ni una marca de fábrica.
 La temperatura es meteorológica, no una lectura del vehículo.
 
 Se compila con las tareas originales (`./gradlew assembleDebug testDebugUnitTest`).
 No cambia el paquete, la firma, las actualizaciones ni la configuración inicial.
-
-Imagen del Astra: foto aportada por el usuario, recortada con Imagegen.

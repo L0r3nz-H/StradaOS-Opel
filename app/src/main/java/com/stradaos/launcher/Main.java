@@ -1930,9 +1930,9 @@ public class Main extends Activity {
         FrameLayout header = new FrameLayout(this);
         header.setBackground(round(0xFFA81922, 12));
         place(board, header, 16, 16, 992 + ex, 64);
-        TextView brand = tv("OPEL · STRADAOS", 24, Color.WHITE, false);
-        brand.setGravity(Gravity.CENTER_VERTICAL);
-        place(header, brand, 16, 0, 384 + ex / 2, 64);
+        greetTv = tv(greetingText(), 18, Color.WHITE, false);
+        greetTv.setGravity(Gravity.CENTER_VERTICAL);
+        place(header, greetTv, 16, 0, 384 + ex / 2, 64);
         timeTv = tv("", 24, Color.WHITE, false);
         timeTv.setGravity(Gravity.CENTER);
         place(header, timeTv, (992 + ex - 142) / 2, 0, 142, 64);
@@ -1962,15 +1962,35 @@ public class Main extends Activity {
             }
             seedLastLocation();
         } else {
-            Bitmap photo = vehiclePhoto();
-            ImageView car = new ImageView(this);
-            car.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            if (photo != null) car.setImageBitmap(photo);
-            else car.setImageBitmap(asset("ic/directions_car.png"));
-            // Centrar el bloque nombre (42) + separación (6) + foto (200)
-            // cuando no hay velocímetro; no reservar una fila vacía debajo.
+            Bitmap photo = CarPhoto.load(this);
+            View car;
+            if (photo != null) {
+                ImageView image = new ImageView(this);
+                image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                image.setImageBitmap(photo);
+                car = image;
+            } else {
+                LinearLayout placeholder = new LinearLayout(this);
+                placeholder.setOrientation(LinearLayout.VERTICAL);
+                placeholder.setGravity(Gravity.CENTER);
+                placeholder.setBackground(round(INNER, 16));
+                ImageView ic = icon("directions_car", 64);
+                ic.setAlpha(0.35f);
+                placeholder.addView(ic, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
+                TextView hint = tv("Toca para poner la foto de tu vehículo", 16, MUTED, false);
+                hint.setSingleLine(false);
+                hint.setMaxLines(2);
+                hint.setGravity(Gravity.CENTER);
+                hint.setPadding((int) (12 * s), (int) (6 * s), (int) (12 * s), 0);
+                placeholder.addView(hint, new LinearLayout.LayoutParams(-1, -2));
+                car = placeholder;
+            }
+            // Nombre, etiqueta opcional y foto comparten un bloque de 248;
+            // sin velocímetro se centra y la etiqueta toma espacio de la foto.
             float vehicleTop = showSpeed ? 16 : (OpelDesign.CARD_HEIGHT - 248) / 2f;
-            place(left, car, 24, vehicleTop + 48, width - 48, 200);
+            String tag = prefs.getString("car_tag", "").trim();
+            float tagHeight = tag.length() > 0 ? 30 : 0;
+            place(left, car, 24, vehicleTop + 48 + tagHeight, width - 48, 200 - tagHeight);
             car.setContentDescription(I18n.t("Foto del vehículo"));
             car.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { photoMenu(); }
@@ -1978,9 +1998,14 @@ public class Main extends Activity {
             car.setOnLongClickListener(new View.OnLongClickListener() {
                 public boolean onLongClick(View v) { photoMenu(); return true; }
             });
-            carTv = tv(prefs.getString("car_name", "Astra J"), 30, TEXT, true);
+            carTv = tv(prefs.getString("car_name", "Mi vehículo"), 30, TEXT, true);
             carTv.setGravity(Gravity.CENTER);
             place(left, carTv, 24, vehicleTop, width - 48, 42);
+            if (tag.length() > 0) {
+                chipTv = tv(tag, 18, SOFT, false);
+                chipTv.setGravity(Gravity.CENTER);
+                place(left, chipTv, 24, vehicleTop + 44, width - 48, 26);
+            }
         }
         if (showSpeed) buildCompactSpeed(left, width);
 
@@ -8280,7 +8305,8 @@ public class Main extends Activity {
 
     private View premiumThumb(String id, boolean portrait, boolean light, boolean sel) {
         if (OpelDesign.ID.equals(id)) {
-            OpelThumb t = new OpelThumb(this, asset("opel_astra_j.png"), light);
+            OpelThumb t = new OpelThumb(this, CarPhoto.load(this), light, greetingText(),
+                    I18n.t(prefs.getString("car_name", "Mi vehículo")), prefs.getString("car_tag", "").trim());
             t.selected = sel;
             return t;
         }
@@ -9511,10 +9537,7 @@ public class Main extends Activity {
         if (b != null) return b;
         try {
             InputStream in = getAssets().open(path);
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            // El recorte de vehículo tiene resolución doble; conservar alpha sin gastar 6 MB.
-            if ("opel_astra_j.png".equals(path)) options.inSampleSize = 2;
-            b = BitmapFactory.decodeStream(in, null, options);
+            b = BitmapFactory.decodeStream(in);
             in.close();
             iconCache.put(path, b);
         } catch (Exception e) {
@@ -9536,7 +9559,11 @@ public class Main extends Activity {
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         timeTv.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(now));
-        if (opelStyle()) { showCompactTemperature(); return; }
+        if (opelStyle()) {
+            greetTv.setText(greetingText());
+            showCompactTemperature();
+            return;
+        }
         if ((cardsClock || ckClock) && !h24) {
             // Premium Cards: la hora llena la tarjeta; «a. m.»/«PM» en pequeño para que quepa (Sport Cockpit: un poco)
             String tt = timeTv.getText().toString();
@@ -10697,13 +10724,6 @@ public class Main extends Activity {
     // ── foto del vehículo ──
 
     private static final int REQ_PHOTO = 41;
-
-    /** La foto guardada siempre sustituye al Astra de serie; no se copia el recurso al archivo del usuario. */
-    private Bitmap vehiclePhoto() {
-        Bitmap custom = CarPhoto.load(this);
-        if (custom != null) return custom;
-        return opelStyle() ? asset("opel_astra_j.png") : null;
-    }
 
     private void photoMenu() {
         final boolean has = CarPhoto.load(this) != null;
@@ -12129,15 +12149,13 @@ public class Main extends Activity {
     // ── categorías ──
 
     private void catVehicle(LinearLayout body) {
-        if (!opelStyle() || !homeMapAvailable()) {
-            LinearLayout c = section(body, "Datos");
-            if (!opelStyle()) row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
-            row(c, "Nombre del vehículo", null, prefs.getString("car_name", "Mi vehículo"), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
-            if (!opelStyle()) row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
-            LinearLayout f = section(body, "Foto");
-            row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", CarPhoto.load(this) != null ? "Configurada" : (opelStyle() ? "Foto predeterminada" : "Sin foto"),
-                new Runnable() { public void run() { photoMenu(); } });
-        }
+        LinearLayout c = section(body, "Datos");
+        row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
+        row(c, "Nombre del vehículo", null, prefs.getString("car_name", "Mi vehículo"), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
+        row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
+        LinearLayout f = section(body, "Foto");
+        row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", CarPhoto.load(this) != null ? "Configurada" : "Sin foto",
+            new Runnable() { public void run() { photoMenu(); } });
         LinearLayout un = section(body, "Unidades");
         String su = prefs.getString("speed_unit", "auto");
         segmented(un, "Velocidad", "Automático: mph en EE. UU. y Reino Unido", new String[]{"Auto", "km/h", "mph"}, "kmh".equals(su) ? 1 : "mph".equals(su) ? 2 : 0,

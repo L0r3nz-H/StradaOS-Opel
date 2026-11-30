@@ -5,23 +5,31 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
 
 /** Landscape preview of the actual two-panel Opel dashboard and its four shortcuts. */
-// Constructed only by the gallery with its shared vehicle bitmap, never XML-inflated.
+// Constructed by the gallery with the configured vehicle data, never XML-inflated.
 @android.annotation.SuppressLint("ViewConstructor")
 final class OpelThumb extends View {
     private final Bitmap vehicle;
     private final boolean light;
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final String greeting, vehicleName, vehicleTag;
+    private final TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rect = new RectF();
     boolean selected;
 
-    OpelThumb(Context context, Bitmap vehicle, boolean light) {
+    OpelThumb(Context context, Bitmap vehicle, boolean light, String greeting, String vehicleName, String vehicleTag) {
         super(context);
         this.vehicle = vehicle;
         this.light = light;
-        setContentDescription("Opel Style · " + I18n.t(light ? "Claro" : "Oscuro"));
+        this.greeting = greeting;
+        this.vehicleName = vehicleName;
+        this.vehicleTag = vehicleTag;
+        setContentDescription("Opel Style · " + I18n.t(light ? "Claro" : "Oscuro") + " · " + vehicleName
+                + (vehicleTag.length() > 0 ? " · " + vehicleTag : "")
+                + " · " + I18n.t(vehicle == null ? "Sin foto" : "Foto del vehículo"));
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
@@ -34,6 +42,10 @@ final class OpelThumb extends View {
         paint.setColor(color);
         rect.set(left, top, right, bottom);
         canvas.drawRoundRect(rect, radius, radius, paint);
+    }
+
+    private void label(Canvas canvas, String text, float x, float y, float width) {
+        canvas.drawText(TextUtils.ellipsize(text, paint, width, TextUtils.TruncateAt.END).toString(), x, y, paint);
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -50,19 +62,32 @@ final class OpelThumb extends View {
         paint.setColor(0xFFFFFFFF);
         paint.setTextSize(25);
         paint.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText("OPEL", 32, 58, paint);
+        label(canvas, greeting, 32, 58, 390);
         paint.setTextAlign(Paint.Align.CENTER);
         canvas.drawText("12:34", 512, 58, paint);
         rounded(canvas, 16, 96, 504, 436, 20, card);
         rounded(canvas, 520, 96, 1008, 436, 20, card);
         paint.setColor(text);
         paint.setTextSize(30);
-        canvas.drawText("Astra J", 260, 162, paint);
+        label(canvas, vehicleName, 260, 162, 440);
+        boolean tagged = vehicleTag.length() > 0;
+        if (tagged) {
+            paint.setColor(muted);
+            paint.setTextSize(22);
+            label(canvas, vehicleTag, 260, 193, 440);
+        }
+        float photoTop = tagged ? 212 : 178, photoHeight = 414 - photoTop;
         if (vehicle != null && !vehicle.isRecycled()) {
-            float scale = Math.min(410f / vehicle.getWidth(), 235f / vehicle.getHeight());
+            float scale = Math.min(410f / vehicle.getWidth(), photoHeight / vehicle.getHeight());
             float width = vehicle.getWidth() * scale, height = vehicle.getHeight() * scale;
-            rect.set(260 - width / 2, 290 - height / 2, 260 + width / 2, 290 + height / 2);
+            float cy = photoTop + photoHeight / 2;
+            rect.set(260 - width / 2, cy - height / 2, 260 + width / 2, cy + height / 2);
             canvas.drawBitmap(vehicle, null, rect, paint);
+        } else {
+            rounded(canvas, 48, photoTop, 472, 414, 14, button);
+            paint.setColor(muted);
+            paint.setTextSize(24);
+            label(canvas, I18n.t("Sin foto"), 260, photoTop + photoHeight / 2 + 8, 400);
         }
         rounded(canvas, 552, 142, 652, 156, 7, muted);
         rounded(canvas, 552, 193, 944, 217, 10, text);
