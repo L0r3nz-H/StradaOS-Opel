@@ -165,6 +165,24 @@ go pref:theme_delay_on=false
 go pref:hw=generic
 adb shell settings delete system car_mode
 go pref:opel_theme=light
+go pref:compact_main_panel=map
+go pref:map_theme=dark
+go inicio
+dump opel-light-dark-map
+go pref:map_theme=light
+dump opel-light-light-map
+go pref:opel_theme=dark
+dump opel-dark-light-map
+python3 - "$OUT" <<'PYMAP'
+from pathlib import Path
+import sys,xml.etree.ElementTree as ET
+p=Path(sys.argv[1])
+for name,color in [('opel-light-dark-map','ffe9edf1'),('opel-light-light-map','ffe9edf1'),('opel-dark-light-map','ff17191d')]:
+ root=ET.parse(p/(name+'.xml')).getroot()
+ assert root.find('node').get('background-color')==color, name+': map mode changed Opel UI palette'
+PYMAP
+go pref:map_theme=same
+go pref:opel_theme=light
 go pref:home_layout=standard
 go pref:design=stradaos
 adb logcat -b crash -d > "$OUT/opel-theme-crashes.txt"

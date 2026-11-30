@@ -552,3 +552,36 @@ updated input description. All candidate hosted validation is pending; no Androi
 builds/tools or signing-key exports occur on the VPS. API17, vehicle hardware,
 real projection/decoder behavior, premium redemption, exhaustive Cockpit gestures
 and the separate screenshot regression workflow remain test limits.
+
+## Completed 2.40.0 and pending 2.41.0 sync — 2026-11-30
+
+[Opel 2.40.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.40.0-preview.1)
+was published from `629562a4c7a710c5b804974f38b22c1015c11c70` by successful
+hosted workflow `46271914236`. All build/unit/lint/signature/certificate/metadata
+checks and both complete eight-API emulator matrices passed. Actual Opel lint XML
+had 81 warnings and one information, no Error/Fatal findings (baseline 74 warnings
+and one information). APK SHA-256:
+`b090243868d33dd195c72f21641d5f8506d90f6014a5d7ccba3908adbb8633e7`.
+The immutable tag and published APK/checksum digests match the tested commit and
+preflight assets. Stable Latest remains 2.22.0.
+
+The new candidate merges only stable `v2.41.0`, release ID 462614273, resolved
+commit `da108819e21c964b26a1bf0ce01175e3a8f3b4e3`, against that Opel main baseline.
+Version `2.41.0-opel`, versionCode 78, includes custom app icons and their backups,
+separate map mode, independent maintenance units, optional playback after boot-app
+launch and fixes to returning home/OBD stack size/offline-map attribution.
+The existing Opel defaults, compact dashboard, migrations, Astra photo fallback,
+projection choice, package/name and null-safe callbacks remain.
+
+Theme observers now consider the active style's UI mode plus the new map mode;
+MAP_LIGHT is computed before the Opel palette return. Per-style delayed UI theme
+state remains isolated. The API30 theme gate additionally checks that switching
+map mode leaves the visible Opel UI palette unchanged. The new About download
+entry points Opel installs to this fork's releases, preserving official-channel
+separation; no Pages deployment is added. Original release/debug/license guards,
+strict lint, both full matrices and all gallery/theme/controls/OBD/video gates remain.
+Official update.json is unchanged. Candidate hosted build/lint/signing/runtime
+results are pending before main integration/publication. No Android tools/builds
+or signing-key exports occur on the VPS. API17, physical vehicle/projection/OBD
+hardware, exhaustive icon editing/backup restoration, map rendering, new boot
+playback behavior and separate screenshot regressions remain test limits.

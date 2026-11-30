@@ -1979,3 +1979,35 @@ Próximos mantenimientos	الصيانات القادمة
 Los mantenimientos van del otro lado.	تنتقل الصيانات إلى الجانب الآخر.
 A un costado o abajo de todo.	على أحد الجانبين أو في الأسفل تمامًا.
 Está oculta en Barra de apps → Diseño de la barra.	الشريط مخفي من تصميم الشريط ← شريط التطبيقات.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	تعديل الأيقونة
+El mismo en los dos temas	نفس الأيقونة في السمتين
+Uno para cada tema	أيقونة لكل سمة
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	اضغط على أيقونة لتغييرها. الأفضل صورة PNG مربعة بخلفية شفافة
+Ícono para los dos temas	أيقونة للسمتين
+Ícono para el tema claro	أيقونة للسمة الفاتحة
+Ícono para el tema oscuro	أيقونة للسمة الداكنة
+Ícono original	الأيقونة الأصلية
+Elige la imagen	اختر الصورة
+Buscando imágenes…	جارٍ البحث عن الصور…
+Abriendo la imagen…	جارٍ فتح الصورة…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	لم أجد صوراً (.png/.jpg). انسخها إلى ذاكرة USB أو إلى مجلد Download.
+No se pudo guardar el ícono	تعذّر حفظ الأيقونة
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	وضع الخريطة
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	منفصل عن سمة الواجهة. تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة
+Igual que la interfaz	مثل الواجهة
+Mapa oscuro desde	خريطة داكنة من
+Mapa claro desde	خريطة فاتحة من
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	وحدة لوحة العدادات، للزيت والصيانة (مثلاً سيارة مستوردة تعرض الأميال)
+Como la velocidad	مثل السرعة
+Reproducir al abrir	التشغيل عند الفتح
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	يطلب من التطبيق بدء التشغيل. تقبله معظم تطبيقات الموسيقى تقريبًا؛ بعض أجهزة الراديو الأصلية لا
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	لم تختر أي صورة: تبقى الأيقونة كما كانت. اضغط على فاتح أو داكن لاختيار صورة
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	احذر من الاحتيال
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS مجاني ولا يُباع. موقع stradaos.com والمواقع المشابهة ليست لنا: لا تدفع ولا تنزّل أي شيء منها. المصادر الرسمية الوحيدة هي:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	إذا أنشأنا موقعًا جديدًا يومًا ما، فسنعلن عنه هنا وفي الأماكن التي روّجنا فيها دائمًا لـ StradaOS.
+Descarga oficial	التنزيل الرسمي
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS مجاني. نزّله فقط من GitHub أو من موقعنا
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS مجاني ولا يُباع. المصادر الرسمية الوحيدة هي GitHub (github.com/lordnordic-debug/StradaOS) وموقعنا:

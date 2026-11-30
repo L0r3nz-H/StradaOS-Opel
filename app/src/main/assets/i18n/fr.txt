@@ -1979,3 +1979,35 @@ Próximos mantenimientos	Prochains entretiens
 Los mantenimientos van del otro lado.	Les entretiens passent de l'autre côté.
 A un costado o abajo de todo.	Sur un côté ou tout en bas.
 Está oculta en Barra de apps → Diseño de la barra.	Elle est masquée dans Barre d'applis → Disposition de la barre.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Modifier l'icône
+El mismo en los dos temas	La même pour les deux thèmes
+Uno para cada tema	Une par thème
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Touchez une icône pour la changer. Idéalement une image PNG carrée à fond transparent
+Ícono para los dos temas	Icône pour les deux thèmes
+Ícono para el tema claro	Icône pour le thème clair
+Ícono para el tema oscuro	Icône pour le thème sombre
+Ícono original	Icône d'origine
+Elige la imagen	Choisissez l'image
+Buscando imágenes…	Recherche d'images…
+Abriendo la imagen…	Ouverture de l'image…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Aucune image trouvée (.png/.jpg). Copiez-les sur la clé USB ou dans Download.
+No se pudo guardar el ícono	Impossible d'enregistrer l'icône
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Mode de la carte
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Séparé du thème de l'interface. Auto : selon l'horaire. Système : suit le mode sombre de l'écran
+Igual que la interfaz	Comme l'interface
+Mapa oscuro desde	Carte sombre à partir de
+Mapa claro desde	Carte claire à partir de
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Celle de votre tableau de bord, pour l'huile et les entretiens (p. ex. une voiture importée qui affiche des miles)
+Como la velocidad	Comme la vitesse
+Reproducir al abrir	Lire à l'ouverture
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Demande à l'appli de lancer la lecture. Presque toutes les applis de musique l'acceptent ; certaines radios d'origine non
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Vous n'avez choisi aucune image : l'icône reste comme avant. Touchez Clair ou Sombre pour en choisir une
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Attention aux arnaques
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS est gratuit et n'est pas à vendre. stradaos.com et les sites similaires ne sont pas à nous : n'y payez rien et n'y téléchargez rien. Les seules sources officielles sont :
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Si un jour il y a un nouveau site, nous l'annoncerons ici et là où nous avons toujours présenté StradaOS.
+Descarga oficial	Téléchargement officiel
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS est gratuit. Téléchargez-le uniquement depuis GitHub ou depuis notre site
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS est gratuit et n'est pas à vendre. Les seules sources officielles sont GitHub (github.com/lordnordic-debug/StradaOS) et notre site :

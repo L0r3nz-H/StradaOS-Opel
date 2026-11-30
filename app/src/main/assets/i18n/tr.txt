@@ -1981,3 +1981,35 @@ Próximos mantenimientos	Yaklaşan bakımlar
 Los mantenimientos van del otro lado.	Bakımlar diğer tarafa geçer.
 A un costado o abajo de todo.	Bir yanda ya da en altta.
 Está oculta en Barra de apps → Diseño de la barra.	Uygulama çubuğu → Çubuk düzeni bölümünde gizli.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Simgeyi düzenle
+El mismo en los dos temas	İki temada aynı
+Uno para cada tema	Her tema için ayrı
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Değiştirmek için bir simgeye dokunun. En iyisi şeffaf arka planlı kare bir PNG görseli
+Ícono para los dos temas	İki tema için simge
+Ícono para el tema claro	Açık tema için simge
+Ícono para el tema oscuro	Koyu tema için simge
+Ícono original	Orijinal simge
+Elige la imagen	Görseli seçin
+Buscando imágenes…	Görseller aranıyor…
+Abriendo la imagen…	Görsel açılıyor…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Görsel bulunamadı (.png/.jpg). Bunları USB belleğe veya Download klasörüne kopyalayın.
+No se pudo guardar el ícono	Simge kaydedilemedi
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Harita modu
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Arayüz temasından ayrı. Otomatik: zamanlamaya göre. Sistem: ekranın koyu modunu izler
+Igual que la interfaz	Arayüzle aynı
+Mapa oscuro desde	Koyu harita başlangıcı
+Mapa claro desde	Açık harita başlangıcı
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Göstergenizin birimi, yağ ve bakımlar için (ör. mil gösteren ithal bir araç)
+Como la velocidad	Hızla aynı
+Reproducir al abrir	Açılınca çal
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Uygulamadan çalmaya başlamasını ister. Neredeyse tüm müzik uygulamaları kabul eder; bazı fabrika radyoları etmez
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Hiç resim seçmediniz: simge olduğu gibi kalır. Seçmek için Açık veya Koyu'ya dokunun
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Dolandırıcılığa dikkat
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS ücretsizdir ve satılmaz. stradaos.com ve benzeri siteler bize ait değildir: oradan hiçbir şey ödemeyin ve indirmeyin. Tek resmi kaynaklar şunlardır:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Bir gün yeni bir site olursa, bunu burada ve StradaOS'u her zaman tanıttığımız yerlerde duyuracağız.
+Descarga oficial	Resmi indirme
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ücretsizdir. Yalnızca GitHub'dan veya web sitemizden indirin
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ücretsizdir ve satılmaz. Tek resmi kaynaklar GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir:
