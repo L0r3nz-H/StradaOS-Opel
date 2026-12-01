@@ -38,6 +38,7 @@ def snapshot(name):
 
 
 def tap_text(text):
+    go("pestana-temas:" + ("1" if text == "Cobalt" else "0"))
     # The live dashboard need not become accessibility-idle: use its debug UI-thread snapshot.
     for attempt in range(8):
         go('ui-snapshot')
@@ -84,6 +85,7 @@ go('pref:opel_theme=light')
 go('pref:accent=-13730510')
 go('tema-premium:cobalto')
 go('vista-temas:h')
+go('pestana-temas:0')
 root = snapshot('01-landscape-gallery')
 thumbs = [n.get('class') for n in root.iter('node') if n.get('class', '').endswith('Thumb')]
 assert thumbs and thumbs[0] == 'com.stradaos.launcher.OpelThumb', thumbs

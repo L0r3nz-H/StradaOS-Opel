@@ -585,3 +585,37 @@ results are pending before main integration/publication. No Android tools/builds
 or signing-key exports occur on the VPS. API17, physical vehicle/projection/OBD
 hardware, exhaustive icon editing/backup restoration, map rendering, new boot
 playback behavior and separate screenshot regressions remain test limits.
+
+## Completed 2.41.0 and pending 2.43.0 sync — 2026-12-01
+
+[Opel 2.41.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.41.0-preview.1)
+was published from `7c31e943b8fa73a20a33495d4c3970dcf8f6075b` by successful
+hosted workflow `46437079038`. Both full emulator matrices, build/unit/lint,
+existing-key signature/certificate and metadata checks passed. Actual Opel lint
+XML had 81 warnings/one information, no Error/Fatal findings, unchanged from the
+baseline. APK SHA-256:
+`bde789ecd614b5041aecf94844fab7899c988a3cbb00025f370c953c0529231e`.
+The immutable tag and published asset digests match the tested commit/preflight
+assets. Stable Latest remains 2.22.0.
+
+The new candidate merges only stable `v2.43.0`, release ID 464170191, resolved
+commit `f95019b835efa2443008d5f317ea1c483d5c0f52`, against that Opel main baseline.
+Version `2.43.0-opel`, versionCode 80, includes released 2.42 grouped settings,
+free/premium gallery tabs, theme-aware controls and right-side Carbono/Cards
+options, plus tilted maps and road labels. Opel remains the first free landscape
+gallery entry. Its compact layout, independent modes/projection, fixed shortcuts,
+migrations, Astra fallback, package/name and official-update separation remain.
+
+Merge resolutions retain Opel-only visibility rules around home/maintenance/dock
+and map controls. New live-map options appear only for an available live Opel map.
+The prior incomplete temporary checkout is untouched; preparation uses a fresh
+isolated worktree. Existing API30 gallery/control assertions now select the actual
+free/premium tabs; no assertions or emulator APIs are removed. All five theme
+transitions, palette/FYT/delay, OBD and video gates remain alongside both complete
+eight-API matrices, strict lint XML comparison, signing/certificate and metadata.
+Pages stays removed, original-repo stable/debug/license guards and all publisher
+dependencies remain; official update.json is unchanged. Candidate checks are
+pending on GitHub runners before main integration/publication. No Android builds,
+tools or keys are installed/exported on the VPS. API17, vehicle hardware, road-name
+provider availability, detailed tilted-map rendering, exhaustive reorganized
+settings interactions and separate screenshot regressions remain test limits.

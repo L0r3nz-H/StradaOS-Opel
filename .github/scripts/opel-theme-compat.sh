@@ -71,7 +71,7 @@ for theme in aurora cobalto carbono cards cockpit; do
   go vista-temas:h
   dump "theme-$theme-opel-settings"
   grep -q 'class="com.stradaos.launcher.OpelThumb"' "$OUT/theme-$theme-opel-settings.xml"
-  grep -q 'text="FREE THEMES"' "$OUT/theme-$theme-opel-settings.xml"
+  grep -Eq 'text="(FREE THEMES|Free themes)"' "$OUT/theme-$theme-opel-settings.xml"
   assert_stored_theme
   adb shell am force-stop "$PKG"
   go inicio

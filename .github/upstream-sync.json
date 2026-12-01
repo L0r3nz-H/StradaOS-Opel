@@ -1,8 +1,8 @@
 {
   "repo": "lordnordic-debug/StradaOS",
-  "release_id": 462614273,
-  "tag": "v2.41.0",
-  "upstream_commit": "da108819e21c964b26a1bf0ce01175e3a8f3b4e3",
-  "baseline_commit": "629562a4c7a710c5b804974f38b22c1015c11c70",
-  "preview_tag": "opel-2.41.0-preview.1"
+  "release_id": 464170191,
+  "tag": "v2.43.0",
+  "upstream_commit": "f95019b835efa2443008d5f317ea1c483d5c0f52",
+  "baseline_commit": "7c31e943b8fa73a20a33495d4c3970dcf8f6075b",
+  "preview_tag": "opel-2.43.0-preview.1"
 }

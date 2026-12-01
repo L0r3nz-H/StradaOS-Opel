@@ -35,7 +35,7 @@ tap(next(n for n in radios if n.get('resource-id').endswith('interval_days')))
 r=tree('maintenance-after');assert next(n for n in r.iter('node') if n.get('resource-id','').endswith('interval_days')).get('checked')=='true'
 adb('shell','input','keyevent','4')
 print('PASS maintenance unit IDs are unique, weeks default is selected and days selection works',flush=True)
-hook('ajustes:11');hook('ui-snapshot');s=adb('shell','run-as',pkg,'cat','files/test-view-tree.xml');(out/'theme-gallery.xml').write_text(s)
+hook('ajustes:11');hook('pestana-temas:1');hook('ui-snapshot');s=adb('shell','run-as',pkg,'cat','files/test-view-tree.xml');(out/'theme-gallery.xml').write_text(s)
 assert 'Aurora$Thumb' in s and 'Cobalto$Thumb' in s
 with (out/'theme-gallery.png').open('wb') as f:subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
 hook('inicio');hook('pref:dark_start=1080')
