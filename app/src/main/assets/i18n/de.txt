@@ -2024,7 +2024,6 @@ Aurora, Opel Style y Cobalto son gratis. Los demás se desbloquean con una donac
 Aurora, Opel Style y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora, Opel Style und Cobalto sind kostenlos. Die anderen werden mit einer Spende freigeschaltet. Alle Funktionen von StradaOS bleiben kostenlos.
 Quitar	Entfernen
 Ver más	Mehr
-
 Panel principal	Hauptansicht
 Teléfono	Telefon
 Todas las apps	Alle Apps
@@ -2042,3 +2041,10 @@ Elige el acceso de los cuatro botones grandes del inicio.	Wähle den Projektions
 Radio · Android Auto · Teléfono · Todas las apps	Radio · Android Auto · Telefon · Alle Apps
 Información de Android Auto	Android-Auto-Informationen
 Sigue el modo claro, oscuro o automático de Apariencia.	Folgt dem hellen, dunklen oder automatischen Modus aus Darstellung.
+Vista del mapa	Kartenansicht
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: Die Karte kippt nach hinten und du siehst mehr Straße voraus (am besten mit «Fahrtrichtung»). Wird der Bildschirm langsam, zurück zu 2D
+Nombre de la calle	Straßenname
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Unter dem Auto, wie bei Waze. Mit der Offline-Karte kommt er aus der .map-Datei, sonst wird er online abgefragt
+Mapa en 3D (inclinado) y nombre de la calle	3D-Karte (geneigt) und Straßenname
+nombre de la calle desde el mapa sin conexión	Straßenname aus der Offline-Karte
+nombre de la calle por internet (Photon)	Straßenname online (Photon)

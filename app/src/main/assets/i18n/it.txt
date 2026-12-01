@@ -2024,7 +2024,6 @@ Aurora, Opel Style y Cobalto son gratis. Los demás se desbloquean con una donac
 Aurora, Opel Style y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora, Opel Style e Cobalto sono gratis. Gli altri si sbloccano con una donazione. Tutte le funzioni di StradaOS restano gratis.
 Quitar	Rimuovi
 Ver más	Altro
-
 Mostrar velocidad GPS	Mostra velocità GPS
 En la vista compacta del vehículo o del mapa	Nella vista compatta del veicolo o della mappa
 Velocidad GPS	Velocità GPS
@@ -2034,3 +2033,10 @@ Proyección en el inicio Opel	Proiezione nella home Opel
 Elige el acceso de los cuatro botones grandes del inicio.	Scegli il collegamento di proiezione nei quattro pulsanti grandi.
 Radio · Android Auto · Teléfono · Todas las apps	Radio · Android Auto · Telefono · Tutte le app
 Información de Android Auto	Informazioni Android Auto
+Vista del mapa	Vista della mappa
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D: la mappa si inclina e vedi più strada davanti (meglio con «Direzione di marcia»). Se lo schermo rallenta, torna al 2D
+Nombre de la calle	Nome della via
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Sotto l'auto, come in Waze. Con la mappa offline viene dal file .map; altrimenti viene chiesto via internet
+Mapa en 3D (inclinado) y nombre de la calle	Mappa 3D (inclinata) e nome della via
+nombre de la calle desde el mapa sin conexión	nome della via dalla mappa offline
+nombre de la calle por internet (Photon)	nome della via via internet (Photon)
