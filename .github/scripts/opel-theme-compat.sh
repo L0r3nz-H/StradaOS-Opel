@@ -71,7 +71,10 @@ for theme in aurora cobalto carbono cards cockpit; do
   go vista-temas:h
   dump "theme-$theme-opel-settings"
   grep -q 'class="com.stradaos.launcher.OpelThumb"' "$OUT/theme-$theme-opel-settings.xml"
-  grep -Eq 'text="(FREE THEMES|Free themes)"' "$OUT/theme-$theme-opel-settings.xml"
+  # segGroup pads tab labels with a trailing space to avoid clipping bold text.
+  grep -Eq 'text="(FREE THEMES|Free themes)[[:space:]]*"' "$OUT/theme-$theme-opel-settings.xml" || {
+    echo '::error::Free themes tab missing from Opel Personalization'; exit 1
+  }
   assert_stored_theme
   adb shell am force-stop "$PKG"
   go inicio
