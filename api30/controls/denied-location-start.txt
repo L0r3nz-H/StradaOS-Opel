@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main }
+Status: ok
+LaunchState: COLD
+Activity: com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity
+TotalTime: 585
+WaitTime: 589
+Complete

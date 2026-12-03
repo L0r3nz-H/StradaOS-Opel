@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "api": 34,
+  "handle_click_tap_swipe_cancel": true,
+  "card_native_click": true,
+  "physical_sides_and_rtl": true,
+  "kernel_entropy_and_stable_license_id": true,
+  "monochrome_notification": true
+}

@@ -1,0 +1,9 @@
+{
+  "kernel_entropy_and_stable_license_id": true,
+  "card_native_click": true,
+  "api": 16,
+  "physical_sides_and_rtl": true,
+  "handle_click_tap_swipe_cancel": true,
+  "success": true,
+  "monochrome_notification": true
+}
