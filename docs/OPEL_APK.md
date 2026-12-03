@@ -619,3 +619,34 @@ pending on GitHub runners before main integration/publication. No Android builds
 tools or keys are installed/exported on the VPS. API17, vehicle hardware, road-name
 provider availability, detailed tilted-map rendering, exhaustive reorganized
 settings interactions and separate screenshot regressions remain test limits.
+
+## Completed 2.43.0 and pending 2.44.0 sync — 2026-12-03
+
+[Opel 2.43.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.43.0-preview.1)
+was published from `5d4437b24b886c692462d0158a1c5e01dca9181d` by successful
+hosted workflow `46670809317`. Both full eight-API emulator matrices, build/unit/
+lint, existing-key signature/certificate and metadata checks passed. Actual Opel
+lint XML contained 81 warnings/one information and no Error/Fatal findings,
+unchanged from baseline. APK SHA-256:
+`08e10917cc792afdea2f62f247c076128ec5eff3e9e7da739b551678ba2c5808`.
+The immutable tag and release asset digests match preflight. Stable Latest is 2.22.0.
+
+The new candidate merges only stable `v2.44.0`, release ID 467423930, resolved
+commit `6bb396b01436298bbfad983e67704cf601b274d3`, onto that Opel main baseline.
+Version `2.44.0-opel`, versionCode 81, adds the optional upstream Wi-Fi phone-screen
+panel (StradaOS Link), disabled by default. Opel compact speed/temperature updates
+and null-safe gauge refresh remain alongside phone-panel refresh. Connection
+settings preserve Opel CarPlay/Android Auto selection and conditional app/help
+rows while adding the optional Link controls. Package/name, independent themes,
+Astra fallback and layout/settings migrations remain. Privacy documentation adds
+the optional local-network receiver without removing Opel update isolation.
+
+The original release job's new companion-APK checks remain original-repo-only;
+no companion APK is published as an Opel asset. Pages stays removed; inherited
+debug/license publication guards, all existing UI checks, strict lint XML comparison,
+signing/certificate/metadata checks and both complete emulator matrices remain.
+Official update.json is unchanged. All candidate hosted results are pending before
+main integration/publication. No Android builds/tools or key export on the VPS.
+API17, physical phone/head-unit networking, actual H.264 decoding/phone projection,
+Bluetooth audio handoff, exhaustive settings interactions and the separate screenshot
+regression workflow remain test limits.
