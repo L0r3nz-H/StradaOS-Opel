@@ -101,7 +101,7 @@ public final class LintChecks {
             int color = bitmap.getPixel(x, y);
             if ((color >>> 24) != 0) {
                 visible++;
-                require((color & 0xFFFFFF) == 0xFFFFFF, "Notification pixel at " + x + "," + y + " must be white; actual=" + Integer.toHexString(color));
+                require(NotificationPixel.isWhite(color), "Notification pixel at " + x + "," + y + " must be white; actual=" + Integer.toHexString(color));
             }
         }
         bitmap.recycle();

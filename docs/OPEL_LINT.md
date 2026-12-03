@@ -102,3 +102,13 @@ immediately and blocks; missing/malformed reports time out. Hosted Python tests
 cover legacy error output, delayed completion, failed assertions, timeout and
 missing gates. This replaces the unreliable remote-status check, without
 removing any emulator/runtime assertion.
+
+On `d96e716`, the API34 report isolated the remaining failure to its notification
+rendering assertion: alpha27 / RGB246 (`0x1bf6f6f6`) at an antialiased edge. The
+encoded PNG pixels are white; one premultiplied 8-bit rounding step becomes nine
+RGB levels after unpremultiplication at that alpha. The debug test now checks
+exactly monochrome channels, strictly white opaque pixels and at most one
+premultiplied step of edge error. It still rejects colored, opaque gray, black
+and greater-error pixels. Debug unit tests include the observed API34 value and
+negative examples, including two-step edge error. All other runtime assertions
+passed in that API34 report. Full matrices remain required on the corrected head.
