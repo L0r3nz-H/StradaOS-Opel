@@ -42,12 +42,27 @@ public final class LintChecks {
         require(calls[0] == before + 3, "Cancelled tap must not open");
     }
 
-    @SuppressWarnings("deprecation")
     public static void run(Activity activity) throws Exception {
         File result = new File(activity.getFilesDir(), "lint-checks.json");
-        // A failed rerun must never leave a previous successful report behind.
         if (result.exists() && !result.delete()) throw new IllegalStateException("Cannot clear old report");
         JSONObject report = new JSONObject();
+        report.put("success", false);
+        report.put("api", Build.VERSION.SDK_INT);
+        try {
+            check(activity, report);
+            report.put("success", true);
+        } catch (Throwable failure) {
+            // Preserve the actual assertion instead of letting reflection hide its cause.
+            report.put("failure", android.util.Log.getStackTraceString(failure));
+        }
+        File temporary = new File(activity.getFilesDir(), "lint-checks.tmp");
+        FileOutputStream output = new FileOutputStream(temporary);
+        try { output.write(report.toString(2).getBytes("UTF-8")); } finally { output.close(); }
+        if (!temporary.renameTo(result)) throw new IllegalStateException("Cannot publish lint result");
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void check(Activity activity, JSONObject report) throws Exception {
         for (boolean left : new boolean[]{true, false}) {
             final int[] phone = {0}, vehicle = {0};
             handle(new PhonePanel.Handle(activity, 1, left, new Runnable() {
@@ -86,14 +101,12 @@ public final class LintChecks {
             int color = bitmap.getPixel(x, y);
             if ((color >>> 24) != 0) {
                 visible++;
-                require((color & 0xFFFFFF) == 0xFFFFFF, "Notification pixels must be white");
+                require((color & 0xFFFFFF) == 0xFFFFFF, "Notification pixel at " + x + "," + y + " must be white; actual=" + Integer.toHexString(color));
             }
         }
         bitmap.recycle();
         require(visible > 0, "Notification icon must be visible");
         report.put("monochrome_notification", true);
         report.put("api", Build.VERSION.SDK_INT);
-        FileOutputStream output = new FileOutputStream(result);
-        try { output.write(report.toString(2).getBytes("UTF-8")); } finally { output.close(); }
     }
 }

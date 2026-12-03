@@ -82,3 +82,14 @@ remaining errors: notification PNG compatibility and a newly surfaced LinkServer
 TrulyRandom finding. Both are corrected without suppressing their checks: six
 density-specific PNG assets and a shared fail-closed kernel entropy reader. Final
 XML counts and runtime/signing gates must be confirmed on the updated commit.
+
+Hosted commit `68a06c8` produced actual debug/Opel/release lint XML with zero
+Error/Fatal/Warning findings and the single retained targetSdk policy information.
+Build, unit tests and signed verification passed. API34's original debug UI smoke
+completed without crashes, but the added lint runtime hook did not produce its
+report within the script's fixed four seconds (on both PR and signed preflight).
+The cause was not observable: reflection errors were caught by Main and no
+post-hook diagnostics were uploaded. The follow-up records assertion failures
+and partial results atomically, captures failure logs and waits up to 30 seconds
+for completion. Every runtime assertion and all required emulator APIs remain;
+no retry of failed assertions or implicit success on missing reports is allowed.
