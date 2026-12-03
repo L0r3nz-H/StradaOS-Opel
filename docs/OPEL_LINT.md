@@ -93,3 +93,12 @@ post-hook diagnostics were uploaded. The follow-up records assertion failures
 and partial results atomically, captures failure logs and waits up to 30 seconds
 for completion. Every runtime assertion and all required emulator APIs remain;
 no retry of failed assertions or implicit success on missing reports is allowed.
+
+The next run exposed a legacy adb protocol issue on APIs16/19/21/23: remote
+`test -s` returned host status 0 even while the file was absent, so the script
+continued before the delayed hook ran. Readiness now requires parsed JSON with
+an explicit boolean success field. A complete failure report is returned
+immediately and blocks; missing/malformed reports time out. Hosted Python tests
+cover legacy error output, delayed completion, failed assertions, timeout and
+missing gates. This replaces the unreliable remote-status check, without
+removing any emulator/runtime assertion.

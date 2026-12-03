@@ -26,6 +26,8 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check legacy runtime report handling
+        run: python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'
       - name: Ensure GitHub Pages stays removed
         run: |
           python3 - <<'PY'
