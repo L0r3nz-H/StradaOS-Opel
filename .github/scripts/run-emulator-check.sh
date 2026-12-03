@@ -10,6 +10,7 @@ mkdir -p "$OUT"
 case "$TEST_MODE" in
   debug)
     bash .github/scripts/smoke.sh "$TEST_API" "${APKS[0]}" "$OUT"
+    bash .github/scripts/opel-lint-smoke.sh "$OUT/lint-checks"
     if [ "$TEST_API" = 30 ]; then
       bash .github/scripts/opel-theme-compat.sh "$OUT"
       python3 .github/scripts/opel-controls-check.py "$OUT/controls"

@@ -904,7 +904,7 @@ public class LiveMapView extends View {
     private void initGestures() {
         gd = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { return true; }
-            @Override public boolean onSingleTapConfirmed(MotionEvent e) { if (!exploring) explore(); return true; }
+            @Override public boolean onSingleTapConfirmed(MotionEvent e) { return performClick(); }
             @Override public boolean onDoubleTap(MotionEvent e) {
                 if (!exploring) explore();
                 if (exploring) zoomAt(1, e.getX(), e.getY());
@@ -962,6 +962,12 @@ public class LiveMapView extends View {
         return -1;
     }
 
+    @Override public boolean performClick() {
+        super.performClick();
+        if (exploreEnabled && !exploring) explore();
+        return true;
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (!exploreEnabled) return super.onTouchEvent(e);
         if (gd == null) initGestures();
@@ -972,6 +978,7 @@ public class LiveMapView extends View {
         if (a == MotionEvent.ACTION_DOWN) { pressedBtn = hitButton(e.getX(), e.getY()); if (pressedBtn >= 0) { invalidate(); return true; } }
         if (pressedBtn >= 0) {
             if (a == MotionEvent.ACTION_UP && hitButton(e.getX(), e.getY()) == pressedBtn) {
+                super.performClick(); // Announce the actual map-button tap without changing follow mode.
                 if (pressedBtn == 0) zoomBy(1); else if (pressedBtn == 1) zoomBy(-1); else follow();
             }
             if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) { pressedBtn = -1; invalidate(); }

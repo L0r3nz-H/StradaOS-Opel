@@ -106,7 +106,7 @@ final class LinkServer {
         running = true;
         state = WAITING;
         try {
-            WifiManager wm = (WifiManager) app.getSystemService(Context.WIFI_SERVICE);
+            WifiManager wm = (WifiManager) app.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null) { mlock = wm.createMulticastLock("StradaOS Link"); mlock.setReferenceCounted(false); mlock.acquire(); }
         } catch (Throwable ignored) { }
         thread("StradaLinkUdp", new Runnable() { public void run() { udpLoop(); } });

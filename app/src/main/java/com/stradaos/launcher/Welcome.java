@@ -35,6 +35,8 @@ import java.util.Locale;
  * y rectángulos con degradado y el mapa de bits del logo. Cada degradado tiene su propio objeto (en Android 4.x el
  * dibujo acelerado guarda una sola matriz por degradado y por cuadro). Tocar la pantalla o Atrás la salta.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 final class Welcome extends View {
 
     static final long DUR = 7600;
@@ -138,7 +140,13 @@ final class Welcome extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (e.getAction() == MotionEvent.ACTION_UP) skip();
+        if (e.getAction() == MotionEvent.ACTION_UP) performClick();
+        return true;
+    }
+
+    @Override public boolean performClick() {
+        super.performClick();
+        skip();
         return true;
     }
 

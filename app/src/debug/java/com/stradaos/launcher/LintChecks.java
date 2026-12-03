@@ -1,0 +1,98 @@
+package com.stradaos.launcher;
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileOutputStream;
+
+/** Real-framework regression checks, run only in the disposable hosted debug install. */
+public final class LintChecks {
+    private LintChecks() { }
+
+    private static void require(boolean value, String message) {
+        if (!value) throw new AssertionError(message);
+    }
+
+    private static void touch(View view, int action, float x) {
+        MotionEvent event = MotionEvent.obtain(0, 0, action, x, 20, 0);
+        try { view.dispatchTouchEvent(event); } finally { event.recycle(); }
+    }
+
+    private static void handle(View view, int[] calls, boolean left) {
+        view.layout(0, 0, 40, 120);
+        int before = calls[0];
+        require(view.isClickable(), "Handle must expose a native click action");
+        require(view.performClick() && calls[0] == before + 1, "Accessible click opens exactly once");
+        touch(view, MotionEvent.ACTION_DOWN, 20);
+        touch(view, MotionEvent.ACTION_UP, 20);
+        require(calls[0] == before + 2, "Tap opens exactly once");
+        touch(view, MotionEvent.ACTION_DOWN, 20);
+        touch(view, MotionEvent.ACTION_MOVE, left ? 60 : -20);
+        touch(view, MotionEvent.ACTION_UP, left ? 60 : -20);
+        require(calls[0] == before + 3, "Swipe opens once, release must not open again");
+        touch(view, MotionEvent.ACTION_DOWN, 20);
+        touch(view, MotionEvent.ACTION_CANCEL, 20);
+        require(calls[0] == before + 3, "Cancelled tap must not open");
+    }
+
+    @SuppressWarnings("deprecation")
+    public static void run(Activity activity) throws Exception {
+        File result = new File(activity.getFilesDir(), "lint-checks.json");
+        // A failed rerun must never leave a previous successful report behind.
+        if (result.exists() && !result.delete()) throw new IllegalStateException("Cannot clear old report");
+        JSONObject report = new JSONObject();
+        for (boolean left : new boolean[]{true, false}) {
+            final int[] phone = {0}, vehicle = {0};
+            handle(new PhonePanel.Handle(activity, 1, left, new Runnable() {
+                public void run() { phone[0]++; }
+            }), phone, left);
+            handle(new VehiclePanel.Handle(activity, 1, left, new Runnable() {
+                public void run() { vehicle[0]++; }
+            }), vehicle, left);
+        }
+        report.put("handle_click_tap_swipe_cancel", true);
+        final int[] clicks = {0};
+        ClickFrameLayout frame = new ClickFrameLayout(activity);
+        frame.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { clicks[0]++; } });
+        require(frame.performClick() && clicks[0] == 1, "Carbono surface native click");
+        report.put("card_native_click", true);
+        require(PanelGravity.physical(true) == 3 && PanelGravity.physical(false) == 5, "Physical sides");
+        if (Build.VERSION.SDK_INT >= 17) {
+            require(Gravity.getAbsoluteGravity(PanelGravity.physical(true), View.LAYOUT_DIRECTION_RTL) == 3,
+                "Driver side must not mirror in RTL");
+            require(Gravity.getAbsoluteGravity(PanelGravity.textEnd(), View.LAYOUT_DIRECTION_RTL) == 3,
+                "Text end must follow RTL");
+        } else require(PanelGravity.textEnd() == 5, "API16 text alignment fallback");
+        report.put("physical_sides_and_rtl", true);
+        byte[] first = new byte[16], second = new byte[16];
+        Lic.readEntropy(first); Lic.readEntropy(second);
+        require(!java.util.Arrays.equals(first, second), "Kernel entropy must not repeat");
+        String identity = Lic.id(activity);
+        require(identity.equals(Lic.id(activity)), "Existing license identity stays stable");
+        report.put("kernel_entropy_and_stable_license_id", true);
+        Drawable icon = activity.getResources().getDrawable(R.drawable.ic_obd_notification);
+        Bitmap bitmap = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888);
+        icon.setBounds(0, 0, 48, 48); icon.draw(new Canvas(bitmap));
+        int visible = 0;
+        for (int y = 0; y < 48; y++) for (int x = 0; x < 48; x++) {
+            int color = bitmap.getPixel(x, y);
+            if ((color >>> 24) != 0) {
+                visible++;
+                require((color & 0xFFFFFF) == 0xFFFFFF, "Notification pixels must be white");
+            }
+        }
+        bitmap.recycle();
+        require(visible > 0, "Notification icon must be visible");
+        report.put("monochrome_notification", true);
+        report.put("api", Build.VERSION.SDK_INT);
+        FileOutputStream output = new FileOutputStream(result);
+        try { output.write(report.toString(2).getBytes("UTF-8")); } finally { output.close(); }
+    }
+}

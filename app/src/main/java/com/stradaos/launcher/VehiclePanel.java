@@ -31,6 +31,8 @@ import java.util.List;
  * El difuminado funciona desde Android 4.1: al abrir se toma una foto del inicio en baja resolución y se difumina
  * una sola vez (unos milisegundos incluso en procesadores sencillos).
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 class VehiclePanel extends FrameLayout implements Obd.Listener {
 
     interface Host {
@@ -89,13 +91,16 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         sheet.setBackground(bg);
         sheet.setClickable(true);   // los toques dentro del panel no lo cierran
         LayoutParams slp = new LayoutParams(px(sheetW), -1);
-        slp.gravity = left ? Gravity.LEFT : Gravity.RIGHT;
+        slp.gravity = PanelGravity.physical(left);
         slp.topMargin = slp.bottomMargin = px(14);
         if (left) slp.leftMargin = px(14); else slp.rightMargin = px(14);
         addView(sheet, slp);
         // deslizar el panel hacia su borde lo cierra
+        // Swipe-only overlay; taps are deliberately delegated to the sheet/child click handlers.
+        //noinspection AndroidLintClickableViewAccessibility
         sheet.setOnTouchListener(new OnTouchListener() {
             float x0; boolean drag;
+            @android.annotation.SuppressLint("ClickableViewAccessibility") // No tap consumed here.
             public boolean onTouch(View v, MotionEvent e) {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0 = e.getRawX(); drag = false; }
                 else if (e.getActionMasked() == MotionEvent.ACTION_MOVE) {
@@ -421,7 +426,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(px(2), 0, 0, px(6));
         TextView tt = tv(title.toUpperCase(I18n.loc), 11, Main.MUTED, true);
-        tt.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);   // en árabe quedaba pegado a «Ver todo»
+        tt.setGravity(PanelGravity.physical(true) | Gravity.CENTER_VERTICAL);   // en árabe quedaba pegado a «Ver todo»
         r.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
         if (more != null) {
             TextView m = tv(I18n.t("Ver todo") + " ›", 12, Main.RED, true);
@@ -537,6 +542,8 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
     }
 
     /** Pestaña del borde: abre el panel con un toque o deslizando; un punto avisa si hay alertas. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class Handle extends View implements Obd.Listener {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final boolean left;
@@ -548,6 +555,8 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
             super(c);
             this.k = scale;
             this.left = left;
+            setContentDescription(I18n.t("Vehículo"));
+            setOnClickListener(new OnClickListener() { public void onClick(View v) { open.run(); } });
             setOnTouchListener(new OnTouchListener() {
                 float x0; boolean fired;
                 public boolean onTouch(View v, MotionEvent e) {
@@ -557,10 +566,15 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
                         if ((Handle.this.left ? dx : -dx) > 20 * k) { fired = true; open.run(); }
                         return true;
                     }
-                    if (e.getActionMasked() == MotionEvent.ACTION_UP && !fired) { open.run(); return true; }
+                    if (e.getActionMasked() == MotionEvent.ACTION_UP && !fired) { v.performClick(); return true; }
                     return true;
                 }
             });
+        }
+
+        @Override public boolean performClick() {
+            super.performClick();
+            return true;
         }
 
         @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); Obd.addListener(this); onObd(); }

@@ -62,6 +62,8 @@ class Hcn {
     }
 
     /** Se llama en el hilo principal (SourceInfo arma su Handler con el hilo que lo crea). */
+    // Optional HCN vendor integration; unavailable APIs are caught and disable this backend.
+    @android.annotation.SuppressLint("PrivateApi")
     boolean start() {
         Class<?> c;
         try {

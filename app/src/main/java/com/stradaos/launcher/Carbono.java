@@ -249,6 +249,8 @@ final class Carbono {
     }
 
     /** El carro con su sombra, pintado una vez al tamaño de la vista. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Car extends View {
         private final String color;
         private final boolean light;
@@ -294,7 +296,20 @@ final class Carbono {
     // ── miniatura para la galería ──
 
     /** Miniatura con la misma distribución que buildCarbono en Main (y el carro de verdad). */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
+        private Bitmap shaderBitmap;
+        private android.graphics.BitmapShader bitmapShader;
+
+        private android.graphics.BitmapShader backgroundShader() {
+            if (shaderBitmap != bg) {
+                shaderBitmap = bg;
+                bitmapShader = new android.graphics.BitmapShader(bg, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            }
+            return bitmapShader;
+        }
+
         final boolean portrait, light;
         boolean selected;
         private final float s;
@@ -346,7 +361,7 @@ final class Carbono {
             r.set(0, 0, w, h);
             if (bg != null) {
                 p.setStyle(Paint.Style.FILL);
-                p.setShader(new android.graphics.BitmapShader(bg, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+                p.setShader(backgroundShader());
                 c.drawRoundRect(r, rad, rad, p);
                 p.setShader(null);
             } else rr(c, 0, 0, w, h, rad, base(light));
@@ -484,6 +499,8 @@ final class Carbono {
      * digital): «rpm», el número (de a 50, para que no tiemble) y una barra que se pone roja desde 6000 rpm. Con NaN
      * se esconde. La barra se acerca suave entre lecturas, con la misma curva que el cuentarrevoluciones redondo.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Rpm extends View {
         private final float s;
         private final int text, muted;

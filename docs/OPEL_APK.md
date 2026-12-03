@@ -650,3 +650,15 @@ main integration/publication. No Android builds/tools or key export on the VPS.
 API17, physical phone/head-unit networking, actual H.264 decoding/phone projection,
 Bluetooth audio handoff, exhaustive settings interactions and the separate screenshot
 regression workflow remain test limits.
+
+## Lint corrections for pending 2.44.0 — 2026-12-03
+
+The original main publication run `47154566940` was cancelled before its final
+required debug emulator completed; no 2.44 preview tag/release exists. The user
+requested all 100 warnings be audited before completing that preview. See
+[the category-by-category audit](OPEL_LINT.md) for fixes, intentional compatibility
+exceptions and new real-framework checks on all eight emulator APIs. The original
+pending release marker remains unchanged: baseline is the published 2.43.0 commit,
+versionCode 81 increases over baseline 80, and the unused preview tag is unchanged.
+The corrective candidate must pass all build/signing/lint and both full emulator
+matrices before replacing main and dispatching publication again.

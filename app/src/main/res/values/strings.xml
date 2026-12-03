@@ -3,4 +3,9 @@
     <string name="acc_desc">Permite que StradaOS muestre la carátula y la pista de Android Auto leyendo la notificación de Open Headunit. No lee nada más.</string>
     <string name="acc_label">Carátula de Android Auto</string>
     <string name="obd_label">Vehículo</string>
+    <!-- Punctuation-only formats: words are translated by the asset-based I18n system. -->
+    <string name="video_list_title" translatable="false">%1$d/%2$d · %3$s</string>
+    <string name="video_problem_detail" translatable="false">%1$s\n\n%2$s%3$s</string>
+    <string name="video_named_problem" translatable="false">%1$s: %2$s</string>
+    <string name="video_format_detail" translatable="false">%1$s · %2$s</string>
 </resources>

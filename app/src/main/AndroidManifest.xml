@@ -14,7 +14,7 @@
     <!-- OBD scanner: explicit nearby-device permissions on Android 12+. Keep legacy
          permissions for targetSdk 28 compatibility and Android 4.x head units. -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
-        android:usesPermissionFlags="neverForLocation"/>
+        android:usesPermissionFlags="neverForLocation" tools:targetApi="s"/>
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
@@ -57,7 +57,7 @@
             </intent-filter>
         </activity>
         <activity android:name="com.stradaos.launcher.ObdActivity" android:label="@string/obd_label"
-            android:excludeFromRecents="true" android:screenOrientation="unspecified"
+            android:excludeFromRecents="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
         <service android:name="com.stradaos.launcher.ObdService" android:exported="false"/>
         <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true">

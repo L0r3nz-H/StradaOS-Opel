@@ -11,7 +11,7 @@ import java.net.HttpURLConnection;
 import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.PublicKey;
-import java.security.SecureRandom;
+import java.io.DataInputStream;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
@@ -48,6 +48,8 @@ final class Lic {
     // ───────────────────────── ID de la pantalla ─────────────────────────
 
     /** ID de 8 letras de esta pantalla, sin guion. Sale del ANDROID_ID; si la pantalla no tiene uno propio, de uno al azar guardado. */
+    // Existing signed licenses are tied to this device identifier. Do not rotate/migrate it.
+    @android.annotation.SuppressLint("HardwareIds")
     static synchronized String id(Context c) {
         if (cachedId != null) return cachedId;
         String seed = null;
@@ -57,13 +59,24 @@ final class Lic {
             seed = p.getString("lic_seed", null);
             if (seed == null) {
                 byte[] r = new byte[16];
-                new SecureRandom().nextBytes(r);
+                readEntropy(r);
                 seed = "r" + hex(r);
-                p.edit().putString("lic_seed", seed).commit();
+                if (!persist(p.edit().putString("lic_seed", seed)))
+                    throw new IllegalStateException("Cannot persist license identity");
             }
         }
         cachedId = b32(sha("stradaos-id|" + seed), 8);
         return cachedId;
+    }
+
+    /** Kernel entropy also works on Android 4.1-4.3 without the OpenSSL PRNG defect. */
+    static void readEntropy(byte[] bytes) {
+        try {
+            DataInputStream entropy = new DataInputStream(new FileInputStream("/dev/urandom"));
+            try { entropy.readFully(bytes); } finally { entropy.close(); }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("Cannot generate a stable license identity", e);
+        }
     }
 
     /** El ID como se muestra: XXXX-XXXX. */
@@ -120,10 +133,14 @@ final class Lic {
         if (th == null) return null;
         SharedPreferences p = c.getSharedPreferences("launcher", 0);
         String recs = p.getString("lic_records", "");
-        if (!recs.contains(rec)) p.edit().putString("lic_records", recs.length() == 0 ? rec : recs + "\n\n" + rec).commit();
+        if (!recs.contains(rec) && !persist(p.edit().putString("lic_records", recs.length() == 0 ? rec : recs + "\n\n" + rec))) return null;
         cachedThemes = null;
         return th;
     }
+
+    // IDs and accepted licenses must be durable before reporting success; apply() has no result.
+    @android.annotation.SuppressLint("ApplySharedPref")
+    private static boolean persist(SharedPreferences.Editor editor) { return editor.commit(); }
 
     // ───────────────────────── código y archivo ─────────────────────────
 

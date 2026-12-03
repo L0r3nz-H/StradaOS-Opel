@@ -21,6 +21,8 @@ import android.view.View;
  * Igual que Gauge: la aguja y el número se acercan a la velocidad nueva fotograma a fotograma (sin saltos entre
  * lecturas del GPS) y solo redibuja mientras se mueve. Funciona desde Android 4.1.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 public class FaroGauge extends View {
 
     private static final float START = 135f, SWEEP = 270f;

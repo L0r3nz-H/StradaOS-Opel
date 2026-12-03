@@ -51,6 +51,8 @@ import java.util.TreeMap;
  * misma de la tarjeta (en otro hilo, con límite de carpetas). Las miniaturas se sacan de a una en otro hilo y se guardan
  * en la caché de la app (no se vuelven a calcular al abrir de nuevo).
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 class VideoPicker extends LinearLayout {
 
     interface Cb { void chosen(File folder, List<File> videos, int index); }
@@ -458,7 +460,9 @@ class VideoPicker extends LinearLayout {
         // 2.35 r7: ya se probó y no abrió en esta pantalla (lo marca la tarjeta del video)
         if (!now && VideoCard.badMark(getContext(), f).exists()) {
             VideoLog.Info c = VideoLog.cached(f);
-            sub.setText(I18n.t("No se puede reproducir aquí") + (c != null && c.shortText().length() > 0 ? " · " + c.shortText() : ""));
+            sub.setText(c != null && c.shortText().length() > 0
+                ? sub.getResources().getString(R.string.video_format_detail, I18n.t("No se puede reproducir aquí"), c.shortText())
+                : I18n.t("No se puede reproducir aquí"));
             sub.setTextColor(Main.RED);
             if (c != null) return;
         }
@@ -478,11 +482,11 @@ class VideoPicker extends LinearLayout {
         if (in == null || now) return;
         // marcado como «no se puede reproducir aquí»: se le suma el formato en cuanto se sabe
         if (sub.getCurrentTextColor() == Main.RED && in.shortText().length() > 0 && (in.ok == null || in.ok)) {
-            sub.setText(I18n.t("No se puede reproducir aquí") + " · " + in.shortText());
+            sub.setText(sub.getResources().getString(R.string.video_format_detail, I18n.t("No se puede reproducir aquí"), in.shortText()));
             return;
         }
         if (in.ok == null || in.ok) return;
-        sub.setText(I18n.t("No compatible con esta pantalla") + " · " + in.shortText());
+        sub.setText(sub.getResources().getString(R.string.video_format_detail, I18n.t("No compatible con esta pantalla"), in.shortText()));
         sub.setTextColor(Main.RED);
     }
 
@@ -514,6 +518,8 @@ class VideoPicker extends LinearLayout {
     // ───────────────────────── miniatura ─────────────────────────
 
     /** Cuadrito redondeado: la miniatura del video (recortada al centro) con su duración, o un ícono dibujado. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
         static final int FOLDER = 0, MEMORY = 1, USB = 2, FILM = 3;
         volatile String key;

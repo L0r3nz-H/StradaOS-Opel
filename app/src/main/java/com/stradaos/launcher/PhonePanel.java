@@ -33,6 +33,8 @@ import java.util.List;
  * El video se dibuja en un TextureView, como el video del carrusel (VideoCard): así se ve igual en Android 4.1/4.2 (el
  * Picanto) que en los nuevos y se mueve con el panel. Las esquinas redondeadas se tapan con el color del panel.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListener {
 
     interface Host {
@@ -108,8 +110,11 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         sheet = new FrameLayout(c);
         sheet.setClickable(true);
         addView(sheet, new LayoutParams(px(300), -1));
+        // Swipe-only overlay; taps are deliberately delegated to the sheet/child click handlers.
+        //noinspection AndroidLintClickableViewAccessibility
         sheet.setOnTouchListener(new OnTouchListener() {
             float x0; boolean drag;
+            @android.annotation.SuppressLint("ClickableViewAccessibility") // No tap consumed here.
             public boolean onTouch(View v, MotionEvent e) {
                 if (expanded) return false;
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0 = e.getRawX(); drag = false; }
@@ -337,13 +342,13 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             // esquinas redondeadas: se tapan con el color del panel (encima del video)
             videoBox.addView(new Corners(getContext(), expanded ? 0xFF000000 : sheetColor(), px(16)), new LayoutParams(-1, -1));
             LayoutParams vl = new LayoutParams(px(bw), px(bh));
-            if (side) vl.gravity = Gravity.TOP | (left ? Gravity.LEFT : Gravity.RIGHT);   // las tarjetas hacia el centro
+            if (side) vl.gravity = Gravity.TOP | (PanelGravity.physical(left));   // las tarjetas hacia el centro
             else vl.gravity = Gravity.CENTER_HORIZONTAL | (expanded ? Gravity.CENTER_VERTICAL : Gravity.TOP);
             body.addView(videoBox, vl);
             if (side) {
                 View col = buildCards(true, colW, bh);
                 LayoutParams cl = new LayoutParams(px(colW), px(bh));
-                cl.gravity = Gravity.TOP | (left ? Gravity.RIGHT : Gravity.LEFT);
+                cl.gravity = Gravity.TOP | (PanelGravity.physical(!left));
                 body.addView(col, cl);
             } else if (bottom) {
                 float rw = sw - pad * 2, rh = availH - bh - gap;
@@ -356,7 +361,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LayoutParams sl = (LayoutParams) sheet.getLayoutParams();
         sl.width = expanded ? -1 : px(sw);
         sl.height = fitH > 0 ? px(fitH) : -1;
-        sl.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | (fitH > 0 ? Gravity.CENTER_VERTICAL : 0);
+        sl.gravity = (PanelGravity.physical(left)) | (fitH > 0 ? Gravity.CENTER_VERTICAL : 0);
         sl.topMargin = sl.bottomMargin = px(m);
         sl.leftMargin = left ? px(m) : 0;
         sl.rightMargin = left ? 0 : px(m);
@@ -471,7 +476,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
 
     private LayoutParams at(float x, float y, float w, float h) {
         LayoutParams l = new LayoutParams(px(w), px(h));
-        l.gravity = Gravity.LEFT | Gravity.TOP;
+        l.gravity = PanelGravity.physical(true) | Gravity.TOP;
         l.leftMargin = px(x); l.topMargin = px(y);
         return l;
     }
@@ -505,7 +510,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         TextView t = tv(n != null ? I18n.integer(Math.round(n.temp)) + "°" + (n.unit != null ? n.unit : "") : "--°", ts, Main.TEXT, false);
         t.setTextSize(TypedValue.COMPLEX_UNIT_PX, ts * k);
         t.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-        t.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        t.setGravity(PanelGravity.textEnd() | Gravity.CENTER_VERTICAL);
         t.setSingleLine(true);
         card.addView(t, at(p + is + 4, p - 2, lw - p * 2 - is - 4, Math.max(is, ts * 1.15f)));
         float y = p + Math.max(is, ts * 1.15f) + 4;
@@ -544,7 +549,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             r.addView(tv(name, 12, Main.MUTED, false), new LinearLayout.LayoutParams(0, -2, 1));
             r.addView(tv(I18n.integer(Math.round(dd.hi)) + "°", 12, Main.TEXT, true));
             TextView lo = tv(I18n.integer(Math.round(dd.lo)) + "°", 12, Main.MUTED, false);
-            lo.setGravity(Gravity.RIGHT);
+            lo.setGravity(PanelGravity.textEnd());
             lo.setMinWidth(px(32));
             r.addView(lo);
             card.addView(r, at(dx, dy + shown * 19, dw, 18));
@@ -735,6 +740,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     private static class Corners extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
+        private final RectF bounds = new RectF();
         private final float r;
         Corners(Context c, int color, float r) { super(c); p.setColor(color); this.r = r; }
         @Override protected void onDraw(Canvas c) {
@@ -743,16 +749,20 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             path.reset();
             path.setFillType(Path.FillType.EVEN_ODD);
             path.addRect(0, 0, w, h, Path.Direction.CW);
-            path.addRoundRect(new RectF(0, 0, w, h), r, r, Path.Direction.CW);
+            bounds.set(0, 0, w, h);
+            path.addRoundRect(bounds, r, r, Path.Direction.CW);
             c.drawPath(path, p);
         }
     }
 
     /** Íconos dibujados (celular, ampliar, achicar, cerrar): nítidos en cualquier tamaño, sin imágenes. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class Glyph extends View {
         static final int PHONE = 0, EXPAND = 1, SHRINK = 2, CLOSE = 3;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private int type;
+        private final RectF bounds = new RectF();
         Glyph(Context c, int type, int color) {
             super(c);
             this.type = type;
@@ -766,7 +776,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             float w = getWidth(), h = getHeight(), s = Math.min(w, h), cx = w / 2, cy = h / 2, u = s / 24f;
             p.setStrokeWidth(2 * u);
             if (type == PHONE) {
-                c.drawRoundRect(new RectF(cx - 5.5f * u, cy - 9 * u, cx + 5.5f * u, cy + 9 * u), 2.5f * u, 2.5f * u, p);
+                bounds.set(cx - 5.5f * u, cy - 9 * u, cx + 5.5f * u, cy + 9 * u);
+                c.drawRoundRect(bounds, 2.5f * u, 2.5f * u, p);
                 c.drawLine(cx - 1.2f * u, cy + 5.5f * u, cx + 1.2f * u, cy + 5.5f * u, p);
             } else if (type == CLOSE) {
                 c.drawLine(cx - 5 * u, cy - 5 * u, cx + 5 * u, cy + 5 * u, p);
@@ -788,6 +799,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
     }
 
     /** Pestaña del borde: abre el panel con un toque o deslizando; un punto verde cuando hay un celular conectado. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class Handle extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final boolean left;
@@ -802,6 +815,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeWidth(1.6f * scale);
             setContentDescription(I18n.t("Pantalla del celular"));
+            setOnClickListener(new OnClickListener() { public void onClick(View v) { open.run(); } });
             setOnTouchListener(new OnTouchListener() {
                 float x0; boolean fired;
                 public boolean onTouch(View v, MotionEvent e) {
@@ -811,10 +825,15 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                         if ((Handle.this.left ? dx : -dx) > 20 * k) { fired = true; open.run(); }
                         return true;
                     }
-                    if (e.getActionMasked() == MotionEvent.ACTION_UP && !fired) { open.run(); return true; }
+                    if (e.getActionMasked() == MotionEvent.ACTION_UP && !fired) { v.performClick(); return true; }
                     return true;
                 }
             });
+        }
+
+        @Override public boolean performClick() {
+            super.performClick();
+            return true;
         }
 
         void setConnected(boolean c) { if (c != connected) { connected = c; invalidate(); } }
@@ -829,7 +848,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             // un celular chico encima de la barra: la distingue de la del vehículo
             float pw = 9 * k, ph = 14 * k, px0 = x + bw / 2 - pw / 2, py0 = h * 0.34f - ph - 6 * k;
             line.setColor(connected ? ObdDialogs.GOOD : col);
-            c.drawRoundRect(new RectF(px0, py0, px0 + pw, py0 + ph), 2 * k, 2 * k, line);
+            r.set(px0, py0, px0 + pw, py0 + ph);
+            c.drawRoundRect(r, 2 * k, 2 * k, line);
         }
     }
 }

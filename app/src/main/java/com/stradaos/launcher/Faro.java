@@ -216,6 +216,8 @@ final class Faro {
     }
 
     /** Vista con un ícono de trazo (caja de 24 unidades escalada a la vista). */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Icon extends View {
         private int type, color;
         private float stroke = 1.6f;
@@ -492,6 +494,8 @@ final class Faro {
      * El carro con su sombra (y, en oscuro, las luces traseras encendidas), pintado una vez al tamaño de la vista. La
      * sombra es la silueta difuminada (assets/faro/shadow.png), corrida a la derecha y abajo en el modo claro.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Car extends View {
         private final String color;
         private final boolean light;
@@ -549,6 +553,8 @@ final class Faro {
      * en la base del aro y el destello de cada faro. Se pinta una vez (con desenfoque por software sobre una imagen)
      * y luego solo cambia la opacidad de la vista para encender o apagar.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Beams extends View {
         private final float k;
         private final float[] lamps;       // x1, y1, x2, y2 (px de la vista)
@@ -620,6 +626,8 @@ final class Faro {
     // ── línea de tiempo del reproductor ──
 
     /** Barra fina con el avance y un puntito; sin tiempo (radio) no se ve. Solo muestra: no adelanta la canción. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Timeline extends View {
         private float progress = -1;
         private final int track, fill;
@@ -658,7 +666,20 @@ final class Faro {
     // ── miniatura para la galería ──
 
     /** Miniatura de la galería con la misma distribución que buildFaro en Main (y el carro de verdad). */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
+        private Bitmap shaderBitmap;
+        private android.graphics.BitmapShader bitmapShader;
+
+        private android.graphics.BitmapShader backgroundShader() {
+            if (shaderBitmap != bg) {
+                shaderBitmap = bg;
+                bitmapShader = new android.graphics.BitmapShader(bg, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            }
+            return bitmapShader;
+        }
+
         final boolean portrait, light;
         boolean selected;
         private final float s;
@@ -710,7 +731,7 @@ final class Faro {
             r.set(0, 0, w, h);
             if (bg != null) {
                 p.setStyle(Paint.Style.FILL);
-                p.setShader(new android.graphics.BitmapShader(bg, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+                p.setShader(backgroundShader());
                 c.drawRoundRect(r, rad, rad, p);
                 p.setShader(null);
             } else rr(c, 0, 0, w, h, rad, base0(light));

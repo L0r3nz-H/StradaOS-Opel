@@ -283,7 +283,8 @@ public class Obd {
     private static java.util.Locale ttsLoc;
     private static ToneGenerator tone;
     private static final HashMap<String, Long> lastSaid = new HashMap<String, Long>();
-    private static Context app;
+    // Application lifetime only; never retains an Activity or Service.
+    private static android.app.Application app;
     /** Contexto de la app para Elm (cable USB, 2.31). */
     static Context ctx() { return app; }
 
@@ -316,7 +317,7 @@ public class Obd {
 
     static synchronized void start(Context c) {
         if (running) return;
-        app = c.getApplicationContext();
+        app = (android.app.Application) c.getApplicationContext();
         running = true;
         for (Sensor s : ALL) { s.value = Float.NaN; s.level = OK; s.clearHistory(); s.badSince = 0; }
         synchronized (alerts) { alerts.clear(); }

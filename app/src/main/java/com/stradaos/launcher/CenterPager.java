@@ -21,6 +21,8 @@ import android.widget.FrameLayout;
  * El mapa en «Explorar» pide que el carrusel no se lleve sus arrastres (requestDisallowInterceptTouchEvent): ahí
  * deslizar mueve el mapa, no cambia de página.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 public class CenterPager extends FrameLayout {
 
     interface Listener { void onPage(int page); }
@@ -197,6 +199,11 @@ public class CenterPager extends FrameLayout {
         vt.addMovement(e);
     }
 
+    @Override public boolean performClick() {
+        super.performClick();
+        return true;
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (!active()) return false;
         if (gated) {
@@ -223,6 +230,7 @@ public class CenterPager extends FrameLayout {
                 return true;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
+                boolean tap = !dragging && e.getActionMasked() == MotionEvent.ACTION_UP;
                 if (dragging) {
                     float v = 0;
                     if (vt != null) { vt.addMovement(e); vt.computeCurrentVelocity(1000); v = vt.getXVelocity(); }
@@ -230,6 +238,7 @@ public class CenterPager extends FrameLayout {
                             && (Math.abs(dx) > getWidth() * 0.22f || (Math.abs(v) > minFling && Math.signum(v) == Math.signum(dx)));
                     settle(go);
                 }
+                if (tap) performClick();
                 if (vt != null) { vt.recycle(); vt = null; }
                 return true;
             default:

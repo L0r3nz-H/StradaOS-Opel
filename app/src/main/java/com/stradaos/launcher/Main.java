@@ -802,6 +802,12 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() {
             try {
                 if ("ui-snapshot".equals(v)) { testViewSnapshot(); return; }
+                if ("lint-checks".equals(v)) {
+                    // Implementation is present only in src/debug; this hook already requires .debug.
+                    Class.forName("com.stradaos.launcher.LintChecks")
+                        .getMethod("run", android.app.Activity.class).invoke(null, Main.this);
+                    return;
+                }
                 if (!v.startsWith("bienvenida")) removeWelcome();
                 if (settingsView != null) closeSettings();
                 closeDrawer();
@@ -5619,6 +5625,8 @@ public class Main extends Activity {
     }
 
     /** Reproductor horizontal: anterior, reproducir y siguiente; carátula; canción y artista; la línea de tiempo. */
+    // Swipe listeners delegate taps to the existing native click/long-click handlers.
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
     private void buildFaroPlayer(float x, float y, float w, float hh) {
         final FrameLayout card = faroCard(x, y, w, hh);
         float cy = hh / 2, x0 = 14;
@@ -6232,6 +6240,8 @@ public class Main extends Activity {
      * minutos, y el artista, la canción y la fuente. Se esconde deslizándolo hacia la izquierda; sigue sonando y
      * conserva la carátula (solo se corre fuera de la vista).
      */
+    // Swipe listeners delegate taps to the existing native click/long-click handlers.
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
     private void buildCardsPlayer(float x, float y, float w, float hh) {
         float m = 8;
         FrameLayout clip = new FrameLayout(this);   // recorta el reproductor mientras se va hacia la izquierda
@@ -6353,7 +6363,8 @@ public class Main extends Activity {
         card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         // pestaña en el borde izquierdo del mapa para volver a sacarlo (tocarla o deslizarla hacia la derecha)
-        FrameLayout tab = new FrameLayout(this);
+        FrameLayout tab = new ClickFrameLayout(this);
+        tab.setContentDescription(I18n.t("Reproductor"));
         GradientDrawable td = round(LIGHT ? 0xF2FFFFFF : 0xEB25262A, 12);
         td.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x1AFFFFFF);
         tab.setBackground(td);
@@ -6371,11 +6382,12 @@ public class Main extends Activity {
         tab.addView(note, nlp);
         place(board, tab, cdRight ? x + w - 8 - 30 : x + 8, y + hh / 2 - 40, 30, 80);
         cdPlayerTab = tab;
+        tab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { userCardsPlayer(true); } });
         tab.setOnTouchListener(new View.OnTouchListener() {
             float x0t;
             public boolean onTouch(View v, MotionEvent e) {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0t = e.getRawX(); return true; }
-                if (e.getActionMasked() == MotionEvent.ACTION_UP) userCardsPlayer(true);
+                if (e.getActionMasked() == MotionEvent.ACTION_UP) v.performClick();
                 return true;
             }
         });
@@ -7375,7 +7387,8 @@ public class Main extends Activity {
      * reproductor hacia abajo también los esconde. Se recuerda («carb_ov_open»).
      */
     private void buildCarbOvHandle() {
-        final FrameLayout handle = new FrameLayout(this);
+        final FrameLayout handle = new ClickFrameLayout(this);
+        handle.setContentDescription(I18n.t("Reproductor"));
         handle.setBackground(round(Faro.glass(LIGHT), 11));
         final ImageView chev = icon("chevron_right", 18);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
@@ -7401,16 +7414,18 @@ public class Main extends Activity {
                 if (liveMap != null) liveMap.setBottomCover(show ? coverOpen : coverShut);
             }};
         }
+        handle.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            carbSetOpen[prefs.getBoolean("carb_ov_open", true) ? 1 : 0].run();
+        }});
         handle.setOnTouchListener(new View.OnTouchListener() {
             float y0;
             public boolean onTouch(View v, MotionEvent e) {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { y0 = e.getRawY(); return true; }
                 if (e.getActionMasked() != MotionEvent.ACTION_UP) return true;
                 float d = e.getRawY() - y0;
-                boolean isOpen = prefs.getBoolean("carb_ov_open", true);
                 if (d < -12 * s) carbSetOpen[0].run();
                 else if (d > 12 * s) carbSetOpen[1].run();
-                else carbSetOpen[isOpen ? 1 : 0].run();
+                else v.performClick();
                 return true;
             }
         });
@@ -7791,6 +7806,8 @@ public class Main extends Activity {
      * Reproductor (flota sobre el mapa en horizontal): carátula, canción y artista arriba; anterior, reproducir y
      * siguiente con la línea de tiempo abajo. Deslizar a los lados cambia de canción; presión larga = diagnóstico.
      */
+    // Swipe listeners delegate taps to the existing native click/long-click handlers.
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
     private void buildCarbPlayer(float x, float y, float w, float hh) {
         final FrameLayout card = carbOvCard(x, y, w, hh);
         float p = 12, as = Math.min(56, hh * 0.46f);

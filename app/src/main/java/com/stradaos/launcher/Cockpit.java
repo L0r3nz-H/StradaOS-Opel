@@ -138,6 +138,8 @@ final class Cockpit {
      * Tapa todo menos un hueco redondeado con el fondo de la píldora (la vista «holder» lo tiene estirado). Así se ven
      * redondos el mapa y el video también en Android 4.1/4.2 (sin clipPath).
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Mask extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final Paint pb = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -259,6 +261,8 @@ final class Cockpit {
     }
 
     /** Aro de luz alrededor del hueco del mapa (círculo o píldora) y, en el círculo, una sombra suave hacia el borde. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Ring extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint v = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -309,6 +313,8 @@ final class Cockpit {
     }
 
     /** El logo oficial recortado en círculo (el disco negro con su aro rojo) con un resplandor del acento detrás. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Logo extends View {
         private final Paint g = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint a = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -353,6 +359,8 @@ final class Cockpit {
      * junto al velocímetro», debajo del número aparecen la barra de las revoluciones y su valor. El límite de la vía
      * (navegación integrada) va abajo, en el hueco de la escala. Se acerca a la velocidad nueva cuadro a cuadro.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Gauge extends View {
         private static final float START = 150f, SWEEP = 240f, TAU = 0.42f;
         private final float k;
@@ -544,6 +552,8 @@ final class Cockpit {
     }
 
     /** Pestaña de la píldora (abajo al centro): forma de trapecio con las esquinas redondas. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Tab extends FrameLayout {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -585,6 +595,8 @@ final class Cockpit {
     }
 
     /** Botón de volumen: parlante de trazo con «−» o «+». */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Vol extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -652,6 +664,8 @@ final class Cockpit {
     // ── miniatura para la galería ──
 
     /** Miniatura con la misma distribución que buildCockpit en Main. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
         final boolean portrait, light;
         boolean selected;

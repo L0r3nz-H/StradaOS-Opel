@@ -57,6 +57,8 @@ import java.util.Locale;
  * 2.35 (carrusel del centro): la tarjeta empieza inactiva y no busca videos hasta que se muestra por primera vez
  * ({@link #setActive}). Al pasar al mapa se guarda el segundo y se suelta el reproductor.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 public class VideoCard extends FrameLayout {
 
     /** La velocidad de ahora en km/h (GPS o escáner); NaN si no se sabe. */
@@ -372,6 +374,8 @@ public class VideoCard extends FrameLayout {
     }
 
     /** Íconos de los controles del video, dibujados (iguales en Android 4.1 y en Android 15). */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class CtlIcon extends View {
         static final int PREV = 0, NEXT = 1, LIST = 2, PLAY = 3, PAUSE = 4, FULL = 5, CLOSE = 6;
         private int kind;
@@ -554,7 +558,7 @@ public class VideoCard extends FrameLayout {
         if (list.isEmpty()) return;
         at = (i + list.size()) % list.size();
         File f = list.get(at);
-        title.setText((at + 1) + "/" + list.size() + " · " + f.getName());
+        title.setText(String.format(I18n.num, getResources().getString(R.string.video_list_title), at + 1, list.size(), f.getName()));
         controls(true);
         prefs.edit().putString("video_last", f.getAbsolutePath()).putInt("video_pos", 0).apply();
         tries = 0;
@@ -717,8 +721,9 @@ public class VideoCard extends FrameLayout {
 
     /** Aviso en el centro del video (no se esconde con los controles) y la forma de verlo igual. */
     private void showProblem(String msg) {
-        empty.setText(msg + "\n\n" + (knownBad() ? I18n.t("Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo") + "\n" : "")
-                + I18n.t("Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app"));
+        empty.setText(getResources().getString(R.string.video_problem_detail, msg,
+                knownBad() ? I18n.t("Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo") + "\n" : "",
+                I18n.t("Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app")));
         empty.setVisibility(VISIBLE);
     }
 
@@ -756,7 +761,7 @@ public class VideoCard extends FrameLayout {
             }}, "StradaVideoMark").start();
         }
         String d = detail();
-        title.setText(I18n.t("No se puede reproducir aquí") + ": " + name());
+        title.setText(getResources().getString(R.string.video_named_problem, I18n.t("No se puede reproducir aquí"), name()));
         showProblem(I18n.t("No se puede reproducir aquí") + ": " + name() + (d.length() > 0 ? "\n" + d : ""));
         if (failStreak >= list.size()) {
             // ninguno abre: no se sigue dando vueltas
@@ -1071,6 +1076,8 @@ public class VideoCard extends FrameLayout {
      * línea fina que se apaga hacia el medio de cada lado y, en las esquinas de arriba a la izquierda y abajo a la
      * derecha, un brillo (núcleo casi blanco y halo azul). En el tema claro, solo la línea blanca.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class GlowEdge extends View {
         private final boolean light;
         private final float stroke, rad;
@@ -1121,6 +1128,8 @@ public class VideoCard extends FrameLayout {
      * Tocar o arrastrar mueve el punto (muestra el tiempo al que va) y al soltar salta ahí. Mientras se arrastra, el
      * carrusel no se lleva el gesto ni se esconden los controles.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static class Timeline extends View {
         interface L { void seek(int ms); void touching(); }
         int pos, dur;
@@ -1180,6 +1189,11 @@ public class VideoCard extends FrameLayout {
             return Math.round(Math.max(0, Math.min(1, f)) * dur);
         }
 
+        @Override public boolean performClick() {
+            super.performClick();
+            return true;
+        }
+
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
             if (dur <= 0) return false;
             switch (e.getActionMasked()) {
@@ -1192,6 +1206,7 @@ public class VideoCard extends FrameLayout {
                     int to = at(e.getX());
                     drag = -1; pos = to; seekAt = android.os.SystemClock.uptimeMillis(); invalidate();
                     l.seek(to);
+                    performClick();
                     return true;
                 case android.view.MotionEvent.ACTION_CANCEL:
                     drag = -1; invalidate(); l.seek(pos); return true;

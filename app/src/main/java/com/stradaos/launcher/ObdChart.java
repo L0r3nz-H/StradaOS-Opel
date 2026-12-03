@@ -15,6 +15,8 @@ import java.util.Locale;
  * Gráfico grande de un dato: valor actual, mínimo, máximo y promedio del período, escala con grilla, eje de tiempo,
  * zonas de aviso y alerta sombreadas con sus umbrales, y lectura de cualquier punto deslizando el dedo.
  */
+// Created in Java with required runtime dependencies; never inflated from XML.
+@android.annotation.SuppressLint("ViewConstructor")
 public class ObdChart extends View implements Obd.Listener {
     final Obd.Sensor s;
     final long win;
@@ -26,6 +28,21 @@ public class ObdChart extends View implements Obd.Listener {
         lim = new Paint(Paint.ANTI_ALIAS_FLAG), dot = new Paint(Paint.ANTI_ALIAS_FLAG), bg = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path(), area = new Path();
     private final RectF r = new RectF();
+    private final float[] thresholds = new float[4];
+    private final java.text.SimpleDateFormat clockFormat = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US);
+    private final java.util.Date clockDate = new java.util.Date();
+    private android.graphics.LinearGradient areaGradient;
+    private float gradientTop, gradientBottom;
+    private int gradientColor;
+
+    private android.graphics.LinearGradient gradient(float top, float bottom, int color) {
+        if (areaGradient == null || top != gradientTop || bottom != gradientBottom || color != gradientColor) {
+            gradientTop = top; gradientBottom = bottom; gradientColor = color;
+            areaGradient = new android.graphics.LinearGradient(0, top, 0, bottom,
+                (color & 0x00FFFFFF) | 0x66000000, color & 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP);
+        }
+        return areaGradient;
+    }
     private float touchX = -1;
 
     private final float k;
@@ -54,6 +71,11 @@ public class ObdChart extends View implements Obd.Listener {
     @Override protected void onDetachedFromWindow() { Obd.removeListener(this); super.onDetachedFromWindow(); }
     @Override public void onObd() { if (drawn != s.pushes) invalidate(); }
 
+    @Override public boolean performClick() {
+        super.performClick();
+        return true;
+    }
+
     @Override public boolean onTouchEvent(android.view.MotionEvent e) {
         if (!scrub) return super.onTouchEvent(e);
         int a = e.getActionMasked();
@@ -61,6 +83,7 @@ public class ObdChart extends View implements Obd.Listener {
             touchX = e.getX();
             getParent().requestDisallowInterceptTouchEvent(true);
         } else if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL) {
+            if (a == android.view.MotionEvent.ACTION_UP) performClick();
             touchX = -1;
         }
         invalidate();
@@ -144,7 +167,8 @@ public class ObdChart extends View implements Obd.Listener {
         float span = hi - lo;
         lo -= span * 0.12f; hi += span * 0.12f;
         // si un umbral está cerca, que se vea
-        for (float t : new float[]{s.hi1, s.hi2, s.lo1, s.lo2}) if (!Float.isNaN(t) && t > lo - span * 0.6f && t < hi + span * 0.6f) { lo = Math.min(lo, t - span * 0.05f); hi = Math.max(hi, t + span * 0.05f); }
+        thresholds[0] = s.hi1; thresholds[1] = s.hi2; thresholds[2] = s.lo1; thresholds[3] = s.lo2;
+        for (float t : thresholds) if (!Float.isNaN(t) && t > lo - span * 0.6f && t < hi + span * 0.6f) { lo = Math.min(lo, t - span * 0.05f); hi = Math.max(hi, t + span * 0.05f); }
         if (!Float.isNaN(s.abs1)) { lo = Math.min(lo, -s.abs1 * 1.1f); hi = Math.max(hi, s.abs1 * 1.1f); }
         final float flo = lo, fhi = hi, ftop = top, fbot = bottom;
         float plotH = bottom - top, plotW = right - left;
@@ -221,7 +245,7 @@ public class ObdChart extends View implements Obd.Listener {
         }
         if (open) { area.lineTo(lastX, bottom); area.lineTo(firstX, bottom); area.close(); }
         int col = color(lvl);
-        fill.setShader(new android.graphics.LinearGradient(0, top, 0, bottom, (col & 0x00FFFFFF) | 0x66000000, col & 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        fill.setShader(gradient(top, bottom, col));
         c.drawPath(area, fill);
         line.setColor(col);
         c.drawPath(path, line);
@@ -243,7 +267,8 @@ public class ObdChart extends View implements Obd.Listener {
                 c.drawLine(x, top, x, bottom, grid);
                 dot.setColor(Main.TEXT);
                 c.drawCircle(x, y, px(6), dot);
-                String a = fmt(vs[best]) + " " + s.unit, b = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(ts[best]))
+                clockDate.setTime(ts[best]);
+                String a = fmt(vs[best]) + " " + s.unit, b = clockFormat.format(clockDate)
                     + " · " + I18n.t("hace") + " " + ((now - ts[best]) >= 60000 ? ((now - ts[best]) / 60000) + " min" : ((now - ts[best]) / 1000) + " s");
                 txt.setTypeface(Typeface.DEFAULT_BOLD); txt.setTextSize(px(16));
                 float bw = Math.max(txt.measureText(a), txt.measureText(b) * 0.85f) + px(20), bh = px(48);

@@ -1,0 +1,77 @@
+# Opel lint audit — 2026-12-03
+
+The 2.44.0 report contained 100 warnings plus the existing informational Play
+policy notice. This change addresses every reported category. Final counts must
+be confirmed by hosted lint XML, not inferred from a successful Gradle task.
+Candidate warnings are now errors, so new warning regressions block CI.
+
+## Code fixes
+
+- DrawAllocation (9): reusable RectF objects; bitmap shader caches keyed by the
+  thumbnail bitmap; chart threshold scratch array, cached gradient keyed by bounds
+  and color, and per-chart Date/SimpleDateFormat objects. Rendering still uses
+  API16-compatible canvas overloads and updates when size/color/data changes.
+- ClickableViewAccessibility (21): real native click paths for phone/OBD edge
+  handles, Carbono's overlay toggle and Cards' player tab, welcome dismissal, map exploration, pager and
+  chart/seek touch completion. Cancellation does not dispatch clicks. Existing
+  swipe-only media surfaces deliberately return taps to native click/long-click
+  handlers; only those methods/listeners carry documented exceptions. This does
+  not claim complete TalkBack support for every custom-drawn map/chart control.
+- WifiManagerPotentialLeak (1): explicit application-context service lookup.
+- StaticFieldLeak (1): OBD's application-only reference is typed as Application;
+  its initializer still takes getApplicationContext(), never an Activity/Service.
+- UnspecifiedImmutableFlag (1): USB permission PendingIntent uses FLAG_MUTABLE on
+  API31+, with an app-scoped intent, because Android supplies device/granted extras.
+  Older Android retains its original behavior.
+- TrulyRandom (1): new fallback license IDs read 16 bytes from kernel /dev/urandom,
+  avoiding old Android's OpenSSL PRNG defect. Existing IDs/seeds/licenses do not
+  change. Entropy failure is explicit; no weak fallback. Persistent writes are
+  checked instead of silently reporting success when commit() fails.
+- IconColors (5): dedicated white notification silhouette using API16-compatible
+  XML shapes; the colored launcher icons remain launcher icons.
+- ObsoleteSdkInt (1): use Notification.Builder.build(), available at minSdk16.
+- SetTextI18n (7): resource placeholders for punctuation, numbers, filenames and
+  already translated messages. The existing asset-based I18n translation system
+  and its number locale remain authoritative; filenames are not translated.
+- RtlHardcoded (12): text alignment follows language on API17+ with an API16
+  fallback. Physical driver/passenger sides and pixel-positioned panel elements
+  use an explicitly documented helper so RTL does not swap vehicle controls.
+- UnusedAttribute (1): mark the Android12-only Bluetooth permission flag with
+  tools:targetApi, keeping its actual permission semantics.
+- DiscouragedApi (1): remove redundant screenOrientation="unspecified" (the default).
+
+## Intentional compatibility exceptions
+
+- ViewConstructor (33): annotated individual programmatic view classes. Their
+  host/sensor/scale parameters are mandatory; adding dummy XML constructors would
+  create invalid objects. No layout XML inflates these classes.
+- PrivateApi (3): scoped to FYT property lookup and HCN backend startup. These
+  optional manufacturer APIs have no public replacements; failures are already
+  caught and disable that backend rather than crashing the launcher.
+- HardwareIds (1): existing signed licenses depend on the stable device ID. It
+  cannot be replaced without invalidating existing licenses. Existing invalid-ID
+  detection and persisted-random fallback remain.
+- ApplySharedPref (2): a single checked synchronous persistence helper remains
+  intentional for stable license identity and successful-license confirmation.
+  apply() cannot report durable-write failure. This does not claim synchronous
+  I/O is free of UI latency; a threaded licensing redesign is outside this audit.
+- ExpiredTargetSdkVersion: preserve the existing informational notice. targetSdk28
+  is an explicit head-unit compatibility requirement; raising it to satisfy Play
+  submission policy would change app behavior. No global lint category is disabled.
+
+## Hosted verification
+
+The existing builds/unit tests, baseline/candidate lint XML comparison, signing,
+certificate/metadata checks and both complete eight-API emulator matrices remain.
+New debug-only real-framework checks run on APIs16/19/21/23/24/28/30/34: native click,
+tap/swipe/cancel on both physical edge handles; Carbono click dispatch; physical
+RTL placement and API16 fallback; kernel entropy/stable license identity; and
+nonempty monochrome notification rendering. Existing gallery, themes, controls,
+video and OBD gates remain. No Android builds/tools run on the VPS.
+
+API17, physical USB permission dialogs, manufacturer services, actual phone video
+and full accessibility interaction remain hardware/manual testing limits.
+
+2.44.0's original main publication run 47154566940 was cancelled with one debug
+emulator job incomplete. It created no release/tag. This corrective branch must
+pass all hosted gates before integration and completion of that pending preview.

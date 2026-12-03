@@ -69,6 +69,8 @@ final class Cards {
      * Sombra y fondo de la tarjeta del mapa (modo claro) que siguen el borde izquierdo del mapa mientras el reproductor
      * entra o sale: el borde se mueve con {@link #setInset} sin rearmar nada.
      */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class MapShadow extends View {
         private final Faro.Card card;
         private float inset;
@@ -96,6 +98,8 @@ final class Cards {
     }
 
     /** Parlante de trazo fino para el volumen (sin PNG nuevos). */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Speaker extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -135,6 +139,8 @@ final class Cards {
     // ── miniatura para la galería ──
 
     /** Miniatura de la galería con la misma distribución que buildCards en Main. */
+    // Created in Java with required runtime dependencies; never inflated from XML.
+    @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
         final boolean portrait, light;
         boolean selected;

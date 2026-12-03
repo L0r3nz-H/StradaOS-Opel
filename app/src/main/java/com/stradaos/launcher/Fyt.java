@@ -59,6 +59,8 @@ final class Fyt implements ServiceConnection {
     /** Plataforma FYT (p. ej. «6315» = UIS7862) o "" si no se sabe. */
     static String platform() { return platform; }
 
+    // FYT exposes no public equivalent; optional reflection already falls back safely.
+    @android.annotation.SuppressLint("PrivateApi")
     private static String prop(String key) {
         try {
             Class<?> sp = Class.forName("android.os.SystemProperties");

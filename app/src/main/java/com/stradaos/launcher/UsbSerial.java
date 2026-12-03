@@ -111,7 +111,9 @@ final class UsbSerial {
             if (m.hasPermission(d)) return;
             askedAt = SystemClock.elapsedRealtime();
             Intent i = new Intent(ACTION_PERMISSION).setPackage(c.getPackageName());
-            m.requestPermission(d, PendingIntent.getBroadcast(c, 0, i, 0));
+            // USB permission result carries device/granted extras supplied by Android.
+            int flags = android.os.Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0;
+            m.requestPermission(d, PendingIntent.getBroadcast(c, 0, i, flags));
         } catch (Throwable ignored) { }
     }
 
