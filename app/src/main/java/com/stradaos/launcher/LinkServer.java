@@ -17,7 +17,6 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.security.SecureRandom;
 
 /**
  * Receptor de StradaOS Link en la pantalla: avisa por la red local que está aquí, espera la conexión del celular,
@@ -50,7 +49,7 @@ final class LinkServer {
     private OutputStream out;
     private WifiManager.MulticastLock mlock;
     private String name = "StradaOS";
-    private final String id = Long.toHexString(new SecureRandom().nextLong());
+    private final String id = Long.toHexString(KernelEntropy.nextLong());
 
     // estado (se lee desde el hilo principal)
     volatile int state = OFF;
@@ -221,7 +220,7 @@ final class LinkServer {
                 out = c.getOutputStream();
                 // 1) número al azar + datos de la pantalla
                 byte[] nonce = new byte[32];
-                new SecureRandom().nextBytes(nonce);
+                KernelEntropy.fill(nonce);
                 ByteArrayOutputStream ch = new ByteArrayOutputStream();
                 ch.write(Link.VERSION);
                 ch.write(nonce);

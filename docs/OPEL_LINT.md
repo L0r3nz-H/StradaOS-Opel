@@ -23,12 +23,13 @@ Candidate warnings are now errors, so new warning regressions block CI.
 - UnspecifiedImmutableFlag (1): USB permission PendingIntent uses FLAG_MUTABLE on
   API31+, with an app-scoped intent, because Android supplies device/granted extras.
   Older Android retains its original behavior.
-- TrulyRandom (1): new fallback license IDs read 16 bytes from kernel /dev/urandom,
+- TrulyRandom (1): new fallback license IDs, Link identifiers and authentication challenges
+  read their randomness from kernel /dev/urandom,
   avoiding old Android's OpenSSL PRNG defect. Existing IDs/seeds/licenses do not
   change. Entropy failure is explicit; no weak fallback. Persistent writes are
   checked instead of silently reporting success when commit() fails.
-- IconColors (5): dedicated white notification silhouette using API16-compatible
-  XML shapes; the colored launcher icons remain launcher icons.
+- IconColors (5): dedicated white notification silhouette using density-specific white PNGs, generated reproducibly from geometric
+  source without Android tooling; the colored launcher icons remain launcher icons.
 - ObsoleteSdkInt (1): use Notification.Builder.build(), available at minSdk16.
 - SetTextI18n (7): resource placeholders for punctuation, numbers, filenames and
   already translated messages. The existing asset-based I18n translation system
@@ -75,3 +76,9 @@ and full accessibility interaction remain hardware/manual testing limits.
 2.44.0's original main publication run 47154566940 was cancelled with one debug
 emulator job incomplete. It created no release/tag. This corrective branch must
 pass all hosted gates before integration and completion of that pending preview.
+
+The first corrective hosted lint run compiled and passed unit tests but found two
+remaining errors: notification PNG compatibility and a newly surfaced LinkServer
+TrulyRandom finding. Both are corrected without suppressing their checks: six
+density-specific PNG assets and a shared fail-closed kernel entropy reader. Final
+XML counts and runtime/signing gates must be confirmed on the updated commit.

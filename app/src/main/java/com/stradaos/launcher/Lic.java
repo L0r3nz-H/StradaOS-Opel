@@ -11,7 +11,6 @@ import java.net.HttpURLConnection;
 import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.PublicKey;
-import java.io.DataInputStream;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
@@ -59,7 +58,7 @@ final class Lic {
             seed = p.getString("lic_seed", null);
             if (seed == null) {
                 byte[] r = new byte[16];
-                readEntropy(r);
+                KernelEntropy.fill(r);
                 seed = "r" + hex(r);
                 if (!persist(p.edit().putString("lic_seed", seed)))
                     throw new IllegalStateException("Cannot persist license identity");
@@ -67,16 +66,6 @@ final class Lic {
         }
         cachedId = b32(sha("stradaos-id|" + seed), 8);
         return cachedId;
-    }
-
-    /** Kernel entropy also works on Android 4.1-4.3 without the OpenSSL PRNG defect. */
-    static void readEntropy(byte[] bytes) {
-        try {
-            DataInputStream entropy = new DataInputStream(new FileInputStream("/dev/urandom"));
-            try { entropy.readFully(bytes); } finally { entropy.close(); }
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException("Cannot generate a stable license identity", e);
-        }
     }
 
     /** El ID como se muestra: XXXX-XXXX. */

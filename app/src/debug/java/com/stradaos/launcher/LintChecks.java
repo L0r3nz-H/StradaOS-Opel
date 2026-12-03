@@ -72,7 +72,8 @@ public final class LintChecks {
         } else require(PanelGravity.textEnd() == 5, "API16 text alignment fallback");
         report.put("physical_sides_and_rtl", true);
         byte[] first = new byte[16], second = new byte[16];
-        Lic.readEntropy(first); Lic.readEntropy(second);
+        KernelEntropy.fill(first); KernelEntropy.fill(second);
+        require(KernelEntropy.nextLong() != KernelEntropy.nextLong(), "Kernel-generated Link identifiers must not repeat");
         require(!java.util.Arrays.equals(first, second), "Kernel entropy must not repeat");
         String identity = Lic.id(activity);
         require(identity.equals(Lic.id(activity)), "Existing license identity stays stable");
