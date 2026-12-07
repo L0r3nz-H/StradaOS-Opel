@@ -36,9 +36,10 @@ import java.util.List;
 final class Store {
     private Store() { }
 
-    static Context app;
+    // Application lifetime only; never retain an Activity or Service.
+    static android.app.Application app;
 
-    static void init(Context c) { if (app == null && c != null) app = c.getApplicationContext(); }
+    static void init(Context c) { if (app == null && c != null) app = (android.app.Application) c.getApplicationContext(); }
 
     /** ¿Los archivos de afuera se eligen con el selector de Android? Versión Play en Android 11+. */
     static boolean saf() { return Canal.PLAY && Build.VERSION.SDK_INT >= 30; }
@@ -84,6 +85,7 @@ final class Store {
 
     /** Guarda el permiso para seguir leyendo ese archivo o esa carpeta después de reiniciar. */
     static boolean keep(Uri u) {
+        if (Build.VERSION.SDK_INT < 19) return false;
         try {
             ctx().getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
             return true;
@@ -95,6 +97,7 @@ final class Store {
 
     /** Suelta el permiso guardado (al dejar de usar un mapa o quitar una carpeta de videos). */
     static void release(Uri u) {
+        if (Build.VERSION.SDK_INT < 19) return;
         try { ctx().getContentResolver().releasePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION); }
         catch (Throwable ignored) { }
     }
@@ -109,6 +112,7 @@ final class Store {
     /** Las carpetas que el usuario eligió con el selector de Android (con permiso guardado), como DocFile. */
     static List<DocFile> trees() {
         ArrayList<DocFile> out = new ArrayList<DocFile>();
+        if (Build.VERSION.SDK_INT < 21) return out;
         try {
             for (UriPermission p : ctx().getContentResolver().getPersistedUriPermissions()) {
                 Uri u = p.getUri();
@@ -135,6 +139,7 @@ final class Store {
 
     /** ¿Hay alguna carpeta elegida? (sin preguntarle nada al proveedor: sirve en el hilo de la pantalla) */
     static boolean hasTrees() {
+        if (Build.VERSION.SDK_INT < 21) return false;
         try {
             for (UriPermission p : ctx().getContentResolver().getPersistedUriPermissions())
                 if (p.isReadPermission() && isTree(p.getUri())) return true;
@@ -144,6 +149,7 @@ final class Store {
 
     /** El permiso de la carpeta (tree) a la que pertenece esa ruta de DocFile, o null. */
     static Uri treeOf(String path) {
+        if (Build.VERSION.SDK_INT < 21) return null;
         String key = DocFile.keyOf(path);
         if (key == null) return null;
         try {
@@ -181,6 +187,11 @@ final class Store {
 
     /** Elegir un archivo (el .map, una copia .json) desde la memoria, una USB o la nube. */
     static Intent openDocument(String mime) {
+        if (Build.VERSION.SDK_INT < 19) {
+            // Legacy single-file picker; it cannot grant persistent document permissions.
+            return new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        }
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType(mime);
@@ -198,6 +209,7 @@ final class Store {
 
     /** Elegir una carpeta (la de los videos). */
     static Intent openTree() {
+        if (Build.VERSION.SDK_INT < 21) return null;
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         start(i, "Movies");
@@ -222,10 +234,8 @@ final class Store {
 
     static ContentResolver cr() { return ctx().getContentResolver(); }
 
-    /** Columnas que se piden de cada documento. */
+    /** DocumentsContract wire columns; API21 query methods above enforce runtime availability. */
     static final String[] COLS = {
-        DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-        DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE,
-        DocumentsContract.Document.COLUMN_LAST_MODIFIED
+        "document_id", "_display_name", "mime_type", "_size", "last_modified"
     };
 }

@@ -45,15 +45,42 @@ final class Mirage {
     static final String ID = "mirage";
 
     /** Fondos incluidos (assets/mirage/&lt;id&gt;.jpg). «own» = la imagen del usuario (files/mirage_fondo.jpg). */
+    /** Per-view shader caches; rebuild only when their backing bitmap or gradient geometry changes. */
+    private static final class ImageShader {
+        private Bitmap bitmap;
+        private BitmapShader shader;
+        BitmapShader get(Bitmap source) {
+            if (source != bitmap || shader == null) {
+                bitmap = source;
+                shader = new BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            }
+            return shader;
+        }
+    }
+
+    private static final class GradientShader {
+        private LinearGradient shader;
+        private float x0, y0, x1, y1;
+        private int c0, c1;
+        LinearGradient get(float ax, float ay, float bx, float by, int a, int b) {
+            if (shader == null || x0 != ax || y0 != ay || x1 != bx || y1 != by || c0 != a || c1 != b) {
+                x0 = ax; y0 = ay; x1 = bx; y1 = by; c0 = a; c1 = b;
+                shader = new LinearGradient(ax, ay, bx, by, a, b, Shader.TileMode.CLAMP);
+            }
+            return shader;
+        }
+    }
+
     static final String[] WALLS = {"atardecer", "liquido", "ciudad", "boreal", "oceano", "dunas", "neon", "grafito", "bosque"};
     static final String[] WALL_NAMES = {"Atardecer", "Líquido", "Ciudad", "Boreal", "Océano", "Dunas", "Neón", "Grafito", "Bosque"};
     static final String OWN = "own";
 
     /** Contexto de la app para leer los fondos (lo pone Main antes de armar el tema). */
-    static Context app;
+    // Application lifetime only; never retain an Activity or Service.
+    static android.app.Application app;
     static SharedPreferences prefs;
 
-    static void init(Context c, SharedPreferences p) { app = c.getApplicationContext(); prefs = p; }
+    static void init(Context c, SharedPreferences p) { app = (android.app.Application) c.getApplicationContext(); prefs = p; }
 
     // ── preferencias ──
     static String wall() {
@@ -422,6 +449,8 @@ final class Mirage {
     // Programmatic view with required host/scale parameters; never inflated from XML.
     @android.annotation.SuppressLint("ViewConstructor")
     static final class Cover extends PlayerArt {
+        private final ImageShader imageShader = new ImageShader();
+
         private final boolean horizontal;
         private final float s, radius;
         private final Bitmap note;
@@ -459,7 +488,7 @@ final class Mirage {
             Object key = art != null && !art.isRecycled() ? art : (Object) "none";
             if (comp == null || compOf != key || compW != w || compH != h) build(w, h, key);
             if (comp != null) {
-                BitmapShader sh = new BitmapShader(comp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                BitmapShader sh = imageShader.get(comp);
                 m.setScale(w / (float) comp.getWidth(), h / (float) comp.getHeight());
                 sh.setLocalMatrix(m);
                 pComp.setShader(sh);
@@ -703,6 +732,10 @@ final class Mirage {
     // Programmatic view with required host/scale parameters; never inflated from XML.
     @android.annotation.SuppressLint("ViewConstructor")
     static final class Thumb extends View {
+        private final GradientShader playerGradient = new GradientShader(), shadeGradient = new GradientShader();
+
+        private final ImageShader imageShader = new ImageShader();
+
         final boolean portrait, light;
         boolean selected;
         private final float s;
@@ -750,7 +783,7 @@ final class Mirage {
             Bitmap wp = thumb(prefs != null ? wall() : WALLS[0]);
             r.set(0, 0, w, h);
             if (wp != null) {
-                BitmapShader sh = new BitmapShader(wp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                BitmapShader sh = imageShader.get(wp);
                 float sc = Math.max(w / (float) wp.getWidth(), h / (float) wp.getHeight());
                 m.setScale(sc, sc);
                 m.postTranslate((w - wp.getWidth() * sc) / 2f, (h - wp.getHeight() * sc) / 2f);
@@ -800,10 +833,10 @@ final class Mirage {
                 p.setStyle(Paint.Style.FILL);
                 // reproductor: la carátula detrás (degradado del acento) y el vidrio abajo
                 float px0 = x0 + s1 + gap / 2;
-                p.setShader(new LinearGradient(px0, midY, x1, midY + midH, acc | 0xFF000000, 0xFF5A1020, Shader.TileMode.CLAMP));
+                p.setShader(playerGradient.get(px0, midY, x1, midY + midH, acc | 0xFF000000, 0xFF5A1020));
                 r.set(px0, midY, x1, midY + midH);
                 c.drawRoundRect(r, crad, crad, p);
-                p.setShader(new LinearGradient(0, midY + midH * 0.35f, 0, midY + midH, 0x00000000, 0x80000000, Shader.TileMode.CLAMP));
+                p.setShader(shadeGradient.get(0, midY + midH * 0.35f, 0, midY + midH, 0x00000000, 0x80000000));
                 c.drawRoundRect(r, crad, crad, p);
                 p.setShader(null);
                 bar(c, px0 + gap, midY + midH * 0.62f, (x1 - px0) * 0.5f, midH * 0.07f, 0xF2FFFFFF);
@@ -829,7 +862,7 @@ final class Mirage {
                 glass(c, pad + cw + gap, y, w - pad, y + rowH, crad);
                 float dockH = h * 0.07f, my = y + rowH + gap, mh = h - pad - dockH - gap - my;
                 glass(c, pad, my, pad + cw, my + mh, crad);
-                p.setShader(new LinearGradient(pad + cw + gap, my, w - pad, my + mh, acc | 0xFF000000, 0xFF5A1020, Shader.TileMode.CLAMP));
+                p.setShader(playerGradient.get(pad + cw + gap, my, w - pad, my + mh, acc | 0xFF000000, 0xFF5A1020));
                 r.set(pad + cw + gap, my, w - pad, my + mh);
                 c.drawRoundRect(r, crad, crad, p);
                 p.setShader(null);
@@ -851,6 +884,8 @@ final class Mirage {
     // Programmatic view with required host/scale parameters; never inflated from XML.
     @android.annotation.SuppressLint("ViewConstructor")
     static final class Tile extends View {
+        private final ImageShader imageShader = new ImageShader();
+
         private final String id;
         private final float s;
         boolean selected;
@@ -872,7 +907,7 @@ final class Mirage {
             Bitmap b = thumb(id);
             r.set(in, in, w - in, h - in);
             if (b != null) {
-                BitmapShader sh = new BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                BitmapShader sh = imageShader.get(b);
                 float sc = Math.max(r.width() / b.getWidth(), r.height() / b.getHeight());
                 m.setScale(sc, sc);
                 m.postTranslate(r.left + (r.width() - b.getWidth() * sc) / 2f, r.top + (r.height() - b.getHeight() * sc) / 2f);

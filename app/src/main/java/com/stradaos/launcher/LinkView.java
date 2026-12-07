@@ -67,7 +67,10 @@ final class LinkView extends FrameLayout implements TextureView.SurfaceTextureLi
         hl.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
         hl.leftMargin = hl.rightMargin = hl.bottomMargin = px(10);
         box.addView(hintTv, hl);
+        // Remote-coordinate protocol: the video forwards DOWN/MOVE/UP, not a local semantic click.
+        //noinspection AndroidLintClickableViewAccessibility
         box.setOnTouchListener(new OnTouchListener() {
+            @android.annotation.SuppressLint("ClickableViewAccessibility") // Navigation buttons have separate native click actions.
             public boolean onTouch(View v, MotionEvent e) { return videoTouch(v, e); }
         });
         addView(box, new LayoutParams(0, 0));

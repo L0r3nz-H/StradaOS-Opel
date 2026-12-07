@@ -54,6 +54,7 @@ final class DocFile extends File {
 
     /** La carpeta elegida misma (su nombre es el que muestra el selector: «Películas», «USB», …). */
     static DocFile root(Uri tree) {
+        if (android.os.Build.VERSION.SDK_INT < 21) return null;
         String path = PREFIX + key(tree);
         synchronized (SEEN) { DocFile d = SEEN.get(path); if (d != null) return d; }
         try {
@@ -97,10 +98,14 @@ final class DocFile extends File {
         return cur;
     }
 
-    Uri uri() { return DocumentsContract.buildDocumentUriUsingTree(tree, docId); }
+    Uri uri() {
+        if (android.os.Build.VERSION.SDK_INT < 21) return null;
+        return DocumentsContract.buildDocumentUriUsingTree(tree, docId);
+    }
 
     /** Lo que hay adentro (pregunta al proveedor cada vez: así se ven los videos nuevos). */
     private DocFile[] children() {
+        if (android.os.Build.VERSION.SDK_INT < 21) return null;
         if (!dir) return null;
         Cursor c = null;
         try {

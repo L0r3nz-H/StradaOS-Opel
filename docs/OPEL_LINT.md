@@ -112,3 +112,31 @@ premultiplied step of edge error. It still rejects colored, opaque gray, black
 and greater-error pixels. Debug unit tests include the observed API34 value and
 negative examples, including two-step edge error. All other runtime assertions
 passed in that API34 report. Full matrices remain required on the corrected head.
+
+
+## Released upstream 2.47.0 additions — 2026-12-07
+
+The first 2.47 candidate compiled and passed unit tests but strict lint reported
+45 new findings. These are addressed without lowering warning/error severity:
+
+- DocFile tree operations now explicitly return before API21; Store URI grants
+  return before API19, tree queries before API21, and old single-file selection
+  uses ACTION_GET_CONTENT without persistent flags. Document query column names
+  are wire-format strings, safe to load even before DocumentsContract exists.
+- NowPlaying registers an explicitly exported receiver on API33+ for legitimate
+  external stereo/player broadcasts, using the named platform flag. Old Android
+  retains its existing registration path.
+- Mirage/Store hold Application objects, not generic Activity-capable Contexts.
+- Mirage caches bitmap and gradient shaders per view and invalidates by bitmap,
+  bounds and colors. Phone navigation glyphs reuse Path/RectF objects.
+- Phone navigation rows retain their physical side through PanelGravity.
+- Two coordinate-video surfaces have documented, listener-scoped accessibility
+  exceptions: they forward real DOWN/MOVE/UP coordinates to the remote phone;
+  a second local performClick would not expose remote app semantics. Their Back,
+  Home, Recents and rotation buttons remain native click controls. Full remote
+  accessibility remains a stated hardware/manual limit.
+
+The debug runtime gate now probes document-picker fallbacks and early tree/grant
+returns on API16/19, alongside the existing checks on all eight emulator APIs.
+The report validator requires this additional result, so missing coverage blocks.
+Updated hosted lint XML, builds, signing and both matrices remain pending.

@@ -398,7 +398,10 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             hl.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
             hl.leftMargin = hl.rightMargin = hl.bottomMargin = px(10);
             videoBox.addView(hintTv, hl);
+            // Remote-coordinate protocol: the video forwards DOWN/MOVE/UP, not a local semantic click.
+            //noinspection AndroidLintClickableViewAccessibility
             videoBox.setOnTouchListener(new OnTouchListener() {
+                @android.annotation.SuppressLint("ClickableViewAccessibility") // Navigation buttons have separate native click actions.
                 public boolean onTouch(View v, MotionEvent e) { return videoTouch(v, e); }
             });
             // con el panel ampliado, el video y la fila de botones quedan centrados juntos
@@ -412,7 +415,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 float nw = Math.max(bw, 180);
                 navRow = buildNav(nw, srv0.touchCapable, srv0.rotateCapable);
                 LayoutParams nl = new LayoutParams(px(nw), px(NAV_H));
-                nl.gravity = Gravity.TOP | (side ? (left ? Gravity.LEFT : Gravity.RIGHT) : Gravity.CENTER_HORIZONTAL);
+                nl.gravity = Gravity.TOP | (side ? PanelGravity.physical(left) : Gravity.CENTER_HORIZONTAL);
                 nl.topMargin = px(top + bh + NAV_GAP);
                 body.addView(navRow, nl);
             }
@@ -1033,6 +1036,7 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         static final int PHONE = 0, EXPAND = 1, SHRINK = 2, CLOSE = 3, BACK = 4, HOME = 5, RECENTS = 6, ROTATE = 7;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private int type;
+        private final Path iconPath = new Path();
         private final RectF bounds = new RectF();
         Glyph(Context c, int type, int color) {
             super(c);
@@ -1052,7 +1056,8 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
                 c.drawRoundRect(bounds, 2.5f * u, 2.5f * u, p);
                 c.drawLine(cx - 1.2f * u, cy + 5.5f * u, cx + 1.2f * u, cy + 5.5f * u, p);
             } else if (type == BACK) {                  // 2.45: botones del celular, como los de Android
-                Path t = new Path();
+                Path t = iconPath;
+                t.reset();
                 t.moveTo(cx + 4.5f * u, cy - 6 * u);
                 t.lineTo(cx - 5 * u, cy);
                 t.lineTo(cx + 4.5f * u, cy + 6 * u);
@@ -1061,14 +1066,16 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
             } else if (type == ROTATE) {                // celular inclinado con dos flechas que giran (como el ícono de Android)
                 c.save();
                 c.rotate(-45, cx, cy);
-                c.drawRoundRect(new RectF(cx - 3.6f * u, cy - 6.5f * u, cx + 3.6f * u, cy + 6.5f * u), 1.4f * u, 1.4f * u, p);
+                bounds.set(cx - 3.6f * u, cy - 6.5f * u, cx + 3.6f * u, cy + 6.5f * u);
+                c.drawRoundRect(bounds, 1.4f * u, 1.4f * u, p);
                 c.restore();
                 arrowArc(c, cx, cy, 9.6f * u, 280, 55, u);
                 arrowArc(c, cx, cy, 9.6f * u, 100, 55, u);
             } else if (type == HOME) {
                 c.drawCircle(cx, cy, 6 * u, p);
             } else if (type == RECENTS) {
-                c.drawRoundRect(new RectF(cx - 5.5f * u, cy - 5.5f * u, cx + 5.5f * u, cy + 5.5f * u), 1.5f * u, 1.5f * u, p);
+                bounds.set(cx - 5.5f * u, cy - 5.5f * u, cx + 5.5f * u, cy + 5.5f * u);
+                c.drawRoundRect(bounds, 1.5f * u, 1.5f * u, p);
             } else if (type == CLOSE) {
                 c.drawLine(cx - 5 * u, cy - 5 * u, cx + 5 * u, cy + 5 * u, p);
                 c.drawLine(cx + 5 * u, cy - 5 * u, cx - 5 * u, cy + 5 * u, p);

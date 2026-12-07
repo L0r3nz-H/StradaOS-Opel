@@ -86,6 +86,22 @@ public final class LintChecks {
                 "Text end must follow RTL");
         } else require(PanelGravity.textEnd() == 5, "API16 text alignment fallback");
         report.put("physical_sides_and_rtl", true);
+        Store.init(activity);
+        android.content.Intent document = Store.openDocument("application/json");
+        require((Build.VERSION.SDK_INT < 19 ? android.content.Intent.ACTION_GET_CONTENT
+            : "android.intent.action.OPEN_DOCUMENT").equals(document.getAction()), "Version-appropriate file picker");
+        if (Build.VERSION.SDK_INT < 21) {
+            require(Store.openTree() == null && DocFile.root(android.net.Uri.EMPTY) == null,
+                "Tree APIs must not run before API21");
+            require(Store.trees().isEmpty() && !Store.hasTrees() && Store.treeOf("/saf/test") == null,
+                "No persisted document-tree calls on old Android");
+        }
+        if (Build.VERSION.SDK_INT < 19) {
+            require(!Store.keep(android.net.Uri.EMPTY), "No persisted URI permission API before19");
+            Store.release(android.net.Uri.EMPTY);
+        }
+        report.put("legacy_document_guards", true);
+
         byte[] first = new byte[16], second = new byte[16];
         KernelEntropy.fill(first); KernelEntropy.fill(second);
         require(KernelEntropy.nextLong() != KernelEntropy.nextLong(), "Kernel-generated Link identifiers must not repeat");

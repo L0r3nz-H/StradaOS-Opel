@@ -7,7 +7,7 @@ import sys
 import time
 
 REQUIRED = {'handle_click_tap_swipe_cancel', 'card_native_click', 'physical_sides_and_rtl',
-            'kernel_entropy_and_stable_license_id', 'monochrome_notification'}
+            'kernel_entropy_and_stable_license_id', 'monochrome_notification', 'legacy_document_guards'}
 
 
 def await_report(read, timeout=30, clock=time.monotonic, sleep=time.sleep):

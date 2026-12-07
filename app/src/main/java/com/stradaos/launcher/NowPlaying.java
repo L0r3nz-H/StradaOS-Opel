@@ -94,10 +94,10 @@ public class NowPlaying {
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
         if (tw) f.addAction(Tw.BT_CONNECTED);
-        // Versión Play (targetSdk 36): desde Android 14 hay que decir que el receptor escucha a otras apps (los avisos
-        // de música de la radio y de los reproductores no son del sistema); sin eso Android no lo registra
+        // Radio/player metadata comes from other apps. On API33+ declare that explicitly for both channels;
+        // a non-exported receiver would lose the manufacturer's music broadcasts.
         try {
-            if (Canal.PLAY && android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, 2 /* RECEIVER_EXPORTED */);
+            if (android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED);
             else ctx.registerReceiver(receiver, f);
             registered = true;
         } catch (Throwable ignored) { }
