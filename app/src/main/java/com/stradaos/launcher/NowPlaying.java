@@ -98,7 +98,7 @@ public class NowPlaying {
         // a non-exported receiver would lose the manufacturer's music broadcasts.
         try {
             if (android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED);
-            else ctx.registerReceiver(receiver, f);
+            else registerLegacyReceiver(f);
             registered = true;
         } catch (Throwable ignored) { }
         registerDisplay();
@@ -107,6 +107,14 @@ public class NowPlaying {
             ui.removeCallbacks(twAsk);
             ui.postDelayed(twAsk, 1500);
         }
+    }
+
+    /** Legacy platforms do not define the exported/not-exported receiver contract introduced in API33. */
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private void registerLegacyReceiver(IntentFilter filter) {
+        if (android.os.Build.VERSION.SDK_INT >= 33)
+            throw new IllegalStateException("Use explicit exported registration on API33+");
+        ctx.registerReceiver(receiver, filter);
     }
 
     /** Pide la canción a com.tw.bt al arrancar y cada 90 s (si su proceso se reinicia, deja de avisar). */

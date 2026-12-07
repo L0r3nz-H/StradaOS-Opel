@@ -140,3 +140,12 @@ The debug runtime gate now probes document-picker fallbacks and early tree/grant
 returns on API16/19, alongside the existing checks on all eight emulator APIs.
 The report validator requires this additional result, so missing coverage blocks.
 Updated hosted lint XML, builds, signing and both matrices remain pending.
+
+
+The follow-up 2.47 hosted lint report reduced the remaining findings to one
+UnspecifiedRegisterReceiverFlag on the API<33 legacy branch. Registration on
+API33+ already uses the named RECEIVER_EXPORTED flag for external metadata.
+The legacy overload is isolated in one method with a runtime rejection of API33+
+and a documented, method-scoped lint exception. This preserves old Android's
+registration behavior without suppressing checks on modern registration or the
+rest of the player. Original/signed emulator matrices remain required.
