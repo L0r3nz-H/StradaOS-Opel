@@ -1,0 +1,10 @@
+{
+  "card_native_click": true,
+  "legacy_document_guards": true,
+  "kernel_entropy_and_stable_license_id": true,
+  "api": 19,
+  "physical_sides_and_rtl": true,
+  "handle_click_tap_swipe_cancel": true,
+  "success": true,
+  "monochrome_notification": true
+}
