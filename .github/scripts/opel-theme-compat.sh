@@ -37,7 +37,7 @@ assert prefs.get('opel_projection')=='aa', 'Opel projection setting lost'
 assert prefs.get('opel_theme')=='light', 'Opel theme setting lost'
 PY
 }
-for theme in aurora cobalto carbono cards cockpit; do
+for theme in aurora cobalto carbono cards cockpit mirage; do
   go idioma:en
   go pref:home_layout=standard
   go pref:design=stradaos
@@ -58,6 +58,9 @@ for theme in aurora cobalto carbono cards cockpit; do
   fi
   if [ "$theme" = cockpit ]; then
     grep -Fq 'class="com.stradaos.launcher.Cockpit$Gauge"' "$OUT/theme-$theme-standard.xml"
+  fi
+  if [ "$theme" = mirage ]; then
+    grep -Fq 'class="com.stradaos.launcher.Mirage$Card"' "$OUT/theme-$theme-standard.xml"
   fi
   go pref:home_layout=compact_7
   go pref:design=opel_navi_900_modern
@@ -93,6 +96,9 @@ for theme in aurora cobalto carbono cards cockpit; do
   fi
   if [ "$theme" = cockpit ]; then
     grep -Fq 'class="com.stradaos.launcher.Cockpit$Gauge"' "$OUT/theme-$theme-standard-restored.xml"
+  fi
+  if [ "$theme" = mirage ]; then
+    grep -Fq 'class="com.stradaos.launcher.Mirage$Card"' "$OUT/theme-$theme-standard-restored.xml"
   fi
   if grep -q 'OPEL · STRADAOS' "$OUT/theme-$theme-standard-restored.xml"; then
     echo '::error::Opel layout persisted after returning to standard'; exit 1

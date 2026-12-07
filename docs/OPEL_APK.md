@@ -662,3 +662,42 @@ pending release marker remains unchanged: baseline is the published 2.43.0 commi
 versionCode 81 increases over baseline 80, and the unused preview tag is unchanged.
 The corrective candidate must pass all build/signing/lint and both full emulator
 matrices before replacing main and dispatching publication again.
+
+
+## Completed 2.44.0 and pending 2.47.0 sync — 2026-12-07
+
+[Opel 2.44.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.44.0-preview.1)
+was published from `bdc68ee870ec1b9a0850740918b27659691d8c32` by successful hosted
+workflow `47212685408`. Build/unit/lint/signature/certificate/metadata checks and
+both full eight-API emulator matrices passed. Debug/Opel/release lint XML had
+zero Error/Fatal/Warning findings and the retained targetSdk policy information.
+The immutable tag and release asset digests match the tested preflight. APK SHA256:
+`0c27d0a29dac5a648a1c43177c22a38fbcc44adc69a4414422a874c0163d5b65`.
+Stable Latest remains 2.22.0.
+
+The candidate merges only published stable `v2.47.0`, release ID 471853132,
+resolved commit `a7926b14fdcc2804a7a2ace457f5c4c40643b92d`, onto that Opel main
+baseline. Version `2.47.0-opel`, versionCode 84, includes released 2.45 phone
+interaction/rotation, 2.46 Mirage Glass and 2.47 Topway Bluetooth integration,
+optional startup/Home return and OBD language/voice improvements.
+
+Conflicts retain safe location access, Opel compact media release and weather,
+clock/map/settings visibility, independent modes, CarPlay/Android Auto selection,
+Astra fallback, package/name and official-update separation. Upstream phone-panel
+navigation layout changes retain physical vehicle sides and the checked USB
+permission PendingIntent remains mutable only on API31+. Kernel entropy, prior
+lint corrections and all runtime gates remain. Programmatic Mirage/Link views
+have the same documented constructor exceptions as other runtime-only themes.
+
+The default GitHub build stays minSdk16/targetSdk28. An explicit guard prevents
+building Opel tasks with upstream's optional -Pplay mode. The inherited Play
+publisher is original-repo-only, as are stable/debug/license publishers; no Pages
+deployment is added. Both complete matrices, strict warning-as-error lint XML
+comparison and all publisher dependencies remain. The API30 theme gate adds
+Mirage → Opel → restart → Mirage using actual Mirage Card views and preserved
+preferences. Official update.json remains unchanged. Candidate checks are pending
+on GitHub runners; no Android tooling/builds or key exports occur on the VPS.
+
+API17, physical phone touch/rotation/decoding, Topway/manufacturer Bluetooth,
+factory-launcher interception, overlay permissions, real billing, exhaustive
+Mirage interaction and separate screenshot/Play regressions remain test limits.

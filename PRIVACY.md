@@ -20,6 +20,7 @@ StradaOS has **no accounts, advertising, trackers, or analytics**, and does not 
 - **Optional fault-code AI:** only after configuring your API key in Vehicle → AI settings, requests go to `api.anthropic.com` or your configured endpoint.
 - **Optional online cover art:** only when enabled, `musicbrainz.org`, `itunes.apple.com` and `api.deezer.com` receive the title and artist; images come from `coverartarchive.org`, `archive.org`, `mzstatic.com` and `dzcdn.net`. Covers are cached locally. On Android 4.x, a failed secure connection may be retried over unencrypted HTTP with the same title/artist or image data.
 - **Optional phone screen (StradaOS Link):** enabled only in Settings → Connection. The head unit advertises on the local Wi-Fi network and receives screen video from the phone you connect. Video remains on the local network, is not sent to internet servers and is not recorded.
+- **Routes and destination search:** optional requests go to Photon (Komoot), Nominatim, OSRM/routing.openstreetmap.de and TomTom only with your own key.
 - **Updates:** GitHub (`api.github.com`, `raw.githubusercontent.com`) and jsDelivr are used to check for new releases. This can be disabled in *Settings → About*. The separate Opel edition does not offer standard StradaOS updates.
 
 ## Permissions
@@ -29,3 +30,5 @@ StradaOS has **no accounts, advertising, trackers, or analytics**, and does not 
 - **Storage:** optionally locates or saves offline-map files in `Download/StradaOS`.
 
 Diagnostics exported through *Settings → System → Export diagnostics* are saved on the device. They are shared only if you choose to share them.
+
+The optional return-to-launcher accessibility feature observes when the factory launcher appears and returns to StradaOS. It does not transmit this information. Opel builds do not enable Google Play billing.
