@@ -1321,7 +1321,6 @@ public class Main extends Activity {
         }}, 1500);
     }
 
-    @Override
     /** 2.49 (#125): vuelve al tablero desde lo que esté abierto encima (Ajustes, paneles, cajón, video grande, Explorar). */
     private void goDashboard() {
         try {
@@ -1336,6 +1335,7 @@ public class Main extends Activity {
         } catch (Throwable e) { android.util.Log.w("StradaOS", "Inicio: " + e); }
     }
 
+    @Override
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
         if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
