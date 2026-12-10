@@ -2284,3 +2284,8 @@ Paso a nivel adelante	Vasúti átjáró előre
 Reductor de velocidad adelante	Fekvőrendőr előre
 Peaje adelante	Útdíjkapu előre
 Túnel adelante	Alagút előre
+# 2.49
+Calles que cruzan	Keresztutcák
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Címkék a hamarosan keresztezett utcák nevével, mint a Google Térképen. A .map fájlból vagy nélküle az OpenStreetMapből jönnek az interneten
+Usar el mapa de internet si hay conexión	Internetes térkép használata, ha van kapcsolat
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	A .map fájl tartalék marad, amikor nincs internet. Kikapcsolva: a fájl területén mindig a fájl van használatban

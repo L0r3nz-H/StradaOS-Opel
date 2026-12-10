@@ -733,6 +733,9 @@ public class Main extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         closeDrawer();
+        // 2.49 (#125): el botón Inicio de la pantalla (con StradaOS ya delante) vuelve al tablero: cierra Ajustes y paneles
+        if (i != null && Intent.ACTION_MAIN.equals(i.getAction()) && i.hasCategory(Intent.CATEGORY_HOME)
+                && !i.getBooleanExtra("vehiculo", false) && !i.getBooleanExtra("celular", false) && i.getStringExtra("prueba") == null) goDashboard();
         if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         if (i != null && i.getBooleanExtra("celular", false)) h.post(new Runnable() { public void run() { openPhonePanel(); } });
         testHook(i);
@@ -1145,6 +1148,22 @@ public class Main extends Activity {
                     if (!on) RoadName.clear();
                     if (liveMap != null) liveMap.invalidate();
                 }
+                // 2.49: «cruces:1|0» (calles que cruzan), «cruces-demo:1|0» (dos globitos fijos), «mapa-respaldo:1|0» (interruptor del .map)
+                else if (v.startsWith("cruces:")) {
+                    boolean on = v.endsWith("1");
+                    prefs.edit().putBoolean("map_cross_names", on).apply(); LiveMapView.crossLabels = on;
+                    if (!on) CrossNames.clear();
+                    if (liveMap != null) liveMap.invalidate();
+                }
+                else if (v.startsWith("cruces-demo:")) {
+                    CrossNames.demo(v.endsWith("1"), wLat, wLon, LiveMapView.headingUp ? 90f : 0f);
+                    if (liveMap != null) liveMap.invalidate();
+                }
+                else if (v.startsWith("mapa-respaldo:")) {
+                    boolean on = v.endsWith("1");
+                    prefs.edit().putBoolean("map_file_backup", on).apply(); LiveMapView.fileBackup = on;
+                    LiveMapView.redrawAll();
+                }
                 else if (v.startsWith("calle-demo:")) {
                     String nm = v.substring(11).replace('_', ' ');   // «_» = espacio (adb corta en los espacios)
                     roadDemo = nm.length() > 0;
@@ -1303,6 +1322,20 @@ public class Main extends Activity {
     }
 
     @Override
+    /** 2.49 (#125): vuelve al tablero desde lo que esté abierto encima (Ajustes, paneles, cajón, video grande, Explorar). */
+    private void goDashboard() {
+        try {
+            if (welcome != null) return;   // la bienvenida termina sola
+            if (mirageWallOpen()) closeMirageWall();
+            if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
+            if (liveMap != null && liveMap.isExploring()) liveMap.follow();
+            if (vpanel != null && vpanel.isOpen()) vpanel.close();
+            if (ppanel != null && ppanel.isOpen()) ppanel.close();
+            if (settingsView != null) closeSettings();
+            closeDrawer();
+        } catch (Throwable e) { android.util.Log.w("StradaOS", "Inicio: " + e); }
+    }
+
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
         if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
@@ -3832,6 +3865,8 @@ public class Main extends Activity {
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         // 2.43 (#85): nombre de la calle debajo de la flecha (del archivo .map o por internet, con calma)
         if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN);
+        // 2.49: calles que cruzan (globitos como en Google Maps)
+        CrossNames.update(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
     }
@@ -13972,6 +14007,13 @@ public class Main extends Activity {
                 if (i == 0) RoadName.clear();
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
+        // 2.49: globitos con las calles que vas a cruzar
+        toggle(mo, "Calles que cruzan", "Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet",
+            prefs.getBoolean("map_cross_names", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("map_cross_names", i == 1).apply(); LiveMapView.crossLabels = i == 1;
+                if (i == 0) CrossNames.clear();
+                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+            }});
         // #68: «Abajo» deja ver más camino por delante al navegar con el mapa según la dirección (Centro = como siempre)
         segmented(mo, "Posición del carro", "Abajo: ves más camino por delante, con o sin ruta (con el mapa según tu dirección)",
             new String[]{"Centro", "Abajo"}, prefs.getInt("map_car_pos", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
@@ -14047,6 +14089,12 @@ public class Main extends Activity {
         if (mf.length() > 0) {
             row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("No se pudo abrir: " + LiveMapView.fileErr),
                 "Toca para dejar de usarlo o borrarlo", null, new Runnable() { public void run() { mapFileOptions(); } });
+            // 2.49: con internet, el mapa de internet; el archivo solo sin conexión
+            toggle(off, "Usar el mapa de internet si hay conexión", "El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo",
+                prefs.getBoolean("map_file_backup", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("map_file_backup", i == 1).apply(); LiveMapView.fileBackup = i == 1;
+                    LiveMapView.redrawAll(); showSettings(settingsCat);
+                }});
         }
         row(off, "Descargar un mapa", "Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet", null,
             new Runnable() { public void run() {

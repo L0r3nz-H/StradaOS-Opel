@@ -844,7 +844,7 @@ public class OfflineMap {
         if (!contains(lat, lon)) return null;
         final int z = 16;
         int x = (int) tileX(lon, z), y = (int) tileY(lat, z);
-        Data d = read(z, x, y, 256f);
+        Data d = roadTile(x, y);
         double px = (lonX(lon, z) - x) * 256, py = (latY(lat, z) - y) * 256;
         double mpp = 40075016.686 * Math.cos(Math.toRadians(lat)) / (256.0 * (1 << z));   // metros por px
         boolean hasBr = !Float.isNaN(br);
@@ -870,6 +870,63 @@ public class OfflineMap {
                         score += 22 * Math.abs(Math.sin(diff));   // de lado: hasta 22 m «más lejos» (doble sentido: da igual ida o vuelta)
                     }
                     if (score < best) { best = score; out = nm; }
+                }
+            }
+        }
+        return out;
+    }
+
+    // ── 2.49: vías con nombre de las teselas z16 (nombre de la calle y calles que cruzan) ──
+    // Leer una tesela z16 en una pantalla lenta tarda (Picanto: hasta segundos con el mapa dibujándose a la vez); se
+    // guardan las últimas 9 ya leídas, solo con las vías, para que las consultas siguientes en la misma zona sean al momento.
+    private final LinkedHashMap<Long, Data> roadTiles = new LinkedHashMap<Long, Data>(12, 0.75f, true) {
+        protected boolean removeEldestEntry(Map.Entry<Long, Data> e) { return size() > 9; }
+    };
+
+    private Data roadTile(int x, int y) throws IOException {
+        long k = ((long) x << 32) | (y & 0xffffffffL);
+        synchronized (roadTiles) { Data d = roadTiles.get(k); if (d != null) return d; }
+        Data all = read(16, x, y, 256f), d = new Data();
+        for (W w : all.ways) if (w.kind >= ROAD && w.pts != null) d.ways.add(w);
+        synchronized (roadTiles) { roadTiles.put(k, d); }
+        return d;
+    }
+
+    /** Vía con nombre en grados: p = lat0, lon0, lat1, lon1… (una por tramo de la geometría). */
+    static final class Named {
+        String name;
+        double[] p;
+    }
+
+    /** Vías con nombre (o número) a menos de r metros, sin caminos ni vías de servicio. */
+    ArrayList<Named> namedWaysNear(double lat, double lon, double r) throws IOException {
+        ArrayList<Named> out = new ArrayList<Named>();
+        if (!contains(lat, lon)) return out;
+        final int z = 16;
+        double dLa = r / 111320.0, dLo = r / (111320.0 * Math.max(0.2, Math.cos(Math.toRadians(lat))));
+        int x0 = (int) tileX(lon - dLo, z), x1 = (int) tileX(lon + dLo, z);
+        int y0 = (int) tileY(lat + dLa, z), y1 = (int) tileY(lat - dLa, z);
+        double n = 1 << z;
+        for (int x = x0; x <= x1; x++) {
+            for (int y = y0; y <= y1; y++) {
+                Data d = roadTile(x, y);
+                for (W w : d.ways) {
+                    if (w.kind < ROAD + 2) continue;   // track y service: casi nunca tienen nombre y estorban
+                    String nm = w.name != null ? w.name.trim() : "";
+                    if (nm.length() == 0 && w.ref != null) nm = w.ref.trim();
+                    if (nm.length() == 0) continue;
+                    for (float[] p : w.pts) {
+                        if (p.length < 4) continue;
+                        Named a = new Named();
+                        a.name = nm;
+                        a.p = new double[p.length];
+                        for (int i = 0; i + 1 < p.length; i += 2) {
+                            double gx = x + p[i] / 256.0, gy = y + p[i + 1] / 256.0;
+                            a.p[i] = Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - 2 * gy / n))));
+                            a.p[i + 1] = gx / n * 360 - 180;
+                        }
+                        out.add(a);
+                    }
                 }
             }
         }

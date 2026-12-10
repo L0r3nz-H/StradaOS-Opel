@@ -2299,3 +2299,8 @@ Paso a nivel adelante	前方铁路道口
 Reductor de velocidad adelante	前方减速带
 Peaje adelante	前方收费站
 Túnel adelante	前方隧道
+# 2.49
+Calles que cruzan	交叉街道
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	像 Google 地图一样，显示即将经过的街道名称标签。来自 .map 文件；没有文件时通过互联网来自 OpenStreetMap
+Usar el mapa de internet si hay conexión	有网络时使用在线地图
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	.map 文件作为没有网络时的备用。关闭：在文件覆盖范围内始终使用文件

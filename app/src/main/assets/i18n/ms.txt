@@ -2299,3 +2299,8 @@ Paso a nivel adelante	Lintasan kereta api di hadapan
 Reductor de velocidad adelante	Bonggol jalan di hadapan
 Peaje adelante	Tol di hadapan
 Túnel adelante	Terowong di hadapan
+# 2.49
+Calles que cruzan	Jalan bersilang
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Label dengan nama jalan yang akan anda lintasi, seperti dalam Google Maps. Diambil daripada fail .map atau, tanpanya, daripada OpenStreetMap melalui internet
+Usar el mapa de internet si hay conexión	Guna peta internet jika bersambung
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Fail .map disimpan sebagai sandaran apabila tiada internet. Mati: di dalam kawasan fail, fail sentiasa digunakan

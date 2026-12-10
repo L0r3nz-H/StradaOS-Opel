@@ -2299,3 +2299,8 @@ Paso a nivel adelante	Passage à niveau devant
 Reductor de velocidad adelante	Ralentisseur devant
 Peaje adelante	Péage devant
 Túnel adelante	Tunnel devant
+# 2.49
+Calles que cruzan	Rues transversales
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Étiquettes avec le nom des rues que vous allez croiser, comme dans Google Maps. Elles viennent du fichier .map ou, sans lui, d'OpenStreetMap par internet
+Usar el mapa de internet si hay conexión	Utiliser la carte internet si connecté
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Le fichier .map sert de secours quand il n'y a pas d'internet. Désactivé : dans la zone du fichier, le fichier est toujours utilisé

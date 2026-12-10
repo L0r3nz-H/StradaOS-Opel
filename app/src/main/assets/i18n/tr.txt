@@ -2301,3 +2301,8 @@ Paso a nivel adelante	İleride hemzemin geçit
 Reductor de velocidad adelante	İleride hız kesici
 Peaje adelante	İleride gişe
 Túnel adelante	İleride tünel
+# 2.49
+Calles que cruzan	Kesişen sokaklar
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Google Haritalar'daki gibi, birazdan geçeceğiniz sokakların adlarını gösteren etiketler. .map dosyasından ya da dosya yoksa internet üzerinden OpenStreetMap'ten gelir
+Usar el mapa de internet si hay conexión	Bağlantı varsa internet haritasını kullan
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	İnternet olmadığında .map dosyası yedek olarak kalır. Kapalı: dosyanın alanı içinde her zaman dosya kullanılır

@@ -2299,3 +2299,8 @@ Paso a nivel adelante	معبر سكة حديد أمامك
 Reductor de velocidad adelante	مطب سرعة أمامك
 Peaje adelante	رسوم طريق أمامك
 Túnel adelante	نفق أمامك
+# 2.49
+Calles que cruzan	الشوارع المتقاطعة
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	ملصقات بأسماء الشوارع التي ستعبرها، كما في خرائط Google. تأتي من ملف .map أو، بدونه، من OpenStreetMap عبر الإنترنت
+Usar el mapa de internet si hay conexión	استخدام خريطة الإنترنت عند الاتصال
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	يبقى ملف .map احتياطيًا عند عدم وجود إنترنت. عند الإيقاف: داخل منطقة الملف يُستخدم الملف دائمًا

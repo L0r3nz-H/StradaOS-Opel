@@ -2303,3 +2303,8 @@ Paso a nivel adelante	Level crossing ahead
 Reductor de velocidad adelante	Speed bump ahead
 Peaje adelante	Toll ahead
 Túnel adelante	Tunnel ahead
+# 2.49
+Calles que cruzan	Cross streets
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Labels with the names of the streets you are about to cross, like in Google Maps. They come from the .map file or, without it, from OpenStreetMap over the internet
+Usar el mapa de internet si hay conexión	Use the internet map when connected
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	The .map file is kept as a backup for when there is no internet. Off: inside the file's area the file is always used

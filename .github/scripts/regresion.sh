@@ -259,6 +259,33 @@ if part 1; then
   step calle-normal calle-demo: 2
   step calle-off calle:0 2
   step calle-on calle:1 2
+  # ── 2.49: calles que cruzan (globitos como en Google Maps) en 2D, 3D y «Abajo»; interruptor del .map; Inicio (#125) ──
+  step cruces-demo cruces-demo:1 3
+  step cruces-calle calle-demo:Calle_16 3
+  step cruces-3d mapa-3d:1 4
+  step cruces-3d-rumbo rumbo:1 5
+  step cruces-3d-abajo carro:abajo 4
+  step cruces-centro carro:centro 2
+  step cruces-2d mapa-3d:0 3
+  step cruces-norte rumbo:0 3
+  for t in faro carbono cards cockpit mirage; do step "cruces-$t" "tema-premium:$t" 6; done
+  step cruces-sin-premium tema-premium: 6
+  step cruces-demo-fin cruces-demo:0 2
+  step cruces-calle-fin calle-demo: 2
+  step cruces-off cruces:0 2
+  step cruces-on cruces:1 2
+  step mapa-respaldo-on mapa-respaldo:1 3
+  step mapa-respaldo-ajustes ajustes:7 4
+  scroll; scroll; shot "$(printf %03d $N)-mapa-respaldo-ajustes-abajo"
+  step mapa-respaldo-off mapa-respaldo:0 2
+  # #126: un .map que todavía no está (memoria o USB sin montar al encender): se reintenta solo sin cerrarse
+  step mapa-archivo-falta mapa-archivo:/sdcard/Download/no-esta-todavia.map 12
+  step mapa-archivo-falta-diag ajustes:7 4
+  step mapa-archivo-quitar mapa-archivo: 3
+  # #125: con Ajustes abiertos, el Inicio de la pantalla (intent HOME, como el botón de la casita) vuelve al tablero
+  step inicio-ajustes ajustes:7 4
+  b0=$(pid); adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n $ACT >/dev/null 2>&1; sleep 4
+  N=$((N+1)); shot "$(printf %03d $N)-inicio-tablero"; echo "$(printf %03d $N)-inicio-tablero HOME pid:$b0→$(pid)" >> $OUT/pasos.txt
   step video-vel-0 video-vel:0 1
   step centro-video centro:video 9
   step video-solo video-modo:1 5

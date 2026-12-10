@@ -2274,3 +2274,8 @@ Paso a nivel adelante	Впереди железнодорожный переез
 Reductor de velocidad adelante	Впереди лежачий полицейский
 Peaje adelante	Впереди платный пункт
 Túnel adelante	Впереди тоннель
+# 2.49
+Calles que cruzan	Пересекаемые улицы
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Метки с названиями улиц, которые вы скоро пересечёте, как в Google Картах. Берутся из файла .map или, без него, из OpenStreetMap через интернет
+Usar el mapa de internet si hay conexión	Использовать интернет-карту при подключении
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Файл .map остаётся запасным, когда нет интернета. Выкл.: в области файла всегда используется файл

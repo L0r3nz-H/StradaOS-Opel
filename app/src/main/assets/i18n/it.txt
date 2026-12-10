@@ -2299,3 +2299,8 @@ Paso a nivel adelante	Passaggio a livello più avanti
 Reductor de velocidad adelante	Dosso più avanti
 Peaje adelante	Pedaggio più avanti
 Túnel adelante	Galleria più avanti
+# 2.49
+Calles que cruzan	Vie che incroci
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Etichette con il nome delle vie che stai per incrociare, come in Google Maps. Vengono dal file .map o, senza di esso, da OpenStreetMap via internet
+Usar el mapa de internet si hay conexión	Usa la mappa internet se connesso
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Il file .map resta di riserva per quando non c'è internet. Spento: nell'area del file si usa sempre il file

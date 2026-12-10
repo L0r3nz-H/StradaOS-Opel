@@ -2278,3 +2278,8 @@ Paso a nivel adelante	Przejazd kolejowy przed tobą
 Reductor de velocidad adelante	Próg zwalniający przed tobą
 Peaje adelante	Punkt poboru opłat przed tobą
 Túnel adelante	Tunel przed tobą
+# 2.49
+Calles que cruzan	Przecznice
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Etykiety z nazwami ulic, które zaraz przetniesz, jak w Mapach Google. Pochodzą z pliku .map lub, bez niego, z OpenStreetMap przez internet
+Usar el mapa de internet si hay conexión	Używaj mapy z internetu, gdy jest połączenie
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Plik .map zostaje jako zapas, gdy nie ma internetu. Wyłączone: w obszarze pliku zawsze używany jest plik

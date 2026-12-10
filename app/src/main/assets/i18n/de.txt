@@ -2299,3 +2299,8 @@ Paso a nivel adelante	Bahnübergang voraus
 Reductor de velocidad adelante	Bodenwelle voraus
 Peaje adelante	Mautstelle voraus
 Túnel adelante	Tunnel voraus
+# 2.49
+Calles que cruzan	Querstraßen
+Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Schilder mit den Namen der Straßen, die du gleich kreuzt, wie in Google Maps. Sie kommen aus der .map-Datei oder, ohne sie, über das Internet von OpenStreetMap
+Usar el mapa de internet si hay conexión	Internetkarte verwenden, wenn verbunden
+El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Die .map-Datei bleibt als Reserve für Fahrten ohne Internet. Aus: Im Bereich der Datei wird immer die Datei verwendet

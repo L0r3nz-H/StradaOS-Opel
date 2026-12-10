@@ -71,6 +71,42 @@ public class LiveMapView extends View {
     // ── mapa sin conexión (archivo .map), compartido entre vistas ──
     static OfflineMap fileMap;
     static String fileErr;
+    // 2.49 (#126): al encender el carro, la memoria o la USB del .map a veces todavía no está lista y abrirlo falla; antes
+    // no se volvía a intentar hasta entrar a Ajustes → Mapa. Ahora se reintenta solo (3 s, 6 s, 10 s… hasta ~5 min) y
+    // las vistas del mapa se redibujan al lograrlo.
+    private static int fileTries;
+    private static long fileRetryAt;
+    static String fileRetryInfo = "";
+    private static final Handler FILE_UI = new Handler(Looper.getMainLooper());
+    private static final java.util.ArrayList<java.lang.ref.WeakReference<LiveMapView>> VIEWS = new java.util.ArrayList<java.lang.ref.WeakReference<LiveMapView>>();
+
+    private static void fileRetry(final Context c) {
+        if (fileTries >= 30) return;
+        long wait = fileTries < 3 ? 3000 : fileTries < 6 ? 6000 : 10000;
+        fileTries++;
+        fileRetryAt = android.os.SystemClock.uptimeMillis() + wait;
+        final Context app = c.getApplicationContext();
+        FILE_UI.removeCallbacksAndMessages(null);
+        FILE_UI.postDelayed(new Runnable() { public void run() {
+            if (fileMap != null || app.getSharedPreferences("launcher", 0).getString("map_file", "").length() == 0) return;
+            loadFile(app);
+            if (fileMap != null) {
+                fileRetryInfo = "abierto en el intento " + (fileTries + 1);
+                android.util.Log.i("StradaMapa", "mapa sin conexión abierto en el intento " + (fileTries + 1));
+                redrawAll();
+            }
+        }}, wait);
+    }
+
+    /** Redibuja todas las vistas del mapa (el .map se abrió o cambió). */
+    static void redrawAll() {
+        synchronized (VIEWS) {
+            for (int i = VIEWS.size() - 1; i >= 0; i--) {
+                LiveMapView v = VIEWS.get(i).get();
+                if (v == null) VIEWS.remove(i); else { v.netCheckAt = 0; v.invalidate(); }
+            }
+        }
+    }
 
     /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file». */
     static void loadFile(Context c) {
@@ -78,7 +114,7 @@ public class LiveMapView extends View {
         String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
         if (p.length() == 0) {
             if (fileMap != null) { fileMap.close(); mem.evictAll(); }
-            fileMap = null; fileErr = null;
+            fileMap = null; fileErr = null; fileTries = 0;
             return;
         }
         if (fileMap != null && fileMap.id.equals(p)) return;
@@ -90,6 +126,7 @@ public class LiveMapView extends View {
             fileErr = null;
         } catch (Throwable e) {
             fileErr = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            fileRetry(c);
         }
     }
 
@@ -306,7 +343,11 @@ public class LiveMapView extends View {
         loadFile(c);
         tilt3d = sp.getBoolean("map_tilt", false);
         roadLabel = sp.getBoolean("map_road_name", true);
+        crossLabels = sp.getBoolean("map_cross_names", true);
+        fileBackup = sp.getBoolean("map_file_backup", false);
         RoadName.onChange = new Runnable() { public void run() { invalidate(); } };
+        CrossNames.onChange = RoadName.onChange;
+        synchronized (VIEWS) { VIEWS.add(new java.lang.ref.WeakReference<LiveMapView>(this)); }
         roadBg.setStyle(Paint.Style.FILL);
         roadTxt.setTextSize(14 * s);
         roadTxt.setFakeBoldText(true);
@@ -364,6 +405,7 @@ public class LiveMapView extends View {
      * el reproductor de Carbono, el borde del hueco de Cabina) va encima; si tampoco, no se dibuja.
      */
     private void drawRoadName(Canvas c, float x, float y, float w, float h) {
+        roadR.setEmpty();
         String n = RoadName.current();
         if (n == null) return;
         float l = leftInset + 8 * s, r = w - rightInset - 8 * s;
@@ -393,6 +435,86 @@ public class LiveMapView extends View {
         roadTxt.setColor(light ? 0xFF1A1D24 : 0xFFFFFFFF);
         Paint.FontMetrics fm = roadTxt.getFontMetrics();
         c.drawText(t, px + padX, py + ph / 2f - (fm.ascent + fm.descent) / 2f, roadTxt);
+    }
+
+    // ── 2.49: calles que cruzan (CrossNames), globitos como los de Google Maps ──
+    static boolean crossLabels = true;
+    private final Paint crossBg = new Paint(Paint.ANTI_ALIAS_FLAG), crossTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF crossR = new RectF();
+    private final java.util.ArrayList<RectF> crossUsed = new java.util.ArrayList<RectF>();
+    private final float[] projP = new float[4];
+
+    /** Lugar en pantalla de (lat, lon) con el giro y la inclinación de este cuadro → projP[i], projP[i+1]. */
+    private void project(double lat, double lon, int i, double fx, double fy, float cx, float cy, float ts, int n, float mapBr, boolean rot, boolean tilted) {
+        float x = mapX(lon, fx, cx, ts, n), y = mapY(lat, fy, cy, ts, n);
+        if (rot) {
+            double r = Math.toRadians(-mapBr);
+            float dx = x - cx, dy = y - cy, co = (float) Math.cos(r), si = (float) Math.sin(r);
+            x = cx + dx * co - dy * si; y = cy + dx * si + dy * co;
+        }
+        projP[i] = x; projP[i + 1] = y;
+    }
+
+    private void drawCrossNames(Canvas c, double fx, double fy, float cx, float cy, float ts, int n, float mapBr, boolean rot, boolean tilted,
+                                float vL, float vT, float vR, float vB, float w, float h, long now) {
+        CrossNames.Label[] ls = CrossNames.labels();
+        if (ls.length == 0) return;
+        float l = Math.max(vL, leftInset) + 6 * s, r = Math.min(vR, w - rightInset) - 6 * s;
+        float top = vT + (tilted ? (vB - vT) * 0.16f : 6 * s);
+        float bottom = Math.min(vB, h - Math.max(coverB, ctlBottom)) - 6 * s;
+        if (fadeEdge == 2 && fadeLen > 0) bottom = Math.min(bottom, h - fadeLen * 0.55f);
+        float ph = 22 * s, padX = 8 * s, gap = 10 * s;
+        crossTxt.setTextSize(12 * s);
+        crossTxt.setFakeBoldText(true);
+        crossUsed.clear();
+        if (!roadR.isEmpty()) crossUsed.add(new RectF(roadR));
+        crossUsed.add(new RectF(cx - 22 * s, cy - 26 * s, cx + 22 * s, cy + 22 * s));   // la flecha del carro
+        boolean light = Main.MAP_LIGHT, fadingIn = false;
+        for (CrossNames.Label lb : ls) {
+            project(lb.la, lb.lo, 0, fx, fy, cx, cy, ts, n, mapBr, rot, tilted);
+            project(lb.sla, lb.slo, 2, fx, fy, cx, cy, ts, n, mapBr, rot, tilted);
+            if (tilted) tiltM.mapPoints(projP);
+            float px = projP[0], py = projP[1], qx = projP[2], qy = projP[3];
+            if (Float.isNaN(px) || Float.isNaN(py) || Float.isInfinite(px) || Float.isInfinite(py)) continue;
+            if (py < top || py > bottom || px < l - 40 * s || px > r + 40 * s) continue;
+            String t = android.text.TextUtils.ellipsize(lb.text, new android.text.TextPaint(crossTxt), 150 * s, android.text.TextUtils.TruncateAt.END).toString();
+            if (t.length() == 0) continue;
+            float pw = crossTxt.measureText(t) + 2 * padX;
+            // del lado de la pantalla hacia donde sigue la calle; centrado en la altura del cruce
+            boolean right = qx >= px;
+            float x0 = right ? px + gap : px - gap - pw, y0 = py - ph / 2f;
+            if (x0 < l) x0 = l; if (x0 + pw > r) x0 = r - pw;
+            if (x0 < l) continue;
+            crossR.set(x0, y0, x0 + pw, y0 + ph);
+            boolean hit = false;
+            for (RectF u : crossUsed) if (RectF.intersects(u, crossR)) { hit = true; break; }
+            if (hit) {   // del otro lado, si allá cabe
+                x0 = right ? px - gap - pw : px + gap;
+                if (x0 < l || x0 + pw > r) continue;
+                crossR.set(x0, y0, x0 + pw, y0 + ph);
+                hit = false;
+                for (RectF u : crossUsed) if (RectF.intersects(u, crossR)) { hit = true; break; }
+                if (hit) continue;
+            }
+            crossUsed.add(new RectF(crossR));
+            float a = lb.since == 0 ? 1f : Math.max(0f, Math.min(1f, (android.os.SystemClock.uptimeMillis() - lb.since) / 300f));
+            if (a < 1f) fadingIn = true;
+            int al = Math.round(a * 255);
+            crossBg.setStyle(Paint.Style.FILL);
+            crossBg.setColor(light ? 0xFFFFFFFF : 0xFF2A2D33);
+            crossBg.setAlpha(Math.round(al * 0.95f));
+            c.drawRoundRect(crossR, 6 * s, 6 * s, crossBg);
+            crossBg.setStyle(Paint.Style.STROKE);
+            crossBg.setStrokeWidth(Math.max(1, s));
+            crossBg.setColor(light ? 0x33000000 : 0x40FFFFFF);
+            crossBg.setAlpha(Math.round(al * (light ? 0.2f : 0.25f)));
+            c.drawRoundRect(crossR, 6 * s, 6 * s, crossBg);
+            crossTxt.setColor(light ? 0xFF3C4043 : 0xFFE8EAED);
+            crossTxt.setAlpha(al);
+            Paint.FontMetrics fm = crossTxt.getFontMetrics();
+            c.drawText(t, x0 + padX, y0 + ph / 2f - (fm.ascent + fm.descent) / 2f, crossTxt);
+        }
+        if (fadingIn) postInvalidateDelayed(FRAME_MS);
     }
 
     @Override
@@ -463,7 +585,26 @@ public class LiveMapView extends View {
     /** ¿La posición actual se dibuja desde el mapa sin conexión? */
     public boolean usingFile() {
         OfflineMap f = fileMap;
-        return f != null && !Double.isNaN(tLat) && f.contains(tLat, tLon);
+        return f != null && !netFirst() && !Double.isNaN(tLat) && f.contains(tLat, tLon);
+    }
+
+    // ── 2.49: «Usar el mapa de internet si hay conexión» (map_file_backup) ──
+    // Apagado (de fábrica) = como siempre: dentro del área del .map se usa el archivo. Encendido = con internet se usa el
+    // mapa de internet y el archivo solo cuando no hay conexión o las teselas de internet fallan (3 errores seguidos).
+    static boolean fileBackup;
+    private boolean netNow;
+    long netCheckAt;
+
+    boolean netFirst() {
+        if (!fileBackup || fileMap == null) return false;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - netCheckAt > 3000) {
+            netCheckAt = now;
+            boolean was = netNow;
+            netNow = Nav.hasNetwork(getContext());
+            if (was != netNow) invalidate();
+        }
+        return netNow && !netOffline;
     }
 
     /** Mapa claro → estilo oscuro (invierte y gira el tono 180°, como el "modo noche" de muchos mapas). */
@@ -516,12 +657,16 @@ public class LiveMapView extends View {
         String file = f != null
                 ? f.describe() + (usingFile() ? " · en uso" : " · fuera del área del archivo")
                     + (f.rendered > 0 ? "\nTeselas dibujadas desde el archivo: " + f.rendered + " · " + (f.renderMs / f.rendered) + " ms cada una" : "")
-                : fileErr != null ? "error: " + fileErr : "ninguno";
+                : fileErr != null ? "error: " + fileErr + (fileTries > 0 && fileTries < 30 ? " · reintentando (" + fileTries + ")" : "") : "ninguno";
+        if (f != null && fileRetryInfo.length() > 0) file += " · " + fileRetryInfo;
+        if (f != null && fileBackup) file += "\nUsar el mapa de internet si hay conexión: sí" + (netFirst() ? " (ahora internet)" : " (ahora el archivo)");
         return "Posición: " + (Double.isNaN(tLat) ? "sin GPS" : String.format(java.util.Locale.US, "%.5f, %.5f", tLat, tLon))
                 + "\nZoom: " + zoom + "\nMapa sin conexión: " + file
                 + "\nProveedor: " + NAMES[provider]
                 + (okCount == 0 && rounds > 0 ? " · ninguna fuente respondió (" + rounds + " vueltas)" : "")
                 + "\nTráfico en vivo: " + (trafficTpl() != null ? "activo" : "inactivo")
+                + "\nNombre de la calle: " + (roadLabel ? RoadName.info() : "apagado")
+                + "\nCalles que cruzan: " + (crossLabels ? CrossNames.lastInfo : "apagado")
                 + "\nVista: " + (tilt3d ? "3D" : "2D") + " · teselas en el último cuadro: " + lastTiles
                 + fps(0, "2D") + fps(1, "3D")
                 + "\nTeselas descargadas: " + okCount + " · en caché: " + cached
@@ -851,7 +996,7 @@ public class LiveMapView extends View {
     }
 
     private int maxZoom() {
-        OfflineMap fm = fileMap;
+        OfflineMap fm = netFirst() ? null : fileMap;
         if (fm != null && (exploring ? fm.contains(lat(eY), lon(eX)) : !Double.isNaN(dLat) && fm.contains(dLat, dLon))) return 18;
         return MAXZ[provider];
     }
@@ -1055,7 +1200,7 @@ public class LiveMapView extends View {
         viewCy = -1;
 
         if (ex || !Double.isNaN(dLat)) {
-            OfflineMap fm = fileMap;
+            OfflineMap fm = netFirst() ? null : fileMap;   // 2.49: con el interruptor y con internet, el mapa de internet
             int mz = maxZoom();
             if (zoom > mz) {
                 zoom = mz;
@@ -1221,7 +1366,8 @@ public class LiveMapView extends View {
             }
             if (!ex) {
                 if (bk == 0) drawMarker(c, cx, cy, rot);
-                if (bk == 0 && roadLabel) drawRoadName(c, cx, cy, w, h);
+                if (bk == 0 && roadLabel) drawRoadName(c, cx, cy, w, h); else roadR.setEmpty();
+                if (bk == 0 && crossLabels) drawCrossNames(c, fx, fy, cx, cy, ts, n, mapBr, rot, tilted, vL, vT, vR, vB, w, h, now);
             }
             else if (!Double.isNaN(dLat)) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
             if (ex && pinch != 1f) c.restore();
