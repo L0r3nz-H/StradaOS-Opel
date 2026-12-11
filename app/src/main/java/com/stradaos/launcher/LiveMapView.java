@@ -342,6 +342,7 @@ public class LiveMapView extends View {
         }
         loadFile(c);
         tilt3d = sp.getBoolean("map_tilt", false);
+        speedZoom = sp.getInt("map_speed_zoom", 0);
         roadLabel = sp.getBoolean("map_road_name", true);
         crossLabels = sp.getBoolean("map_cross_names", true);
         fileBackup = sp.getBoolean("map_file_backup", false);
@@ -420,8 +421,10 @@ public class LiveMapView extends View {
         if (t.length() == 0) return;
         float tw = roadTxt.measureText(t), pw = tw + 2 * padX;
         float py = y + 27 * s;
-        if (py + ph > bottom) py = y - 30 * s - ph;   // abajo no cabe: encima del carro
-        if (py < top || py + ph > bottom) return;
+        if (py + ph > bottom) py = Math.min(y - 30 * s - ph, Math.max(top, bottom - ph));   // abajo no cabe: encima del carro
+        // 2.49: antes, con el carro «Abajo» bajo el borde útil (panel o barra encima del mapa), tampoco cabía encima y no
+        // salía; ahora encima del carro basta con que quepa arriba (el carro mismo se ve ahí)
+        if (py < top) return;
         float px = Math.max(l, Math.min(r - pw, x - pw / 2f));
         roadR.set(px, py, px + pw, py + ph);
         boolean light = Main.MAP_LIGHT;
@@ -463,6 +466,7 @@ public class LiveMapView extends View {
         float top = vT + (tilted ? (vB - vT) * 0.16f : 6 * s);
         float bottom = Math.min(vB, h - Math.max(coverB, ctlBottom)) - 6 * s;
         if (fadeEdge == 2 && fadeLen > 0) bottom = Math.min(bottom, h - fadeLen * 0.55f);
+        bottom = Math.max(bottom, Math.min(cy + 8 * s, h - 4 * s));   // 2.49: hasta la altura del carro (antes se iban antes del cruce)
         float ph = 22 * s, padX = 8 * s, gap = 10 * s;
         crossTxt.setTextSize(12 * s);
         crossTxt.setFakeBoldText(true);
@@ -735,9 +739,33 @@ public class LiveMapView extends View {
     }
 
     private int autoLevel(float kmh) {
-        int near = (kmh > 70 ? 15 : kmh > 35 ? 16 : 17) + zoomBias;   // lo más cerca que puede estar a esta velocidad
-        int far = (kmh > 65 ? 15 : kmh > 30 ? 16 : 17) + zoomBias;    // lo más lejos (con el margen); entre los dos, se queda
+        int near, far;
+        if (speedZoom == 2) { near = far = 17; }                     // 2.49: «Nunca»: siempre cerca
+        else if (speedZoom == 0 && compact()) {
+            // 2.49 (Andrés, Picanto): en un recuadro de mapa pequeño o en 3D, alejar a 15 deja las calles ilegibles; aquí
+            // solo se aleja un nivel y desde 80 km/h (vuelve bajo 75)
+            near = kmh > 80 ? 16 : 17;
+            far = kmh > 75 ? 16 : 17;
+        } else {
+            near = kmh > 70 ? 15 : kmh > 35 ? 16 : 17;   // lo más cerca que puede estar a esta velocidad
+            far = kmh > 65 ? 15 : kmh > 30 ? 16 : 17;    // lo más lejos (con el margen); entre los dos, se queda
+        }
+        near += zoomBias; far += zoomBias;
         return Math.max(far, Math.min(zoom, near));
+    }
+
+    /** 2.49: «Alejar con la velocidad»: 0 = automático (menos en mapas pequeños o 3D), 1 = siempre (como antes), 2 = nunca. */
+    static int speedZoom;
+
+    /** ¿Recuadro de mapa pequeño (en unidades de la pantalla de 1024×600) o vista 3D? */
+    boolean compact() {
+        float w = getWidth() / s, h = getHeight() / s;
+        return tilt3d || (w > 0 && h > 0 && (h < 380 || w < 520));
+    }
+
+    /** Vuelve a calcular el zoom automático (cambió la opción o el 2D/3D). */
+    void refreshAutoZoom() {
+        if (!userZoom && !exploring && !Double.isNaN(tLat)) { zoomTo(autoLevel(lastKmh), true); invalidate(); }
     }
 
     /** Va al nivel z: con anim, desde el zoom que se ve ahora (también si iba a medio camino); si no, de golpe. */

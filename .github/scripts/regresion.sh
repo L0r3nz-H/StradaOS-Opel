@@ -274,6 +274,10 @@ if part 1; then
   step cruces-calle-fin calle-demo: 2
   step cruces-off cruces:0 2
   step cruces-on cruces:1 2
+  # 2.49 r2: alejar con la velocidad (0 automático, 1 siempre, 2 nunca)
+  step zoom-vel-nunca zoom-velocidad:2 3
+  step zoom-vel-siempre zoom-velocidad:1 3
+  step zoom-vel-auto zoom-velocidad:0 3
   step mapa-respaldo-on mapa-respaldo:1 3
   step mapa-respaldo-ajustes ajustes:7 4
   scroll; scroll; shot "$(printf %03d $N)-mapa-respaldo-ajustes-abajo"

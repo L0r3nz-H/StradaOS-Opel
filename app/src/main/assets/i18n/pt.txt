@@ -2307,3 +2307,9 @@ Calles que cruzan	Ruas que cruzam
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Balões com o nome das ruas que você vai cruzar, como no Google Maps. Vêm do arquivo .map ou, sem ele, do OpenStreetMap pela internet
 Usar el mapa de internet si hay conexión	Usar o mapa da internet se houver conexão
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	O arquivo .map fica de reserva para quando não há internet. Desligado: dentro da área do arquivo, usa-se sempre o arquivo
+# 2.49 r2
+Alejar con la velocidad	Afastar com a velocidade
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automático: em mapas pequenos ou em 3D afasta pouco e só na estrada. Sempre: como antes. Nunca: o mapa fica perto
+Siempre	Sempre
+Nunca	Nunca
+Música de la pantalla	Música da tela

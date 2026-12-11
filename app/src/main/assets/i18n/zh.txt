@@ -2304,3 +2304,9 @@ Calles que cruzan	交叉街道
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	像 Google 地图一样，显示即将经过的街道名称标签。来自 .map 文件；没有文件时通过互联网来自 OpenStreetMap
 Usar el mapa de internet si hay conexión	有网络时使用在线地图
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	.map 文件作为没有网络时的备用。关闭：在文件覆盖范围内始终使用文件
+# 2.49 r2
+Alejar con la velocidad	随速度缩小
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	自动：在小地图或 3D 下只稍微缩小，且仅在公路上。始终：与以前相同。从不：地图保持近景
+Siempre	始终
+Nunca	从不
+Música de la pantalla	屏幕的音乐

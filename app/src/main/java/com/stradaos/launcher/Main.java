@@ -511,6 +511,7 @@ public class Main extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        front = true;
         if (videoCard != null) videoCard.onResume();
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
@@ -701,6 +702,7 @@ public class Main extends Activity {
     protected void onPause() {
         super.onPause();
         resumed = false;
+        front = false;
         if (videoCard != null) videoCard.onPause();
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
@@ -1140,7 +1142,14 @@ public class Main extends Activity {
                 else if (v.startsWith("mapa-3d:")) {
                     boolean on = v.endsWith("1");
                     prefs.edit().putBoolean("map_tilt", on).apply(); LiveMapView.tilt3d = on;
-                    if (liveMap != null) liveMap.invalidate();
+                    if (liveMap != null) { liveMap.refreshAutoZoom(); liveMap.invalidate(); }
+                }
+                // 2.49: «zoom-velocidad:0|1|2» (automático, siempre, nunca)
+                else if (v.startsWith("zoom-velocidad:")) {
+                    int z = 0;
+                    try { z = Integer.parseInt(v.substring(15).trim()); } catch (Throwable ignored) { }
+                    prefs.edit().putInt("map_speed_zoom", z).apply(); LiveMapView.speedZoom = z;
+                    if (liveMap != null) liveMap.refreshAutoZoom();
                 }
                 else if (v.startsWith("calle:")) {
                     boolean on = v.endsWith("1");
@@ -10967,6 +10976,8 @@ public class Main extends Activity {
         }
         // 2.47: pantallas TW / Topway (com.tw.bt): por el servicio de comandos del equipo
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
+        // 2.49 (#128, #127): pantallas FYT (com.syu.bt): por el módulo Bluetooth de com.syu.ms
+        if (FytBt.present && FytBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -11316,6 +11327,8 @@ public class Main extends Activity {
                     + "\nSesiones multimedia: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
                 + "\n" + Tw.report()
+                + "\n" + FytBt.report()
+                + (Fyt.detect(this) ? "\nMúsica USB FYT (com.syu.music): " + NowPlaying.fytMusicGot + " avisos" + (NowPlaying.fytMusicAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s: " + NowPlaying.avrcpLast)
@@ -13999,7 +14012,13 @@ public class Main extends Activity {
         segmented(mo, "Vista del mapa", "3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D",
             new String[]{"2D", "3D"}, prefs.getBoolean("map_tilt", false) ? 1 : 0, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("map_tilt", i == 1).apply(); LiveMapView.tilt3d = i == 1;
-                if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
+                if (liveMap != null) { liveMap.refreshAutoZoom(); liveMap.invalidate(); } showSettings(settingsCat);
+            }});
+        // 2.49: el zoom automático por velocidad alejaba demasiado en recuadros pequeños (Picanto)
+        segmented(mo, "Alejar con la velocidad", "Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca",
+            new String[]{"Automático", "Siempre", "Nunca"}, prefs.getInt("map_speed_zoom", 0), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_speed_zoom", i).apply(); LiveMapView.speedZoom = i;
+                if (liveMap != null) liveMap.refreshAutoZoom(); showSettings(settingsCat);
             }});
         toggle(mo, "Nombre de la calle", "Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet",
             prefs.getBoolean("map_road_name", true), new IntCb() { public void on(int i) {
@@ -16865,6 +16884,9 @@ public class Main extends Activity {
     private PhonePanel ppanel;
     /** StradaOS está a la vista (entre onResume y onPause). */
     private boolean resumed;
+    /** 2.49: ¿StradaOS está delante? (para FytMusicService). */
+    static volatile boolean front;
+    static boolean isFront() { return front; }
     /** Un celular se conectó con StradaOS detrás: el panel se abre al volver al frente. */
     private boolean pendingPhoneOpen;
     private PhonePanel.Handle phandle;

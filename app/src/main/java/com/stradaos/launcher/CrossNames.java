@@ -30,6 +30,7 @@ final class CrossNames {
         double sla, slo;        // un punto 25 m hacia el lado donde sigue la calle (para poner el globito de ese lado)
         double along;           // metros por delante del carro
         long since;             // cuándo apareció (para el desvanecido)
+        long seenAt;            // 2.49 r2: la última vez que la búsqueda lo encontró
     }
 
     private static volatile Label[] labels = new Label[0];
@@ -88,7 +89,7 @@ final class CrossNames {
             long t0 = SystemClock.uptimeMillis();
             String src = "";
             try {
-                double reach = Math.max(110, Math.min(220, kmh / 3.6 * 9));   // ~1 cuadra en ciudad, más en vía rápida
+                double reach = Math.max(150, Math.min(260, kmh / 3.6 * 12));   // 1-2 cuadras en ciudad, más en vía rápida
                 OfflineMap fm = LiveMapView.fileMap;
                 ArrayList<OfflineMap.Named> ways;
                 if (fm != null && fm.contains(la, lo)) { ways = fm.namedWaysNear(la, lo, reach + 40); src = "archivo"; }
@@ -113,13 +114,42 @@ final class CrossNames {
                     }
                     seen.clear(); seen.putAll(keep);
                 }
-                labels = fo;
+                labels = keep(fo, labels, la, lo, br, t);
                 changed();
             }});
         }}, "StradaCruces").start();
     }
 
     private static void changed() { if (onChange != null) onChange.run(); }
+
+    /**
+     * 2.49 r2 (Andrés, Picanto): con el rumbo del GPS que baila un poco, una búsqueda a veces no encuentra un cruce que la
+     * anterior sí encontró y el globito se iba antes de llegar. Ahora un globito sigue mientras su cruce esté por delante
+     * (más de 3 m, a menos de 45 m del rumbo) y lo hayan encontrado hace menos de 12 s; se quita cuando queda atrás.
+     */
+    static Label[] keep(Label[] found, Label[] old, double la, double lo, double br, long now) {
+        for (Label l : found) l.seenAt = now;
+        if (old == null || old.length == 0) return found;
+        double kx = 111320.0 * Math.cos(Math.toRadians(la)), ky = 111320.0, r = Math.toRadians(br);
+        double ux = Math.sin(r), uy = Math.cos(r), vx = Math.cos(r), vy = -Math.sin(r);
+        ArrayList<Label> out = new ArrayList<Label>();
+        for (Label l : found) out.add(l);
+        for (Label o : old) {
+            boolean dup = false;
+            for (Label l : found) if (l.text.equals(o.text)) { dup = true; break; }
+            if (dup || now - o.seenAt > 12000) continue;
+            double dx = (o.lo - lo) * kx, dy = (o.la - la) * ky;
+            double ahead = dx * ux + dy * uy, side = Math.abs(dx * vx + dy * vy);
+            if (ahead < 3 || side > 45) continue;
+            o.along = ahead;
+            out.add(o);
+        }
+        Collections.sort(out, new Comparator<Label>() {
+            public int compare(Label a, Label b) { return Double.compare(a.along, b.along); }
+        });
+        while (out.size() > 4) out.remove(out.size() - 1);
+        return out.toArray(new Label[out.size()]);
+    }
 
     /** Los cruces por delante, en metros sobre el rumbo; como mucho 3, uno por calle, el más cercano primero. */
     static Label[] find(ArrayList<OfflineMap.Named> ways, double la, double lo, double br, double reach, String cur) {
@@ -147,9 +177,9 @@ final class CrossNames {
                 if ((bA < 0 && bB > 0) || (bA > 0 && bB < 0)) {
                     at = aA + (aB - aA) * (bA / (bA - bB));
                     side = Math.abs(bB) >= Math.abs(bA) ? Math.signum(bB) : Math.signum(bA);
-                } else if (i == 0 && Math.abs(bA) < 14) {            // la calle empieza en la vía (una «T»)
+                } else if (i == 0 && Math.abs(bA) < Math.max(14, aA * 0.12)) {            // la calle empieza en la vía (una «T»)
                     at = aA; side = Math.signum(bB);
-                } else if (i + 2 == last && Math.abs(bB) < 14) {     // o termina en ella
+                } else if (i + 2 == last && Math.abs(bB) < Math.max(14, aB * 0.12)) {     // o termina en ella
                     at = aB; side = Math.signum(bA);
                 } else continue;
                 if (at < 6 || at > reach) continue;
@@ -166,7 +196,7 @@ final class CrossNames {
         Collections.sort(keys, new Comparator<String>() {
             public int compare(String a, String b) { return Double.compare(fb.get(a)[0], fb.get(b)[0]); }
         });
-        int n = Math.min(3, keys.size());
+        int n = Math.min(4, keys.size());
         Label[] out = new Label[n];
         for (int i = 0; i < n; i++) {
             double[] o = best.get(keys.get(i));

@@ -2304,3 +2304,9 @@ Calles que cruzan	Querstraßen
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Schilder mit den Namen der Straßen, die du gleich kreuzt, wie in Google Maps. Sie kommen aus der .map-Datei oder, ohne sie, über das Internet von OpenStreetMap
 Usar el mapa de internet si hay conexión	Internetkarte verwenden, wenn verbunden
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Die .map-Datei bleibt als Reserve für Fahrten ohne Internet. Aus: Im Bereich der Datei wird immer die Datei verwendet
+# 2.49 r2
+Alejar con la velocidad	Mit Geschwindigkeit herauszoomen
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automatisch: Auf kleinen Karten oder in 3D wird wenig und nur auf der Landstraße herausgezoomt. Immer: wie bisher. Nie: Die Karte bleibt nah
+Siempre	Immer
+Nunca	Nie
+Música de la pantalla	Musik des Geräts

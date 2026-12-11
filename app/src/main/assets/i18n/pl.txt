@@ -2283,3 +2283,9 @@ Calles que cruzan	Przecznice
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Etykiety z nazwami ulic, które zaraz przetniesz, jak w Mapach Google. Pochodzą z pliku .map lub, bez niego, z OpenStreetMap przez internet
 Usar el mapa de internet si hay conexión	Używaj mapy z internetu, gdy jest połączenie
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	Plik .map zostaje jako zapas, gdy nie ma internetu. Wyłączone: w obszarze pliku zawsze używany jest plik
+# 2.49 r2
+Alejar con la velocidad	Oddalaj wraz z prędkością
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automatycznie: na małych mapach lub w 3D oddala niewiele i tylko na trasie. Zawsze: jak dotąd. Nigdy: mapa zostaje blisko
+Siempre	Zawsze
+Nunca	Nigdy
+Música de la pantalla	Muzyka ekranu

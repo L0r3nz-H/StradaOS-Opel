@@ -2308,3 +2308,9 @@ Calles que cruzan	Cross streets
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Labels with the names of the streets you are about to cross, like in Google Maps. They come from the .map file or, without it, from OpenStreetMap over the internet
 Usar el mapa de internet si hay conexión	Use the internet map when connected
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	The .map file is kept as a backup for when there is no internet. Off: inside the file's area the file is always used
+# 2.49 r2
+Alejar con la velocidad	Zoom out with speed
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automatic: on small maps or in 3D it zooms out a little and only on the highway. Always: as before. Never: the map stays close
+Siempre	Always
+Nunca	Never
+Música de la pantalla	Screen's music

@@ -2289,3 +2289,9 @@ Calles que cruzan	Keresztutcák
 Globos con el nombre de las calles que vas a cruzar, como en Google Maps. Salen del archivo .map o, sin él, de OpenStreetMap por internet	Címkék a hamarosan keresztezett utcák nevével, mint a Google Térképen. A .map fájlból vagy nélküle az OpenStreetMapből jönnek az interneten
 Usar el mapa de internet si hay conexión	Internetes térkép használata, ha van kapcsolat
 El archivo .map queda de respaldo para cuando no hay internet. Apagado: dentro del área del archivo se usa siempre el archivo	A .map fájl tartalék marad, amikor nincs internet. Kikapcsolva: a fájl területén mindig a fájl van használatban
+# 2.49 r2
+Alejar con la velocidad	Távolítás a sebességgel
+Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siempre: como antes. Nunca: el mapa queda cerca	Automatikus: kis térképen vagy 3D-ben csak kicsit és csak országúton távolít. Mindig: mint eddig. Soha: a térkép közel marad
+Siempre	Mindig
+Nunca	Soha
+Música de la pantalla	A kijelző zenéje
