@@ -1147,7 +1147,7 @@ public class Main extends Activity {
                 // 2.49: «pitido:0|1» (como la navegación / como notificación) y suena uno
                 else if (v.startsWith("pitido:")) {
                     prefs.edit().putInt("beep_route", v.endsWith("1") ? 1 : 0).apply();
-                    Beep.play(this, Beep.TWO, 260);
+                    Beep.play(Main.this, Beep.TWO, 260);
                 }
                 // 2.49: «zoom-velocidad:0|1|2» (automático, siempre, nunca)
                 else if (v.startsWith("zoom-velocidad:")) {
