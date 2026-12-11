@@ -2310,3 +2310,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	始终
 Nunca	从不
 Música de la pantalla	屏幕的音乐
+# 2.49 r3
+Cómo suenan los pitidos	提示音方式
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	像导航一样：短暂降低音乐或收音机音量，然后继续。如果听不到提示音或收音机没声音，请试另一种
+Como la navegación	像导航一样
+Como notificación (antes)	像通知一样（以前）
+Probar el pitido	试听提示音
+Suena como al pasarte del límite	和超过限速时的声音一样

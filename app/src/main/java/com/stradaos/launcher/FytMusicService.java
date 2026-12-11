@@ -38,7 +38,9 @@ public class FytMusicService extends Service {
             } catch (Throwable e) { Guard.log("FYT música: " + e); }
         }
         try {
-            if (intent != null && "com.fyt.launcher.music".equals(intent.getAction())) NowPlaying.fromFytMusic(intent.getExtras());
+            String a = intent != null ? intent.getAction() : null;
+            if ("com.fyt.launcher.music".equals(a)) NowPlaying.fromFytMusic(intent.getExtras());
+            else if ("com.syu.widget.BtavService".equals(a)) { FytBt.fromWidget(intent.getExtras()); NowPlaying.fytBtChanged(); }
         } catch (Throwable e) { Guard.log("FYT música: " + e); }
         ui.removeCallbacks(done);
         ui.postDelayed(done, fg ? 4000 : 500);

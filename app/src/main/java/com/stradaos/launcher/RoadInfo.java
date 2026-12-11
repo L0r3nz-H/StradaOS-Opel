@@ -330,13 +330,7 @@ final class RoadInfo {
             try { Nav.speakRaw(c, I18n.t(voice(p.type))); return; } catch (Throwable ignored) { }
         }
         if (how >= 1) {
-            try {
-                final android.media.ToneGenerator tg = new android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 80);
-                tg.startTone(android.media.ToneGenerator.TONE_PROP_ACK, 300);
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-                    public void run() { try { tg.release(); } catch (Throwable ignored) { } }
-                }, 480);
-            } catch (Throwable ignored) { }
+            Beep.play(c, Beep.UP, 300);   // 2.49 (#129): ver Beep
         }
     }
 

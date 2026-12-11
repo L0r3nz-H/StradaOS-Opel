@@ -2310,3 +2310,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Immer
 Nunca	Nie
 Música de la pantalla	Musik des Geräts
+# 2.49 r3
+Cómo suenan los pitidos	Wie die Pieptöne klingen
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Wie die Navigation: Musik oder Radio werden kurz leiser und laufen dann weiter. Wenn du den Piepton nicht hörst oder das Radio verstummt, probiere die andere Option
+Como la navegación	Wie die Navigation
+Como notificación (antes)	Wie eine Benachrichtigung (bisher)
+Probar el pitido	Piepton testen
+Suena como al pasarte del límite	Klingt wie beim Überschreiten des Limits

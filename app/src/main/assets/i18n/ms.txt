@@ -2310,3 +2310,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Sentiasa
 Nunca	Tidak sekali-kali
 Música de la pantalla	Muzik skrin
+# 2.49 r3
+Cómo suenan los pitidos	Bunyi bip
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Seperti navigasi: memperlahankan muzik atau radio seketika kemudian bersambung. Jika anda tidak dengar bip atau radio senyap, cuba pilihan lain
+Como la navegación	Seperti navigasi
+Como notificación (antes)	Seperti pemberitahuan (dahulu)
+Probar el pitido	Uji bip
+Suena como al pasarte del límite	Berbunyi seperti apabila anda melebihi had

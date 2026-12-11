@@ -2295,3 +2295,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Mindig
 Nunca	Soha
 Música de la pantalla	A kijelző zenéje
+# 2.49 r3
+Cómo suenan los pitidos	Hogyan szólnak a sípolások
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Mint a navigáció: egy pillanatra halkítja a zenét vagy a rádiót, aztán folytatódik. Ha nem hallod a sípolást vagy elnémul a rádió, próbáld a másikat
+Como la navegación	Mint a navigáció
+Como notificación (antes)	Mint egy értesítés (korábbi)
+Probar el pitido	Sípolás kipróbálása
+Suena como al pasarte del límite	Úgy szól, mint amikor túlléped a határt

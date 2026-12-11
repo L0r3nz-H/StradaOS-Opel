@@ -93,12 +93,37 @@ final class FytBt implements ServiceConnection {
         } finally { d.recycle(); }
     }
 
+    // 2.49 r3 (#127): en algunas FYT el módulo de com.syu.ms no avisa a StradaOS; com.syu.bt también le manda la canción
+    // al launcher con un servicio («com.syu.widget.BtavService»: btav, btav_art, btav_totaltime, btav_curtime en ms y
+    // btav_playpause = "1" sonando), un dato por vez. Llega por FytMusicService si StradaOS es el launcher.
+    static volatile int widgetGot;
+    static volatile long widgetAt;
+
+    static void fromWidget(android.os.Bundle x) {
+        if (x == null) return;
+        if (x.containsKey("btav")) title = x.getString("btav");
+        if (x.containsKey("btav_art")) artist = x.getString("btav_art");
+        long t = num(x.getString("btav_totaltime")), p = num(x.getString("btav_curtime"));
+        if (t >= 0) durMs = t;
+        if (p >= 0) posMs = p;
+        if (x.containsKey("btav_playpause")) playState = "1".equals(String.valueOf(x.getString("btav_playpause")).trim()) ? 1 : 0;
+        if (a2dp == 0 && title != null) a2dp = -1;   // si suena con título, el celular está conectado
+        widgetGot++;
+        widgetAt = SystemClock.elapsedRealtime();
+    }
+
+    private static long num(String s) {
+        if (s == null) return -1;
+        try { return Long.parseLong(s.trim()); } catch (Throwable e) { return -1; }
+    }
+
     /** ¿Hay canción del Bluetooth FYT (el celular conectado y con título)? */
     static boolean hasSong() { return present && title != null && title.length() > 0 && a2dp != 0; }
 
     static String report() {
         if (!present) return "Pantalla FYT (com.syu.bt): no aplica";
         return "Pantalla FYT (com.syu.bt): " + state + " · avisos " + got
+            + " · por el launcher " + widgetGot + (widgetAt > 0 ? " (hace " + ((SystemClock.elapsedRealtime() - widgetAt) / 1000) + " s)" : "")
             + (lastAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - lastAt) / 1000) + " s" : "")
             + "\n  canción: " + (title == null ? "—" : title) + " — " + (artist == null ? "—" : artist)
             + " · estado " + playState + " · A2DP " + a2dp + " · " + (posMs / 1000) + "/" + (durMs / 1000) + " s";

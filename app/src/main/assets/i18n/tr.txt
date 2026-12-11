@@ -2312,3 +2312,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Her zaman
 Nunca	Asla
 Música de la pantalla	Ekranın müziği
+# 2.49 r3
+Cómo suenan los pitidos	Bip sesleri nasıl çalsın
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Navigasyon gibi: müziği veya radyoyu bir an kısar, sonra devam eder. Bip sesini duymuyorsanız ya da radyo susuyorsa diğerini deneyin
+Como la navegación	Navigasyon gibi
+Como notificación (antes)	Bildirim gibi (önceki)
+Probar el pitido	Bip sesini dene
+Suena como al pasarte del límite	Sınırı aştığınızdaki gibi çalar

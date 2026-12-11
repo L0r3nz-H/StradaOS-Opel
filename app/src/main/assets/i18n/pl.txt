@@ -2289,3 +2289,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Zawsze
 Nunca	Nigdy
 Música de la pantalla	Muzyka ekranu
+# 2.49 r3
+Cómo suenan los pitidos	Jak brzmią sygnały
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Jak nawigacja: na chwilę ścisza muzykę lub radio, a potem gra dalej. Jeśli nie słyszysz sygnału albo radio milknie, wypróbuj drugą opcję
+Como la navegación	Jak nawigacja
+Como notificación (antes)	Jak powiadomienie (wcześniej)
+Probar el pitido	Wypróbuj sygnał
+Suena como al pasarte del límite	Brzmi jak po przekroczeniu limitu

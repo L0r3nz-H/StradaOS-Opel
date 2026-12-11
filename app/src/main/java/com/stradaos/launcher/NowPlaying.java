@@ -141,6 +141,12 @@ public class NowPlaying {
         emit(t);
     }
 
+    /** 2.49 r3: la canción del Bluetooth FYT llegó por el servicio del launcher (FytMusicService). */
+    static void fytBtChanged() {
+        NowPlaying n = active;
+        if (n != null) n.handleFytBt();
+    }
+
     /** 2.49: música USB/tarjeta de las FYT (com.syu.music → FytMusicService, acción com.fyt.launcher.music). */
     static void fromFytMusic(Bundle x) {
         NowPlaying n = active;

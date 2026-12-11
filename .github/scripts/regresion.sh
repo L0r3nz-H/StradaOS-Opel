@@ -278,6 +278,10 @@ if part 1; then
   step zoom-vel-nunca zoom-velocidad:2 3
   step zoom-vel-siempre zoom-velocidad:1 3
   step zoom-vel-auto zoom-velocidad:0 3
+  # 2.49 r3 (#129): pitidos como la navegación (con el audio pedido) y como antes
+  step pitido-nav pitido:0 3
+  step pitido-antes pitido:1 3
+  step pitido-nav-2 pitido:0 3
   step mapa-respaldo-on mapa-respaldo:1 3
   step mapa-respaldo-ajustes ajustes:7 4
   scroll; scroll; shot "$(printf %03d $N)-mapa-respaldo-ajustes-abajo"

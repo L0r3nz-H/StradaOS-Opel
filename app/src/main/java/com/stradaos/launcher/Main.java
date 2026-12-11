@@ -1144,6 +1144,11 @@ public class Main extends Activity {
                     prefs.edit().putBoolean("map_tilt", on).apply(); LiveMapView.tilt3d = on;
                     if (liveMap != null) { liveMap.refreshAutoZoom(); liveMap.invalidate(); }
                 }
+                // 2.49: «pitido:0|1» (como la navegación / como notificación) y suena uno
+                else if (v.startsWith("pitido:")) {
+                    prefs.edit().putInt("beep_route", v.endsWith("1") ? 1 : 0).apply();
+                    Beep.play(this, Beep.TWO, 260);
+                }
                 // 2.49: «zoom-velocidad:0|1|2» (automático, siempre, nunca)
                 else if (v.startsWith("zoom-velocidad:")) {
                     int z = 0;
@@ -10761,11 +10766,7 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && prefs.getBoolean("speed_warn_sound", true)) {
             speedWarnBeepAt = now;
-            try {
-                final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
-                tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 260);
-                h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, 420);
-            } catch (Throwable ignored) { }
+            Beep.play(this, Beep.TWO, 260);   // 2.49 (#129): con el audio pedido, ver Beep
         }
         if (!speedWarnOn) speedWarnBeepAt = now;
         speedWarnOn = true;
@@ -10801,19 +10802,15 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         if (over && snd > 0) {
             int margin = prefs.getInt("road_limit_margin", 5);
-            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP, 220); }
-            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 280); }
+            if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(Beep.ONE, 220); }
+            else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(Beep.TWO, 280); }
         }
         if (over != limitOver) { limitOver = over; paintLimitSign(); }
         if (RoadInfo.alert != null || (roadAlertTv != null && roadAlertTv.getVisibility() == View.VISIBLE)) paintRoadAlert();
     }
 
-    private void limitTone(int tone, int ms) {
-        try {
-            final android.media.ToneGenerator tg = new android.media.ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
-            tg.startTone(tone, ms);
-            h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, ms + 160);
-        } catch (Throwable ignored) { }
+    private void limitTone(int kind, int ms) {
+        Beep.play(this, kind, ms);   // 2.49 (#129, Critical-Signal): ver Beep
     }
 
     /** La señal redonda del límite sobre el mapa (con y sin ruta). */
@@ -10915,6 +10912,9 @@ public class Main extends Activity {
                 if (mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
+                // 2.49 r3 (#127): música USB de las FYT (com.syu.music): sus propios comandos
+                if (!done && "unit".equals(curOrigin) && NowPlaying.fytMusicAt > 0
+                        && SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt < 60000) done = fytMusicCommand(which);
                 if (!done && which == 0) done = startMusicApp();
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
                 h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
@@ -10963,6 +10963,18 @@ public class Main extends Activity {
             if (aaUsbState() == 1) return true;
             return !Projection.media.isEmpty();
         } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    /** 2.49 r3: anterior/siguiente/play-pausa a la música de fábrica de las FYT (servicio com.syu.music.MService). */
+    private boolean fytMusicCommand(int which) {
+        try {
+            Intent i = new Intent(which > 0 ? "com.syu.music.next" : which < 0 ? "com.syu.music.prev" : "com.syu.music.playpause");
+            i.setClassName("com.syu.music", "com.syu.music.MService");
+            return startService(i) != null;
+        } catch (Throwable e) {
+            Guard.log("FYT música, botón: " + e);
             return false;
         }
     }
@@ -14187,6 +14199,12 @@ public class Main extends Activity {
                 }});
         }
         if (limOn || alOn) {
+            // 2.49 (#129, Critical-Signal): por dónde suenan los pitidos, y un botón para probarlo
+            choice(v, "Cómo suenan los pitidos", "Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra",
+                new String[]{"Como la navegación", "Como notificación (antes)"}, prefs.getInt("beep_route", 0), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("beep_route", i).apply(); Beep.play(Main.this, Beep.TWO, 260); showSettings(settingsCat);
+                }});
+            row(v, "Probar el pitido", "Suena como al pasarte del límite", null, new Runnable() { public void run() { Beep.play(Main.this, Beep.TWO, 260); } });
             int n = RoadInfo.cachedTiles(this);
             if (n > 0) row(v, "Vías guardadas", "Para usarlas sin internet. Toca para borrarlas", n == 1 ? I18n.t("1 zona") : I18n.t("{} zonas").replace("{}", String.valueOf(n)),
                 new Runnable() { public void run() {

@@ -64,6 +64,7 @@
         <service android:name="com.stradaos.launcher.FytMusicService" android:exported="true">
             <intent-filter>
                 <action android:name="com.fyt.launcher.music"/>
+                <action android:name="com.syu.widget.BtavService"/>
             </intent-filter>
         </service>
         <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true">

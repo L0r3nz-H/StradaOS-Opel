@@ -2285,3 +2285,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Всегда
 Nunca	Никогда
 Música de la pantalla	Музыка экрана
+# 2.49 r3
+Cómo suenan los pitidos	Как звучат сигналы
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Как навигация: на миг приглушает музыку или радио, затем звук продолжается. Если сигнал не слышен или радио замолкает, попробуйте другой вариант
+Como la navegación	Как навигация
+Como notificación (antes)	Как уведомление (раньше)
+Probar el pitido	Проверить сигнал
+Suena como al pasarte del límite	Звучит как при превышении лимита

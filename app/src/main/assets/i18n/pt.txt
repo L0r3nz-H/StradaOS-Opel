@@ -2313,3 +2313,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Sempre
 Nunca	Nunca
 Música de la pantalla	Música da tela
+# 2.49 r3
+Cómo suenan los pitidos	Como soam os bipes
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Como a navegação: abaixa a música ou o rádio por um momento e depois continua. Se você não ouvir o bipe ou o rádio ficar mudo, tente a outra
+Como la navegación	Como a navegação
+Como notificación (antes)	Como notificação (antes)
+Probar el pitido	Testar o bipe
+Suena como al pasarte del límite	Soa como quando você passa do limite

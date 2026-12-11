@@ -2310,3 +2310,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Sempre
 Nunca	Mai
 Música de la pantalla	Musica dello schermo
+# 2.49 r3
+Cómo suenan los pitidos	Come suonano i bip
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Come la navigazione: abbassa la musica o la radio per un momento e poi continua. Se non senti il bip o la radio si zittisce, prova l'altra
+Como la navegación	Come la navigazione
+Como notificación (antes)	Come notifica (prima)
+Probar el pitido	Prova il bip
+Suena como al pasarte del límite	Suona come quando superi il limite

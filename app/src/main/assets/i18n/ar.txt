@@ -2310,3 +2310,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	دائمًا
 Nunca	أبدًا
 Música de la pantalla	موسيقى الشاشة
+# 2.49 r3
+Cómo suenan los pitidos	كيف تُسمع الصفارات
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	مثل الملاحة: تخفض الموسيقى أو الراديو لحظة ثم تستمر. إذا لم تسمع الصفارة أو صمت الراديو، جرّب الخيار الآخر
+Como la navegación	مثل الملاحة
+Como notificación (antes)	مثل الإشعار (سابقًا)
+Probar el pitido	تجربة الصفارة
+Suena como al pasarte del límite	مثل الصوت عند تجاوز الحد

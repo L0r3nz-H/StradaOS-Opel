@@ -2314,3 +2314,10 @@ Automático: en mapas pequeños o en 3D se aleja poco y solo en carretera. Siemp
 Siempre	Always
 Nunca	Never
 Música de la pantalla	Screen's music
+# 2.49 r3
+Cómo suenan los pitidos	How beeps sound
+Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra	Like navigation: lowers the music or radio for a moment and then it continues. If you don't hear the beep or the radio goes silent, try the other one
+Como la navegación	Like navigation
+Como notificación (antes)	Like a notification (before)
+Probar el pitido	Test the beep
+Suena como al pasarte del límite	Sounds like when you go over the limit
