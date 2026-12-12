@@ -701,3 +701,18 @@ on GitHub runners; no Android tooling/builds or key exports occur on the VPS.
 API17, physical phone touch/rotation/decoding, Topway/manufacturer Bluetooth,
 factory-launcher interception, overlay permissions, real billing, exhaustive
 Mirage interaction and separate screenshot/Play regressions remain test limits.
+
+## Opel 2.49.0 candidate — 2026-12-12
+
+The sync merges published upstream v2.49.0 (bc07c5e3, release 478658321)
+into Opel preview 2.47.0 (ef422312). Version code 87 retains the Opel
+package, signing workflow and separate update channel. The map adds
+speed-dependent zoom and cross-street labels. Speed alerts run even when
+the compact dashboard has no standard speed text view.
+
+Satellite diagnostics stop when location permission is lost. The FYT
+service accepts vendor metadata without a shared permission and uses a
+foreground notification only on API 26+. RoadInfo stores the application
+context. The upstream Play key export and package registration jobs are
+restricted to the original repository. Hosted emulator and signing checks
+are still required for publication.
