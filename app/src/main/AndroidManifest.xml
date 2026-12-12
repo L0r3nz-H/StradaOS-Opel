@@ -34,6 +34,10 @@
     <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
     <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <!-- Implícitas por los permisos de ubicación y Wi-Fi: sin esto Google Play las exige y esconde la app en pantallas sin ellas. -->
+    <uses-feature android:name="android.hardware.location" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.network" android:required="false"/>
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
     <application android:label="${appLabel}" android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
         android:hardwareAccelerated="true" android:largeHeap="true"
@@ -62,6 +66,15 @@
             android:excludeFromRecents="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
         <service android:name="com.stradaos.launcher.ObdService" android:exported="false"/>
+        <!-- 2.49 (#127, #128): la música USB de las pantallas FYT (com.syu.music) avisa al launcher por este servicio -->
+        <!-- FYT vendor apps send media metadata without a shared permission. -->
+        <service android:name="com.stradaos.launcher.FytMusicService" android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.fyt.launcher.music"/>
+                <action android:name="com.syu.widget.BtavService"/>
+            </intent-filter>
+        </service>
         <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>

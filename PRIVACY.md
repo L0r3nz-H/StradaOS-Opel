@@ -6,7 +6,7 @@ StradaOS has **no accounts, advertising, trackers, or analytics**, and does not 
 
 | Data | Purpose | Does it leave the device? |
 |---|---|---|
-| GPS location | Speedometer, map, weather, and the optional oil-change reminder. Only distance travelled is stored locally, not places visited. | Map servers receive requests for the areas to download, as with other online maps. Approximate latitude and longitude are sent to [Open-Meteo](https://open-meteo.com) for weather and, if the device cannot resolve the city name, to [BigDataCloud](https://www.bigdatacloud.com). |
+| GPS location | Speedometer, map, weather, and the optional oil-change reminder. Only distance travelled is stored locally, not places visited. | Map servers receive requests for the areas to download, as with other online maps. For speed limits and road alerts, OpenStreetMap Overpass servers receive the requested road area. The device caches these results. Approximate latitude and longitude are sent to [Open-Meteo](https://open-meteo.com) for weather and, if the device cannot resolve the city name, to [BigDataCloud](https://www.bigdatacloud.com). |
 | Now-playing track | Display the song in the player. | Read locally from Android and the Open Headunit notification. If you enable Settings → Music → Search for covers online, the title and artist of songs without artwork are sent to MusicBrainz, iTunes or Deezer to find a cover. |
 | Vehicle photo | Display it on the home screen. | No. It is processed and stored on the device. |
 | Installed application list | Shortcuts and app drawer. | No. |
