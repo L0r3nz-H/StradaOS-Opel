@@ -766,3 +766,20 @@ and rebuild the UI. They now use apply(), preserving immediate in-memory state
 and background persistence without blocking the UI. No lint suppression or gate
 change is added. Build, actual XML comparison, signing and both complete emulator
 matrices must pass again on the corrected commit before main/publication.
+
+### 2.51.0 GNSS teardown correction
+
+PR checks passed on `b508480c`, but API34 debug in the separate signed preflight
+`49262104378` hit the same system GNSS deadlock on its retry. Main/publication
+therefore remained blocked. The watchdog trace shows native GNSS stop delivering
+status while waiting on the listener multiplexer lock; StradaOS was concurrently
+unregistering its status callback during Activity recreation.
+
+GPS teardown now unregisters satellite status first, before removing location
+requests that can stop GNSS. This reverses registration order and avoids
+overlapping callback removal with the stop-triggered status notification. Satellite
+diagnostics, location requests, pause delay and all UI checks remain enabled. The
+emulator wrapper also rejects any recorded Android system watchdog restart even
+if the UI test later recovers. No retry loop or weaker release gate is added.
+Both complete matrices/build/signing/lint checks must pass on the corrected commit
+before integration; physical GNSS/head-unit firmware remains a test limitation.

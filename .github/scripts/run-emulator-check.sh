@@ -10,6 +10,11 @@ mkdir -p "$OUT"
 case "$TEST_MODE" in
   debug)
     bash .github/scripts/smoke.sh "$TEST_API" "${APKS[0]}" "$OUT"
+    # A recovered Android system restart must not count as a successful UI test.
+    if grep -Fq 'WATCHDOG KILLING SYSTEM PROCESS' "$OUT/logcat.txt"; then
+      echo "::error::API $TEST_API: Android system watchdog restarted the emulator during UI checks"
+      exit 1
+    fi
     bash .github/scripts/opel-lint-smoke.sh "$OUT/lint-checks"
     if [ "$TEST_API" = 30 ]; then
       bash .github/scripts/opel-theme-compat.sh "$OUT"

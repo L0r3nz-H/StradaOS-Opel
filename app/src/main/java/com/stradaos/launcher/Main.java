@@ -11396,10 +11396,13 @@ public class Main extends Activity {
     private void stopGps() {
         h.removeCallbacks(gpsStopRun);
         gpsOn = false;
+        // Unregister status callbacks before removing the last GPS request. Android 14's
+        // GNSS stop can synchronously report status while unregister holds the listener
+        // lock; doing these in the opposite order can deadlock system_server on recreation.
+        Sats.stop();
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(passiveListener); } catch (Throwable ignored) { }
-        Sats.stop();
     }
 
     private float lastKmh;
