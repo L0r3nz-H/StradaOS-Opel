@@ -755,3 +755,14 @@ integration and publication; no Android tooling or keys run/export on the VPS.
 API17, physical vehicle/OBD/projection/decoder/TTS behavior, ad service redemption,
 exhaustive map rendering/label placement and separate screenshot/Play regressions
 remain test limits.
+
+### 2.51.0 preflight correction
+
+The initial candidate `e485ceca` compiled and its unit tests passed, but hosted
+strict lint blocked both build/verify jobs on two ApplySharedPref findings in
+upstream Trial.start/end. Neither caller uses a commit result or requires a
+synchronous disk write: both immediately update the same in-process preferences
+and rebuild the UI. They now use apply(), preserving immediate in-memory state
+and background persistence without blocking the UI. No lint suppression or gate
+change is added. Build, actual XML comparison, signing and both complete emulator
+matrices must pass again on the corrected commit before main/publication.

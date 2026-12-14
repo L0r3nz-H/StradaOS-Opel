@@ -215,7 +215,7 @@ final class Trial {
             .putBoolean("try_warned", false).putBoolean("try_over", false)
             .putLong("try_day_" + theme, System.currentTimeMillis())
             .putLong("try_tick", SystemClock.uptimeMillis())
-            .remove("try_req_n").remove("try_req_t").remove("try_req_at").commit();
+            .remove("try_req_n").remove("try_req_t").remove("try_req_at").apply();
     }
 
     /** Tema en prueba (aunque ya se haya acabado el tiempo y espere a que el carro pare), o null. */
@@ -269,7 +269,7 @@ final class Trial {
     static String end(Context c, String current) {
         SharedPreferences sp = p(c);
         String t = theme(c), prev = sp.getString("try_prev", "");
-        sp.edit().remove("try_theme").remove("try_left").remove("try_prev").remove("try_warned").remove("try_over").remove("try_tick").commit();
+        sp.edit().remove("try_theme").remove("try_left").remove("try_prev").remove("try_warned").remove("try_over").remove("try_tick").apply();
         if (t == null || current == null || !current.equals(t)) return null;
         return prev == null ? "" : prev;
     }
