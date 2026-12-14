@@ -32,3 +32,12 @@ StradaOS has **no accounts, advertising, trackers, or analytics**, and does not 
 Diagnostics exported through *Settings → System → Export diagnostics* are saved on the device. They are shared only if you choose to share them.
 
 The optional return-to-launcher accessibility feature observes when the factory launcher appears and returns to StradaOS. It does not transmit this information. Opel builds do not enable Google Play billing.
+
+## Upstream theme trials (2.51)
+
+Upstream's optional advertisement-supported theme trial uses stradaos.org and a
+Cloudflare service. The separately signed Opel build has no official trial key:
+it does not offer these trials or fetch their remote configuration. No Opel
+signing secret is used to derive a trial key. The debug edition retains a test
+key for upstream UI regressions. Upstream's policy is available at
+https://stradaos.org/privacidad.html.

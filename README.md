@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Android-4.1%2B-3DDC84?logo=android&logoColor=white">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/lordnordic-debug/StradaOS?label=license"></a>
 <br><br>
-<a href="https://github.com/L0r3nz-H/StradaOS-Opel/releases/latest">Download StradaOS Opel</a> · <a href="https://lordnordic-debug.github.io/StradaOS/?lang=en">Upstream website</a> · <a href="https://github.com/lordnordic-debug/StradaOS">Original StradaOS</a>
+<a href="https://github.com/L0r3nz-H/StradaOS-Opel/releases/latest">Download StradaOS Opel</a> · <a href="https://stradaos.org/?lang=en">Upstream website</a> · <a href="https://github.com/lordnordic-debug/StradaOS">Original StradaOS</a>
 </div>
 
 ---

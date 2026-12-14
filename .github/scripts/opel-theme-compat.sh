@@ -190,6 +190,30 @@ for name,color in [('opel-light-dark-map','ffe9edf1'),('opel-light-light-map','f
  root=ET.parse(p/(name+'.xml')).getroot()
  assert root.find('node').get('background-color')==color, name+': map mode changed Opel UI palette'
 PYMAP
+# Released 2.50 styles must be selected before Opel's palette early return.
+go estilo-mapa:1:2
+go pref:map_theme=light
+dump opel-map-clean
+go pref:map_theme=dark
+dump opel-map-midnight
+adb shell am force-stop "$PKG"
+go inicio
+dump opel-map-midnight-restarted
+go estilo-mapa:3:3
+dump opel-map-contrast
+python3 - "$OUT" <<'PYSTYLE'
+from pathlib import Path
+import sys, xml.etree.ElementTree as ET
+p = Path(sys.argv[1])
+for name, style, light in [('opel-map-clean', '1', 'true'),
+                           ('opel-map-midnight', '2', 'false'),
+                           ('opel-map-midnight-restarted', '2', 'false'),
+                           ('opel-map-contrast', '3', 'false')]:
+    root = ET.parse(p / (name + '.xml')).getroot()
+    assert root.get('map-style') == style and root.get('map-light') == light, name
+    assert root.find('node').get('background-color') == 'ff17191d', name + ': map style changed Opel palette'
+PYSTYLE
+go estilo-mapa:0:0
 go pref:map_theme=same
 go pref:opel_theme=light
 go pref:home_layout=standard

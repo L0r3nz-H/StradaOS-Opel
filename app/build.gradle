@@ -15,6 +15,22 @@ if (play && gradle.startParameter.taskNames.any { it.toLowerCase().contains('ope
     throw new GradleException('Opel must not be built with -Pplay; minSdk16/targetSdk28 are required.')
 }
 
+// 2.51: llave de la prueba de temas con anuncio. Sale de la contraseña de la llave de publicación con HMAC (la misma
+// cuenta que hace worker.yml para el servicio de Cloudflare), así no se escribe en ningún archivo del repositorio.
+// Sin la contraseña (F-Droid, una compilación local o la regresión) queda vacía y la app no ofrece la prueba.
+def trialKey = ''
+def trialPw = System.getenv('STRADAOS_KEY_PASSWORD')
+if (trialPw) {
+    def mac = javax.crypto.Mac.getInstance('HmacSHA256')
+    mac.init(new javax.crypto.spec.SecretKeySpec(trialPw.getBytes('UTF-8'), 'HmacSHA256'))
+    trialKey = mac.doFinal('stradaos-trial-1'.getBytes('UTF-8')).encodeHex().toString()
+}
+def trialDir = new File(layout.buildDirectory.get().asFile, 'generated/trialkey')
+def trialFile = new File(trialDir, 'com/stradaos/launcher/TrialKey.java')
+trialFile.parentFile.mkdirs()
+def trialSrc = "package com.stradaos.launcher;\n\n/** Generado por app/build.gradle: no se edita ni se sube al repositorio. */\nfinal class TrialKey {\n    private TrialKey() { }\n    static final String K = \"" + trialKey + "\";\n}\n"
+if (!trialFile.exists() || trialFile.text != trialSrc) trialFile.text = trialSrc
+
 android {
     namespace 'com.stradaos.launcher'
     compileSdk play ? 36 : 35
@@ -25,8 +41,8 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 87
-        versionName '2.49.0'
+        versionCode 89
+        versionName '2.51.0'
         manifestPlaceholders = [appLabel: 'StradaOS']
     }
 
@@ -75,6 +91,7 @@ android {
     // (quita lo que Play no permite y agrega lo que pide targetSdk 36).
     sourceSets {
         main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
+        main.java.srcDirs += trialDir   // TrialKey.java (2.51)
         if (play) {
             release.manifest.srcFile 'src/play/AndroidManifest.xml'
             debug.manifest.srcFile 'src/play/AndroidManifest.xml'

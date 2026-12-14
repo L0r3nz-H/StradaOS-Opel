@@ -57,14 +57,17 @@ if existing:
 else:
     report = json.loads(Path('dist/verification.json').read_text())
     notes = (f"Upstream: {up['html_url']}\n\n"
-             f"Upstream commit: `{m['upstream_commit']}`\nOpel commit: `{sha}`\n\n"
+             f"Upstream tag: `{m['tag']}`\nUpstream commit: `{m['upstream_commit']}`\nOpel commit: `{sha}`\n\n"
              'Preserves Opel Style, Astra image fallback, CarPlay/Android Auto selection, '
              'Opel package identity, settings migrations and official-update separation.\n\n'
              'Validated: debug/Opel builds, no additional lint errors/fatal findings against sync baseline, '
              'package/name/version/SDK metadata, increasing versionCode, APK alignment, '
              'v1/v2/v3 signatures at minSdk 16, certificate matches Opel 2.22.0.\n\n'
              f"Lint baseline: {report['baseline_lint']}; current: {report['current_lint']}. "
-             'Existing lint findings remain.\n\n'
+             + ('Existing lint findings remain.\n\n' if report['current_lint'] else 'No lint findings in the Opel XML report.\n\n')
+             + f"Hosted verification: https://github.com/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}\n"
+             'Both complete emulator matrices passed: original debug UI checks and signed Opel '
+             'installation/three cold starts on APIs 16, 19, 21, 23, 24, 28, 30 and 34.\n\n'
              f"Test limits: {report['runtime_tests']}\n")
     Path('dist/release-notes.md').write_text(notes)
     subprocess.run(['gh', 'release', 'create', tag, *(str(p) for p in assets),

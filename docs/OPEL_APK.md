@@ -716,3 +716,42 @@ foreground notification only on API 26+. RoadInfo stores the application
 context. The upstream Play key export and package registration jobs are
 restricted to the original repository. Hosted emulator and signing checks
 are still required for publication.
+
+## Completed 2.49.0 and pending 2.51.0 sync — 2026-12-14
+
+Opel 2.49.0 is already published at `780054b38e03fe423c2677b5c8d1c8108d43f3f9`.
+Hosted preflight `48978374111` passed verification/signing and all eight debug
+and eight signed Opel emulator jobs. The published APK SHA256 is
+`8db1363beb2a50be6e1fa06c07e2017a9082cb6b9909c62d4bcc04c16ebdbfc6`,
+matching the signed preflight artifact; actual Opel lint XML has zero findings.
+Its merge into main
+`7924432a4476df023123214824456d661930c9a5` has the same tree. No duplicate
+publication is attempted. The existing Latest now points to Opel 2.47.0
+(classified as stable externally); this sync does not change it.
+
+The candidate merges only published stable upstream `v2.51.0`, release ID
+480850912, resolved commit `b20a93153688831b6a6b4f79dc16aac33920e1ab`,
+onto main `7924432a4476df023123214824456d661930c9a5`. Version
+`2.51.0-opel`, code 89, increases over code 87. Released 2.50 changes include
+day/night map styles, upright offline labels, speed alert dismissal, Cobalto
+accent and voice greeting routing. Opel's compact dashboard, palette, independent
+settings/projection, Astra fallback, migrations and update isolation remain.
+Map style selection occurs before the Opel palette return; map focus/block
+cleanup is combined with existing compact widget cleanup.
+
+Upstream 2.51 adds optional theme trials via its website/Cloudflare service.
+Opel has no official trial key and does not fetch trial configuration; its
+signing secrets are never used for that service. Debug trial nonces use the
+existing kernel entropy helper for Android 4.1–4.3 compatibility. The inherited
+Cloudflare deployment is original-repo-only, alongside stable/debug/license/Play
+publishers and key export/registration. Pages stays deleted. Useful CI remains.
+
+All existing release gates remain, including both complete eight-API matrices,
+strict lint XML, unit tests, original debug UI tests, existing Opel signature/
+certificate and metadata checks. The API30 theme test additionally checks live
+day/night map style state across restart without changing Opel's palette.
+Candidate build/signing/runtime checks are pending on GitHub runners before main
+integration and publication; no Android tooling or keys run/export on the VPS.
+API17, physical vehicle/OBD/projection/decoder/TTS behavior, ad service redemption,
+exhaustive map rendering/label placement and separate screenshot/Play regressions
+remain test limits.
