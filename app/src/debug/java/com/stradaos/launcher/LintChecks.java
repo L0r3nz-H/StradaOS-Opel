@@ -78,6 +78,44 @@ public final class LintChecks {
         frame.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { clicks[0]++; } });
         require(frame.performClick() && clicks[0] == 1, "Carbono surface native click");
         report.put("card_native_click", true);
+        final int[] obdClicks = {0};
+        ObdBar bar = new ObdBar(activity, 1).setActions(new Runnable() {
+            public void run() { obdClicks[0]++; }
+        }, null);
+        bar.layout(0, 0, 400, 60);
+        require(bar.performClick() && obdClicks[0] == 1, "OBD bar accessible click");
+        touch(bar, MotionEvent.ACTION_DOWN, 20);
+        touch(bar, MotionEvent.ACTION_UP, 20);
+        require(obdClicks[0] == 2, "OBD bar tap opens once");
+        touch(bar, MotionEvent.ACTION_DOWN, 20);
+        touch(bar, MotionEvent.ACTION_CANCEL, 20);
+        require(obdClicks[0] == 2, "Cancelled OBD tap must not open");
+        touch(bar, MotionEvent.ACTION_DOWN, 20);
+        touch(bar, MotionEvent.ACTION_MOVE, 80);
+        touch(bar, MotionEvent.ACTION_UP, 80);
+        require(obdClicks[0] == 2, "OBD bar drag must not open on release");
+        report.put("obd_bar_native_click_tap_cancel", true);
+        android.content.SharedPreferences unitPrefs = activity.getSharedPreferences("opel-unit-check", 0);
+        try {
+            unitPrefs.edit().clear().putString("obd_units", "us").apply();
+            Units.load(unitPrefs);
+            require(Math.abs(Units.to("°C", 100) - 212) < 0.01f, "Celsius to Fahrenheit");
+            require(Math.abs(Units.to("km/h", 100) - 62.1371f) < 0.01f, "km/h to mph");
+            require(Math.abs(Units.to("kPa", 100) - 14.5038f) < 0.01f, "kPa to psi");
+            require(Math.abs(Units.to("L/100 km", 10) - 23.5215f) < 0.01f, "US mpg");
+            require(Math.abs(Units.from("°C", Units.to("°C", 37)) - 37) < 0.01f, "Temperature round trip");
+            unitPrefs.edit().putString("obd_units", "uk").apply();
+            Units.load(unitPrefs);
+            require(Units.to("°C", 100) == 100, "UK retains Celsius");
+            require(Math.abs(Units.to("L/100 km", 10) - 28.2481f) < 0.01f, "Imperial mpg");
+            unitPrefs.edit().putString("obd_units", "metric").apply();
+            Units.load(unitPrefs);
+            require(Units.to("km/h", 100) == 100 && "kPa".equals(Units.unit("kPa")), "Metric restored");
+        } finally {
+            Units.load(activity);
+            unitPrefs.edit().clear().apply();
+        }
+        report.put("obd_unit_conversions", true);
         require(PanelGravity.physical(true) == 3 && PanelGravity.physical(false) == 5, "Physical sides");
         if (Build.VERSION.SDK_INT >= 17) {
             require(Gravity.getAbsoluteGravity(PanelGravity.physical(true), View.LAYOUT_DIRECTION_RTL) == 3,

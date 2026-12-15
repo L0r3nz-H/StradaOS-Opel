@@ -783,3 +783,43 @@ emulator wrapper also rejects any recorded Android system watchdog restart even
 if the UI test later recovers. No retry loop or weaker release gate is added.
 Both complete matrices/build/signing/lint checks must pass on the corrected commit
 before integration; physical GNSS/head-unit firmware remains a test limitation.
+
+## Completed 2.51.0 and pending 2.52.0 sync — 2026-12-15
+
+[Opel 2.51.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.51.0-preview.1)
+was published from `3ae5f6dea6484950edfd21edd2e4e1e99b932a4b` by successful hosted
+workflow `49278467979`. All eight debug UI and eight signed Opel startup jobs,
+build/unit/strict-lint/signature/certificate/metadata checks passed. Actual
+debug/Opel/release lint XML had zero findings. The immutable tag and APK/checksum
+asset digests match the signed preflight and final-run artifacts. APK SHA256:
+`99f04225b013cbb7a1a7db5eab12c4a6d69edea9a97a845c150221fa5e671f43`.
+The externally classified stable Latest (Opel 2.47.0) is unchanged.
+
+The candidate merges only published stable `v2.52.0`, release ID 482578983,
+resolved commit `c07f16b07c3d4bbad5c0b380a0fc85b6fc5045b3`, onto that Opel
+main baseline. Version `2.52.0-opel`, code 90, adds upstream engine readings in
+standard theme headers, trip consumption, imperial scanner units and Wi-Fi
+scanner network/reconnect fixes. Opel retains its compact header/dashboard,
+speed-source controls, palette/settings/migrations, projection choice, Astra
+fallback, package/name and official-update isolation.
+
+Chart conflicts retain cached thresholds/date formatting while applying converted
+values/units. New OBD bar clicks use performClick with cancelled/dragged taps
+excluded; its runtime-only constructor has the same narrow documented exception
+as existing views. Icon color filters are created when colors change, outside
+drawing. Physical header placement uses the existing API16/RTL-safe helper.
+Hosted runtime checks add native OBD-bar click/tap/cancel/drag and US/UK/metric
+conversion checks on all eight APIs. API30 also checks the actual standard OBD
+header with US units, then returns to Opel without losing its OBD speed source.
+Existing full matrices and Opel API30
+layout/projection/OBD/gallery/theme/video gates remain.
+
+The new Wi-Fi helper is API21-gated and retains only the selected scanner network;
+Android 4.x keeps its existing socket fallback. The new screenshot/ELM regression
+workflow remains useful but separate. Pages stays removed; stable/debug/license/
+Play/key-export/registration/Cloudflare guards and publication dependencies remain.
+The GNSS callback-first teardown and watchdog failure gate from 2.51 are preserved.
+No Android tooling/builds or key exports occur on the VPS. All candidate hosted
+results are pending before main integration/publication. API17, physical Wi-Fi
+scanner/vehicle/projection/GNSS firmware, exhaustive header layouts/graphs/trip
+accounting and the separate screenshot/ELM/Play matrices remain test limits.

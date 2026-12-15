@@ -30,6 +30,20 @@ go pref:obd_speed=false
 snapshot gps-selected
 go pref:obd_speed=true
 snapshot obd-restored
+# New scanner units/header must coexist with Opel's speed source and style choice.
+go pref:obd_units=us
+go tema-premium:
+go pref:home_layout=standard
+go pref:design=stradaos
+go obd-barra:1
+go inicio
+snapshot standard-obd-header
+go pref:home_layout=compact_7
+go pref:design=opel_navi_900_modern
+go inicio
+snapshot opel-obd-header-settings
+go pref:obd_units=metric
+go obd-barra:0
 go obd-off
 go obd-vel-demo:0
 snapshot scanner-stopped
@@ -46,7 +60,14 @@ for name,obd in [('obd-speed',True),('gps-selected',False),('obd-restored',True)
         assert any(re.match(r'^\d+ OBD$', n.get('text','')) for n in speed), name+': missing visible OBD label'
     else:
         assert any(n.get('content-desc','').startswith('GPS speed: ') for n in nodes), name+': GPS fallback lost'
-print('Opel OBD speed selection, visible source, opt-out and scanner-stop fallback passed.')
+header = list(ET.parse(out/'standard-obd-header.xml').getroot().iter('node'))
+bars = [n for n in header if n.get('class') == 'com.stradaos.launcher.ObdBar']
+assert bars, 'Missing real standard OBD header view'
+assert any('°F' in n.get('content-desc', '') and 'mpg' in n.get('content-desc', '') for n in bars), 'Header did not apply US units'
+opel = list(ET.parse(out/'opel-obd-header-settings.xml').getroot().iter('node'))
+assert any(n.get('text') == 'OPEL · STRADAOS' for n in opel), 'New header settings lost Opel layout'
+assert any(re.match(r'^OBD: \d+ (km/h|mph)$', n.get('content-desc', '')) for n in opel), 'New scanner unit/header settings lost Opel OBD speed'
+print('Opel OBD source selection/fallback and standard US-unit header → Opel transition passed.')
 PY
 adb logcat -b crash -d > "$OUT/crashes.txt"
 if grep -q "$PKG" "$OUT/crashes.txt"; then
