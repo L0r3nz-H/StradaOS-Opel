@@ -97,7 +97,11 @@ public final class LintChecks {
         require(obdClicks[0] == 2, "OBD bar drag must not open on release");
         report.put("obd_bar_native_click_tap_cancel", true);
         android.content.SharedPreferences unitPrefs = activity.getSharedPreferences("opel-unit-check", 0);
+        android.view.ViewGroup content = (android.view.ViewGroup) activity.findViewById(android.R.id.content);
+        // Legacy accessibility initialization needs the window's real AttachInfo.
+        content.addView(bar, new android.view.ViewGroup.LayoutParams(400, 60));
         try {
+            require(bar.getWindowToken() != null, "OBD accessibility test view must be attached");
             unitPrefs.edit().clear().putString("obd_units", "us").apply();
             Units.load(unitPrefs);
             require(Math.abs(Units.to("°C", 100) - 212) < 0.01f, "Celsius to Fahrenheit");
@@ -105,10 +109,10 @@ public final class LintChecks {
             require(Math.abs(Units.to("kPa", 100) - 14.5038f) < 0.01f, "kPa to psi");
             require(Math.abs(Units.to("L/100 km", 10) - 23.5215f) < 0.01f, "US mpg");
             bar.onObd();
-            android.view.accessibility.AccessibilityNodeInfo node = android.view.accessibility.AccessibilityNodeInfo.obtain();
+            android.view.accessibility.AccessibilityNodeInfo node = bar.createAccessibilityNodeInfo();
+            require(node != null, "Framework must provide an attached OBD accessibility node");
             try {
-                bar.onInitializeAccessibilityNodeInfo(node);
-                require(bar.summary().contentEquals(node.getContentDescription()), "Framework OBD accessibility description");
+                require(android.text.TextUtils.equals(bar.summary(), node.getContentDescription()), "Framework OBD accessibility description");
                 require(node.getContentDescription().toString().contains("°F"), "OBD accessibility units refreshed");
             } finally { node.recycle(); }
             require(Math.abs(Units.from("°C", Units.to("°C", 37)) - 37) < 0.01f, "Temperature round trip");
@@ -123,6 +127,7 @@ public final class LintChecks {
             require(bar.summary().contentEquals(bar.getContentDescription())
                 && !bar.getContentDescription().toString().contains("°F"), "Reload refreshes OBD accessibility units");
         } finally {
+            content.removeView(bar);
             Units.load(activity);
             unitPrefs.edit().clear().apply();
         }

@@ -834,3 +834,14 @@ accessibility nodes therefore receive the current readings. Hosted checks on all
 eight APIs inspect a real AccessibilityNodeInfo and verify that unit changes and
 reload refresh the description. No suppression or release gate is weakened; all
 build/lint/signing/emulator checks must pass on the corrected commit.
+
+### 2.52.0 legacy accessibility test setup
+
+Build/lint passed on `1f56c76b`; the new debug accessibility check failed on old
+APIs because its temporary ObdBar was not attached to a window. API19/21 require
+View.AttachInfo during node initialization; API23 returned an empty node for the
+unattached view. The harness now attaches the test view to the real Activity
+content before requesting createAccessibilityNodeInfo(), asserts attachment and
+removes the view/listener/timer in finally while restoring unit settings. The
+production view/property fix and all accessibility assertions remain; no API or
+release gate is skipped. All hosted checks must pass on the corrected commit.
