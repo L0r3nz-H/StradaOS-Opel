@@ -1,0 +1,13 @@
+{
+  "obd_unit_conversions": true,
+  "card_native_click": true,
+  "obd_bar_native_click_tap_cancel": true,
+  "legacy_document_guards": true,
+  "obd_bar_accessibility_description": true,
+  "kernel_entropy_and_stable_license_id": true,
+  "api": 19,
+  "physical_sides_and_rtl": true,
+  "handle_click_tap_swipe_cancel": true,
+  "success": true,
+  "monochrome_notification": true
+}
