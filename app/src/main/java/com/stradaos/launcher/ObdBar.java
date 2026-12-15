@@ -164,6 +164,7 @@ public class ObdBar extends View implements Obd.Listener {
         keys.addAll(chosen(getContext().getSharedPreferences("launcher", Context.MODE_PRIVATE)));
         laidW = -1;
         page = 0;
+        setContentDescription(summary());
         invalidate();
     }
 
@@ -200,7 +201,11 @@ public class ObdBar extends View implements Obd.Listener {
         StringBuilder b = new StringBuilder();
         for (String key : keys) b.append(value(key)).append(unitOf(key)).append(level(key)).append('|');
         String s2 = b.toString();
-        if (!s2.equals(sig)) { sig = s2; invalidate(); }
+        if (!s2.equals(sig)) {
+            sig = s2;
+            setContentDescription(summary());
+            invalidate();
+        }
     }
 
     // ── valores ──
@@ -458,6 +463,4 @@ public class ObdBar extends View implements Obd.Listener {
 
     private final Runnable holdR = new Runnable() { public void run() { held = true; if (hold != null) hold.run(); } };
 
-    /** Para el lector de pantalla: los datos como texto. */
-    @Override public CharSequence getContentDescription() { return summary(); }
 }

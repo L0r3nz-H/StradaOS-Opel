@@ -83,6 +83,7 @@ public final class LintChecks {
             public void run() { obdClicks[0]++; }
         }, null);
         bar.layout(0, 0, 400, 60);
+        require(bar.summary().contentEquals(bar.getContentDescription()), "Initial OBD description");
         require(bar.performClick() && obdClicks[0] == 1, "OBD bar accessible click");
         touch(bar, MotionEvent.ACTION_DOWN, 20);
         touch(bar, MotionEvent.ACTION_UP, 20);
@@ -103,6 +104,13 @@ public final class LintChecks {
             require(Math.abs(Units.to("km/h", 100) - 62.1371f) < 0.01f, "km/h to mph");
             require(Math.abs(Units.to("kPa", 100) - 14.5038f) < 0.01f, "kPa to psi");
             require(Math.abs(Units.to("L/100 km", 10) - 23.5215f) < 0.01f, "US mpg");
+            bar.onObd();
+            android.view.accessibility.AccessibilityNodeInfo node = android.view.accessibility.AccessibilityNodeInfo.obtain();
+            try {
+                bar.onInitializeAccessibilityNodeInfo(node);
+                require(bar.summary().contentEquals(node.getContentDescription()), "Framework OBD accessibility description");
+                require(node.getContentDescription().toString().contains("°F"), "OBD accessibility units refreshed");
+            } finally { node.recycle(); }
             require(Math.abs(Units.from("°C", Units.to("°C", 37)) - 37) < 0.01f, "Temperature round trip");
             unitPrefs.edit().putString("obd_units", "uk").apply();
             Units.load(unitPrefs);
@@ -111,11 +119,15 @@ public final class LintChecks {
             unitPrefs.edit().putString("obd_units", "metric").apply();
             Units.load(unitPrefs);
             require(Units.to("km/h", 100) == 100 && "kPa".equals(Units.unit("kPa")), "Metric restored");
+            bar.reload();
+            require(bar.summary().contentEquals(bar.getContentDescription())
+                && !bar.getContentDescription().toString().contains("°F"), "Reload refreshes OBD accessibility units");
         } finally {
             Units.load(activity);
             unitPrefs.edit().clear().apply();
         }
         report.put("obd_unit_conversions", true);
+        report.put("obd_bar_accessibility_description", true);
         require(PanelGravity.physical(true) == 3 && PanelGravity.physical(false) == 5, "Physical sides");
         if (Build.VERSION.SDK_INT >= 17) {
             require(Gravity.getAbsoluteGravity(PanelGravity.physical(true), View.LAYOUT_DIRECTION_RTL) == 3,

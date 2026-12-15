@@ -823,3 +823,14 @@ No Android tooling/builds or key exports occur on the VPS. All candidate hosted
 results are pending before main integration/publication. API17, physical Wi-Fi
 scanner/vehicle/projection/GNSS firmware, exhaustive header layouts/graphs/trip
 accounting and the separate screenshot/ELM/Play matrices remain test limits.
+
+### 2.52.0 accessibility correction
+
+The initial `3134d945` candidate compiled and reached strict lint, which reported
+one GetContentDescriptionOverride error in upstream ObdBar (baseline XML empty).
+The bar now uses the framework setContentDescription property at reload and when
+its measurements/units change, rather than overriding its getter. Native
+accessibility nodes therefore receive the current readings. Hosted checks on all
+eight APIs inspect a real AccessibilityNodeInfo and verify that unit changes and
+reload refresh the description. No suppression or release gate is weakened; all
+build/lint/signing/emulator checks must pass on the corrected commit.
