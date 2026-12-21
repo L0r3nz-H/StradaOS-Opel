@@ -845,3 +845,48 @@ content before requesting createAccessibilityNodeInfo(), asserts attachment and
 removes the view/listener/timer in finally while restoring unit settings. The
 production view/property fix and all accessibility assertions remain; no API or
 release gate is skipped. All hosted checks must pass on the corrected commit.
+
+## Completed 2.52.0 and pending 2.55.1 sync — 2026-12-21
+
+[Opel 2.52.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.52.0-preview.1)
+was published from `6ddf9bc849481bae254bf64f65aba562c1f11714` by successful hosted
+workflow `49534332309`. Build/unit/lint/signature/certificate/metadata and both
+complete eight-API emulator matrices passed. Actual Opel lint XML had zero
+findings. The immutable tag and published APK/checksum digests match the signed
+final-run artifacts. APK SHA256:
+`570bdc42048c4f458fb06acfb8d9584a8ffbded3be09c372ec8dd564d8d9fa1f`.
+Existing stable Latest remains Opel 2.47.0. No old publication is restarted.
+
+The candidate merges only published stable `v2.55.1`, release ID 491445821,
+resolved commit `a24ce8e624dce42a93ad1e7051afea09c1fa5811`, onto that Opel
+main baseline. Version `2.55.1-opel`, code 95, includes released 2.53–2.55.1
+changes: Cristal and free Arco standard themes, optional Cristal free-form app
+window, app-drawer caching/size controls, NWD/Z-Link media handling, OBD reconnect/
+sensor fixes and navigation rendering/rerouting improvements.
+
+Merge resolutions retain Opel compact layout/settings/migrations, fixed palette,
+Astra fallback, projection selection, package/name and update isolation. Standard
+player-side controls include Cristal's own setting while remaining hidden in Opel.
+Drawer automatic defaults remain four columns/72-unit icons/large text in Opel;
+standard defaults and deliberately chosen new drawer settings remain available.
+Video and new window cleanup are combined, as are receiver/brightness cleanup.
+Icon-pack lookup retains its scoped external-resource exception plus upstream
+synchronization. OBD keeps its context-aware Wi-Fi socket path and adds the new
+connection-generation check. The GNSS callback-first teardown/watchdog gate and
+native OBD accessibility property/test corrections remain.
+
+New Arco/Cristal views use the established narrow runtime-constructor exception
+(no XML inflation); Cristal's swipe surface retains a native click path. The
+API30 transition gate adds actual Arco Gauge/Cristal Stage views → Opel → restart
+→ original theme, including independent theme/projection settings. All prior
+themes, gallery/control/OBD/video checks, both complete emulator matrices and
+strict lint/unit/signing/certificate/metadata gates remain.
+
+Pages stays deleted. Inherited stable/debug/license/Play/key-export/registration/
+Cloudflare publication guards and all release dependencies remain. New upstream
+screenshot/support workflows remain separate and do not run on this main sync.
+No Android tooling/builds or key exports occur on the VPS. Candidate hosted
+checks are pending before main integration/publication. API17, actual NWD/vehicle/
+projection/OBD hardware, exhaustive new theme gestures/old-device rendering,
+external free-form app focus/firmware, real map rerouting/offline file failures,
+app-drawer stress and separate screenshot/ELM/Play regressions remain test limits.
