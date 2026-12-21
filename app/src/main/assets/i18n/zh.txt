@@ -1338,7 +1338,7 @@ Este equipo no tiene Bluetooth	此设备没有蓝牙
 No se pudo conectar	无法连接
 Motor sobrecalentado: {}	发动机过热：{}
 Refrigerante alto: {}	冷却液温度高：{}
-El refrigerante sube rápido: {} °C	冷却液温度快速上升：{} °C
+El refrigerante sube rápido: {}	冷却液温度快速上升：{}
 Voltaje alto: {}	电压过高：{}
 Voltaje bajo: {}	电压过低：{}
 RPM muy altas: {}	转速过高：{}
@@ -2032,7 +2032,6 @@ En la vista compacta del vehículo o del mapa	在紧凑车辆或地图视图中
 Todas las apps	所有应用
 Teléfono	电话
 Velocidad GPS	GPS 速度
-Anterior	上一首
 Reproducir / pausa	播放 / 暂停
 Proyección en el inicio Opel	Opel 主屏幕投屏
 Elige el acceso de los cuatro botones grandes del inicio.	选择四个大按钮中的投屏快捷方式。
@@ -2332,3 +2331,133 @@ Como la navegación	像导航一样
 Como notificación (antes)	像通知一样（以前）
 Probar el pitido	试听提示音
 Suena como al pasarte del límite	和超过限速时的声音一样
+Estilo del mapa de día	白天地图样式
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	地图为浅色时。简洁：几乎没有颜色。高对比：道路和名称更醒目
+Estilo del mapa de noche	夜间地图样式
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	地图为深色时。午夜：接近黑色，不刺眼。高对比：道路和名称更醒目
+Limpio	简洁
+Medianoche	午夜
+Contraste	高对比
+Quitar la alerta	隐藏提醒
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	超速持续这段时间后自动消失（并停止提示音）；减速后再次超过会重新出现
+No, mientras sigas por encima	不，只要仍在超速
+A los 30 s	30 秒后
+Al minuto	1 分钟后
+Cobalto con tu color de acento	Cobalto 使用你的强调色
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	光晕、卡片玻璃和底栏改用此颜色而不是蓝色
+Sonido del saludo	问候语声音
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	如果听不到问候语，试试“像导航一样”，然后点“查看欢迎动画”
+Última vez: {}	上次：{}
+empezó	已开始
+terminó	已结束
+error del motor de voz	语音引擎错误
+enviada al motor de voz, sin respuesta	已发送到语音引擎，没有响应
+Como la música	像音乐一样
+Bluetooth con la misma canción de otra fuente: {}	蓝牙与另一来源播放同一首歌：{}
+Nombres siempre al derecho	名称始终保持正向
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	地图旋转或倾斜时，街道、街区和地点名称保持正向。如果屏幕变慢，请关闭
+Nombres al derecho: {} ms por cuadro	正向名称：每帧 {} 毫秒
+# 2.51: probar un tema de pago con un anuncio en el celular
+Puedes probar un tema con el carro detenido.	车辆停下时才能试用主题。
+Probar {}	试用 {}
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	你今天已在这块屏幕上试用过 {}。每个主题每天可试用 1 次。
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar.	在手机上看一段短广告，即可在这块屏幕上免费试用 {} {1} 分钟。这样不花钱也能支持 StradaOS。
+Solo hay anuncio cuando tú lo pides: StradaOS nunca muestra anuncios en la pantalla principal.	只有你主动请求时才会有广告：StradaOS 从不在主屏幕上显示广告。
+El anuncio lo pone Google en tu celular. StradaOS no recibe tus datos.	广告由 Google 在你的手机上显示。StradaOS 不会收到你的数据。
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	每个主题每天可试用 1 次。只有屏幕亮着时才计时。
+Ver el anuncio en el celular	在手机上看广告
+1. Escanea el código con la cámara de tu celular.	1. 用手机相机扫描二维码。
+2. Mira el anuncio en la página que se abre.	2. 在打开的网页上观看广告。
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. 如果这块屏幕有网络，{} 会自动启用；没有网络时，点“输入代码”。
+Esperando el anuncio…	正在等待广告…
+Escribir el código	输入代码
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	这块屏幕没有网络：手机给出代码后，点“输入代码”。
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	这是广告结束后手机上显示的 8 位字母和数字代码。
+Escribe el código de la prueba	输入试用代码
+No se pudo activar	无法启用
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	代码已过期。请再点一次“试用”获取新的代码。
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	这个代码不属于本次试用。请检查是否输入正确，以及是否来自最新的二维码。
+Ver el código QR	显示二维码
+¡Listo! Prueba de {} por {1} minutos.	好了！{} 试用 {1} 分钟。
+Quedan 2 minutos de la prueba de {}.	{} 试用还剩 2 分钟。
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	{} 试用已结束。车辆停下后会切换主题。
+Terminó la prueba de {}	{} 试用结束
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	感谢试用。如果你喜欢，可以在这块屏幕上永久拥有它。
+Prueba · {} min	试用 · {} 分钟
+Probar {} min gratis	免费试用 {} 分钟
+Quedan {} min de prueba · Comprar	试用还剩 {} 分钟 · 购买
+Prueba: el código no coincide	测试：代码不匹配
+Ver el anuncio en esta pantalla	在这块屏幕上看广告
+No se pudo abrir el navegador de esta pantalla.	无法打开这块屏幕的浏览器。
+Consumo instantáneo	瞬时油耗
+Consumo promedio	平均油耗
+Nivel de combustible	油量
+Encendida	已开启
+Datos del motor en la barra	顶栏显示发动机数据
+Datos del motor arriba	发动机数据显示在顶部
+Datos del motor ocultos	已隐藏发动机数据
+En pantalla	屏幕显示
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	在任意主题顶部显示最多 4 项实时发动机数据
+Para los datos del escáner, los gráficos y las alertas	用于扫描仪数据、图表和警报
+Automáticas	自动
+Automáticas: como el resto de StradaOS	自动：与 StradaOS 其他部分一致
+Métricas	公制
+EE. UU.	美制
+Reino Unido	英制
+Esperando datos del escáner	正在等待扫描仪数据
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	显示在任意主题的顶栏。点按可打开车辆面板
+Botón en la barra	顶栏按钮
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	位于 Wi-Fi 旁边：点按可显示或隐藏数据；长按可进入此页
+Datos (hasta 4)	数据（最多 4 项）
+Lugar {}	第 {} 位
+Ya hay {}: quita uno para elegir este	已选 {} 项：请先移除一项再选择此项
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	按你选择的顺序显示。如果屏幕放不下全部，会每隔几秒轮流显示
+Reiniciar el consumo promedio	重置平均油耗
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	如果车辆熄火超过 30 分钟，再次启动时也会自动从零开始
+Consumo promedio en cero	平均油耗已重置
+Reiniciar el escáner al conectar	连接时重置扫描仪
+Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	你的扫描仪在重置时会断开：StradaOS 现在不重置直接连接。开启可再次尝试
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	常规设置。如果扫描仪不停地连接又断开，请关闭
+# 2.53: Cristal y mapa del inicio
+Acercar	放大
+Alejar	缩小
+Centrar	居中
+Anterior	上一首
+Mostrar el panel	显示面板
+Ocultar el panel	隐藏面板
+Pasar el panel al otro lado	把面板移到另一侧
+También deslizándolo con el dedo hacia el otro lado	也可以用手指把它滑到另一侧
+Vidrio en vivo	实时玻璃
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	地图在玻璃后面逐帧模糊。如果屏幕运行缓慢，请关闭
+Con {} el mapa llena toda la pantalla	使用 {} 时，地图占满整个屏幕
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
+Mapa del inicio	主屏幕地图
+Mapa de StradaOS	StradaOS 地图
+Qué mapa se ve	显示哪个地图
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOS 地图，或 Waze、Google Maps 等开机后自动打开的应用
+Para poner otra app hace falta Android 9 o más nuevo	显示其他应用需要 Android 9 或更高版本
+Falta encender las ventanas libres	自由窗口尚未开启
+Toca para ver cómo	点按查看方法
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	要在地图位置显示其他应用，Android 必须允许自由窗口。只需开启一次：\n\n1. 在车机设置 → 关于中，连续点按“版本号”7 次。\n2. 返回并进入“开发者选项”。\n3. 开启“启用可自由调整的窗口”（或“悬浮窗口”）。\n4. 关闭并重新启动车机。\n\n有些车机没有此选项：那里会保留 StradaOS 地图。
+Opciones de desarrollador	开发者选项
+Probar de todas formas	仍然尝试
+Botón para cambiar de mapa	切换地图按钮
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	点按在我们的地图和应用之间切换，拖动可移动，长按可选择其他应用
+Restablecer su lugar	重置位置
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	应用以全屏方式打开了。请在最近任务中关闭它，然后从 StradaOS 重试
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	要移动和隐藏它，请在最近任务中关闭地图应用，然后从 StradaOS 重新打开
+Columnas	列数
+Tamaño del cajón de apps	应用抽屉大小
+Textos de sus notificaciones: {}	这些应用的通知文字：{}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink 消息：{}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	来自手机的音乐
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	注意：Waze、Google 地图或其他应用会在面板旁的空白区域以窗口打开，而不是像 StradaOS 地图那样在玻璃下全屏显示。需要支持自由窗口的 Android 9 或更高版本。
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	保养 · 最近的优先
+Vencido	已逾期
+Tu foto	你的照片
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	一个采用你强调色的大号弧形速度表：加速时会拖出一道光迹，每到 20 公里/小时就会放出一个光环。把它滑到一边，地图便以圆形展开；速度表缩小后留在上面，放在你想要的角落、调成你想要的大小。下方是你的保养项目（最近的优先，可用箭头切换）以及带封面和波浪时间线的播放器。右侧是 Android Auto 和 CarPlay、音量以及你的车辆照片。只有一条应用栏，位于一侧。
+Con {} el reproductor va debajo del velocímetro	使用 {} 时，播放器位于速度表下方
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	在你放上车辆照片之前显示的汽车（卡片上的「你的照片」按钮）。
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	恢复它的大小并放回左下角。在地图上可以拖动它，并用把手放大或缩小

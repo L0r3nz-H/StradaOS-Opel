@@ -1338,7 +1338,7 @@ Este equipo no tiene Bluetooth	هذا الجهاز لا يحتوي على بلو
 No se pudo conectar	تعذر الاتصال
 Motor sobrecalentado: {}	ارتفاع حرارة المحرك: {}
 Refrigerante alto: {}	سائل التبريد مرتفع: {}
-El refrigerante sube rápido: {} °C	سائل التبريد يرتفع بسرعة: {} °م
+El refrigerante sube rápido: {}	سائل التبريد يرتفع بسرعة: {}
 Voltaje alto: {}	الجهد مرتفع: {}
 Voltaje bajo: {}	الجهد منخفض: {}
 RPM muy altas: {}	دورات المحرك مرتفعة جدًا: {}
@@ -2322,3 +2322,133 @@ Como la navegación	مثل الملاحة
 Como notificación (antes)	مثل الإشعار (سابقًا)
 Probar el pitido	تجربة الصفارة
 Suena como al pasarte del límite	مثل الصوت عند تجاوز الحد
+Estilo del mapa de día	نمط الخريطة نهارًا
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	عندما تكون الخريطة فاتحة. نظيف: ألوان قليلة جدًا. تباين: شوارع وأسماء أوضح
+Estilo del mapa de noche	نمط الخريطة ليلًا
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	عندما تكون الخريطة داكنة. منتصف الليل: شبه أسود، بلا وهج. تباين: شوارع وأسماء أوضح
+Limpio	نظيف
+Medianoche	منتصف الليل
+Contraste	تباين
+Quitar la alerta	إخفاء التنبيه
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	يختفي وحده (ويتوقف الصفير) بعد هذه المدة فوق السرعة؛ ويعود إذا أبطأت ثم تجاوزتها مرة أخرى
+No, mientras sigas por encima	لا، ما دمت فوقها
+A los 30 s	بعد 30 ث
+Al minuto	بعد دقيقة
+Cobalto con tu color de acento	Cobalto بلون التمييز الخاص بك
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	يأخذ التوهج وزجاج البطاقات والشريط هذا اللون بدل الأزرق
+Sonido del saludo	صوت التحية
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	إذا لم تُسمع التحية، جرّب «مثل الملاحة» واضغط «مشاهدة الترحيب»
+Última vez: {}	آخر مرة: {}
+empezó	بدأ
+terminó	انتهى
+error del motor de voz	خطأ في محرك الصوت
+enviada al motor de voz, sin respuesta	أُرسل إلى محرك الصوت، بلا رد
+Como la música	مثل الموسيقى
+Bluetooth con la misma canción de otra fuente: {}	بلوتوث بنفس أغنية مصدر آخر: {}
+Nombres siempre al derecho	الأسماء دائمًا معتدلة
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	تبقى أسماء الشوارع والأحياء والأماكن معتدلة عند تدوير الخريطة أو إمالتها. إذا أصبحت الشاشة بطيئة، أوقفه
+Nombres al derecho: {} ms por cuadro	الأسماء المعتدلة: {} مللي ث لكل إطار
+# 2.51: probar un tema de pago con un anuncio en el celular
+Puedes probar un tema con el carro detenido.	يمكنك تجربة سمة والسيارة متوقفة.
+Probar {}	جرّب {}
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	لقد جرّبت {} اليوم على هذه الشاشة. يمكنك تجربة كل سمة مرة واحدة في اليوم.
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar.	شاهد إعلانًا قصيرًا على هاتفك وجرّب {} مجانًا لمدة {1} دقيقة على هذه الشاشة. هكذا تدعم StradaOS دون أن تدفع.
+Solo hay anuncio cuando tú lo pides: StradaOS nunca muestra anuncios en la pantalla principal.	لا يظهر إعلان إلا عندما تطلبه: لا يعرض StradaOS أي إعلانات على الشاشة الرئيسية أبدًا.
+El anuncio lo pone Google en tu celular. StradaOS no recibe tus datos.	يعرض Google الإعلان على هاتفك. لا يتلقى StradaOS بياناتك.
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	يمكنك تجربة كل سمة مرة واحدة في اليوم. تُحسب الدقائق فقط والشاشة مشغّلة.
+Ver el anuncio en el celular	شاهد الإعلان على الهاتف
+1. Escanea el código con la cámara de tu celular.	1. امسح الرمز بكاميرا هاتفك.
+2. Mira el anuncio en la página que se abre.	2. شاهد الإعلان في الصفحة التي تُفتح.
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. تُفعَّل {} تلقائيًا على هذه الشاشة إذا كان فيها إنترنت. وإن لم يكن، المس «اكتب الرمز».
+Esperando el anuncio…	بانتظار الإعلان…
+Escribir el código	اكتب الرمز
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	لا يوجد إنترنت في هذه الشاشة: عندما يعطيك الهاتف الرمز، المس «اكتب الرمز».
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	هو الرمز المكوّن من 8 أحرف وأرقام الذي يعرضه الهاتف بعد الإعلان.
+Escribe el código de la prueba	اكتب رمز التجربة
+No se pudo activar	تعذّر التفعيل
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	انتهت صلاحية الرمز. المس «جرّب» مرة أخرى لطلب رمز جديد.
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	هذا الرمز ليس لهذه التجربة. تأكد من كتابته بشكل صحيح ومن أنه من آخر رمز QR.
+Ver el código QR	عرض رمز QR
+¡Listo! Prueba de {} por {1} minutos.	تم! تجربة {} لمدة {1} دقيقة.
+Quedan 2 minutos de la prueba de {}.	بقيت دقيقتان من تجربة {}.
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	انتهت تجربة {}. تتغير السمة عندما تتوقف السيارة.
+Terminó la prueba de {}	انتهت تجربة {}
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	شكرًا لتجربتها. إن أعجبتك، يمكنك الاحتفاظ بها للأبد على هذه الشاشة.
+Prueba · {} min	تجربة · {} د
+Probar {} min gratis	جرّب {} د مجانًا
+Quedan {} min de prueba · Comprar	بقي {} د من التجربة · شراء
+Prueba: el código no coincide	اختبار: الرمز غير مطابق
+Ver el anuncio en esta pantalla	شاهد الإعلان على هذه الشاشة
+No se pudo abrir el navegador de esta pantalla.	تعذّر فتح متصفح هذه الشاشة.
+Consumo instantáneo	الاستهلاك اللحظي
+Consumo promedio	متوسط الاستهلاك
+Nivel de combustible	مستوى الوقود
+Encendida	مفعّلة
+Datos del motor en la barra	بيانات المحرك في الشريط
+Datos del motor arriba	بيانات المحرك في الأعلى
+Datos del motor ocultos	تم إخفاء بيانات المحرك
+En pantalla	على الشاشة
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	حتى 4 بيانات مباشرة للمحرك في الأعلى، مع أي سمة
+Para los datos del escáner, los gráficos y las alertas	لبيانات الماسح والرسوم البيانية والتنبيهات
+Automáticas	تلقائية
+Automáticas: como el resto de StradaOS	تلقائية: مثل بقية StradaOS
+Métricas	مترية
+EE. UU.	الولايات المتحدة
+Reino Unido	المملكة المتحدة
+Esperando datos del escáner	في انتظار بيانات الماسح
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	في الشريط العلوي لأي سمة. المسها لفتح لوحة المركبة
+Botón en la barra	زر في الشريط
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	بجانب الواي فاي: المسه لإظهار البيانات أو إخفائها؛ اضغط مطولًا للوصول إلى هنا
+Datos (hasta 4)	البيانات (حتى 4)
+Lugar {}	الموضع {}
+Ya hay {}: quita uno para elegir este	يوجد {} بالفعل: أزل واحدًا لاختيار هذا
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	تظهر بالترتيب الذي تختارها به. إذا لم تتسع كلها معًا على شاشتك، فإنها تتناوب كل بضع ثوانٍ
+Reiniciar el consumo promedio	إعادة ضبط متوسط الاستهلاك
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	يبدأ من الصفر تلقائيًا أيضًا عند تشغيل السيارة إذا كانت مطفأة أكثر من 30 دقيقة
+Consumo promedio en cero	تمت إعادة ضبط متوسط الاستهلاك
+Reiniciar el escáner al conectar	إعادة تشغيل الماسح عند الاتصال
+Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	كان الماسح ينقطع عند إعادة تشغيله: يتصل StradaOS دون إعادة تشغيله. فعّله للمحاولة مرة أخرى
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	الوضع المعتاد. أوقفه إذا كان الماسح يتصل وينقطع باستمرار
+# 2.53: Cristal y mapa del inicio
+Acercar	تكبير
+Alejar	تصغير
+Centrar	توسيط
+Anterior	السابق
+Mostrar el panel	إظهار اللوحة
+Ocultar el panel	إخفاء اللوحة
+Pasar el panel al otro lado	نقل اللوحة إلى الجانب الآخر
+También deslizándolo con el dedo hacia el otro lado	أو اسحبها بإصبعك إلى الجانب الآخر
+Vidrio en vivo	زجاج حي
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	تُطمس الخريطة إطارًا بإطار خلف الزجاج. أوقفه إذا كانت شاشتك بطيئة
+Con {} el mapa llena toda la pantalla	مع {} تملأ الخريطة الشاشة كلها
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	الخريطة بملء الشاشة وفوقها زجاج سائل. لوحة كبيرة بخمس علامات تبويب: المشغّل بغلاف كبير وشريط زمني متموج، وصياناتك، والطقس، واثنا عشر اختصارًا لتطبيقاتك، والسرعة مع بيانات المحرك. انقلها إلى الجانب الآخر أو أخفها بإصبعك فيُعاد ترتيب كل شيء. في الأسفل عداد سرعة بخطوط مع حد السرعة، وعلى الجانب شريط التطبيقات مع الساعة. على أندرويد 9 أو أحدث يمكنك أيضًا عرض Waze أو Google Maps أو تطبيق آخر مكان الخريطة.
+Mapa del inicio	خريطة الشاشة الرئيسية
+Mapa de StradaOS	خريطة StradaOS
+Qué mapa se ve	أي خريطة تظهر
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	خريطة StradaOS أو تطبيق مثل Waze أو Google Maps يُفتح تلقائيًا عند التشغيل
+Para poner otra app hace falta Android 9 o más nuevo	لعرض تطبيق آخر يلزم Android 9 أو أحدث
+Falta encender las ventanas libres	النوافذ الحرة غير مفعّلة
+Toca para ver cómo	المس لمعرفة الطريقة
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	لعرض تطبيق آخر مكان الخريطة يجب أن يسمح Android بالنوافذ الحرة. تُفعَّل مرة واحدة فقط:\n\n1. في إعدادات الشاشة ← حول، المس «رقم الإصدار» 7 مرات.\n2. ارجع وادخل إلى «خيارات المطور».\n3. فعّل «تمكين النوافذ الحرة» (أو «النوافذ العائمة»).\n4. أطفئ الشاشة ثم شغّلها.\n\nبعض الشاشات لا تتضمن هذا الخيار: تبقى فيها خريطة StradaOS.
+Opciones de desarrollador	خيارات المطور
+Probar de todas formas	جرّب على أي حال
+Botón para cambiar de mapa	زر تبديل الخريطة
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
+Restablecer su lugar	إعادة موضعه
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	لتتمكن من نقله وإخفائه، أغلق تطبيق الخرائط من التطبيقات الأخيرة وافتحه مجددًا من StradaOS
+Columnas	الأعمدة
+Tamaño del cajón de apps	حجم درج التطبيقات
+Textos de sus notificaciones: {}	نصوص إشعاراتها: {}
+Avisos de Z-Link / NowaLink: {}	تنبيهات Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	موسيقى من الهاتف
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	تنبيه: يُفتح Waze أو خرائط Google أو أي تطبيق آخر في نافذة في المساحة الفارغة بجانب اللوحة، وليس بملء الشاشة تحت الزجاج مثل خريطة StradaOS. يتطلب Android 9 أو أحدث مع النوافذ الحرة.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	الصيانة · الأقرب أولاً
+Vencido	متأخرة
+Tu foto	صورتك
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	عدّاد سرعة كبير على شكل قوس بلون التمييز الخاص بك: عند التسارع يترك أثرًا من الضوء وكل 20 كم/س يطلق حلقة. اسحبه جانبًا فتنفتح الخريطة في دائرة؛ ويبقى العداد صغيرًا فوقها، في الزاوية وبالحجم الذي تريده. في الأسفل، صيانتك (الأقرب أولاً، مع أسهم) والمشغّل مع صورة الغلاف وخط زمني متموّج. على اليمين، Android Auto وCarPlay ومستوى الصوت وصورة مركبتك. شريط تطبيقات واحد على جانب.
+Con {} el reproductor va debajo del velocímetro	مع {} يكون المشغّل أسفل عداد السرعة
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	السيارة التي تظهر ما دمت لم تضع صورة مركبتك (زر «صورتك» في البطاقة).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	يعيده إلى حجمه وإلى الزاوية السفلية اليسرى. فوق الخريطة يمكن سحبه وتكبيره أو تصغيره بمقبضه

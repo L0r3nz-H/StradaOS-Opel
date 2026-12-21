@@ -1,13 +1,13 @@
 # Google Play — fichas y formularios (P6)
 
 Material listo para pegar en Play Console. Imágenes en esta misma carpeta (`strada/` y `link/`).
-Política de privacidad: https://lordnordic-debug.github.io/StradaOS/privacidad.html
+Política de privacidad: https://stradaos.org/privacidad.html
 
 ---
 
 ## 1. StradaOS — ficha principal
 
-**Categoría:** Auto y vehículos · **Etiquetas:** Launcher, Auto y vehículos · **Correo:** stradaoslauncher@gmail.com · **Sitio web:** https://lordnordic-debug.github.io/StradaOS/
+**Categoría:** Auto y vehículos · **Etiquetas:** Launcher, Auto y vehículos · **Correo:** stradaoslauncher@gmail.com · **Sitio web:** https://stradaos.org/
 
 ### Español (Latinoamérica, es-419) — idioma predeterminado
 
@@ -89,7 +89,7 @@ Note: StradaOS is not affiliated with Google, Apple or any vehicle maker. Androi
 
 ## 2. StradaOS Link — ficha principal
 
-**Categoría:** Auto y vehículos · **Correo:** stradaoslauncher@gmail.com · **Sitio web:** https://lordnordic-debug.github.io/StradaOS/#link
+**Categoría:** Auto y vehículos · **Correo:** stradaoslauncher@gmail.com · **Sitio web:** https://stradaos.org/#link
 
 ### Español (Latinoamérica, es-419)
 
@@ -159,7 +159,7 @@ You need a car screen with StradaOS (free on Google Play and at github.com/lordn
 
 | Formulario | Respuesta |
 |---|---|
-| Política de privacidad | https://lordnordic-debug.github.io/StradaOS/privacidad.html |
+| Política de privacidad | https://stradaos.org/privacidad.html |
 | Anuncios | No contiene anuncios |
 | Detalles de acceso (antes «Acceso a la app») | StradaOS: **Sí** (temas de pago = productos únicos) → Agrega detalles → «Temas de pago», sin usuario ni contraseña, instrucciones en inglés: sin cuenta; 5 temas cosméticos de compra única por Google Play Billing; verlos en Ajustes → Personalización → Temas premium (vista previa + diálogo de compra). StradaOS Link: **No**. |
 | Clasificación de contenido (IARC) | Categoría «Utilidad, productividad, comunicación u otro»: todo «No» (sin violencia, sexo, lenguaje, drogas, apuestas, compras de artículos aleatorios; sin interacción entre usuarios; no comparte la ubicación con otros usuarios). StradaOS: «¿Permite compras digitales?» → Sí. Resultado esperado: Para todos / PEGI 3. |
@@ -226,6 +226,7 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cards | Tema Premium Cards | Tema premium de tarjetas limpias en versión clara y oscura, con tu color de acento. |
 | tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
+| tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 

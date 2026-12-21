@@ -81,6 +81,13 @@ public class Elm {
 
     void open(String addr) throws IOException {
         close();
+        if (Obd.testHang) {       // solo lo enciende la regresión en StradaOS Prueba
+            Obd.testHang = false;
+            Obd.log("prueba: conexión colgada");
+            for (long end = android.os.SystemClock.elapsedRealtime() + 90000; android.os.SystemClock.elapsedRealtime() < end; )
+                try { Thread.sleep(1000); } catch (InterruptedException ignored) { }
+            throw new IOException("prueba: conexión colgada");
+        }
         if ("demo".equals(addr)) {
             demo = new Demo();
         } else if (addr.startsWith("tcp:")) {
@@ -97,13 +104,26 @@ public class Elm {
             // los clones del ELM327 a veces solo aceptan la conexión insegura, otros solo el canal 1 por reflexión
             for (int i = 0; i < 3 && bt == null; i++) {
                 BluetoothSocket s = null;
+                Runnable limit = null;
+                Obd.beat();
                 try {
                     if (i == 0) s = d.createInsecureRfcommSocketToServiceRecord(SPP);
                     else if (i == 1) s = d.createRfcommSocketToServiceRecord(SPP);
                     else s = (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
+                    // 2.54: connect() no tiene límite de tiempo y al volver del reposo a veces no termina nunca: se corta
+                    // cerrando el socket desde otro hilo, que es la única forma
+                    final BluetoothSocket fs = s;
+                    limit = new Runnable() { public void run() {
+                        Obd.log("el Bluetooth no contestó en " + Obd.BT_LIMIT_MS / 1000 + " s: se corta el intento");
+                        Obd.aside(new Runnable() { public void run() { try { fs.close(); } catch (Throwable ignored) { } } });
+                    } };
+                    Obd.aux().postDelayed(limit, Obd.BT_LIMIT_MS);
                     s.connect();
+                    Obd.aux().removeCallbacks(limit);
+                    limit = null;
                     bt = s;
                 } catch (Throwable t) {
+                    if (limit != null) Obd.aux().removeCallbacks(limit);
                     try { if (s != null) s.close(); } catch (Throwable ignored) { }
                     last = t instanceof IOException ? (IOException) t : new IOException(t.toString());
                 }
@@ -139,6 +159,7 @@ public class Elm {
         if (saved > 0) order.add(saved);
         for (int b : BAUDS) if (b != saved) order.add(b);
         for (int b : order) {
+            Obd.beat();
             try {
                 usb.setBaud(b);
                 usb.drain();
@@ -168,19 +189,39 @@ public class Elm {
      */
     private void openTcp(String host, int port) throws IOException {
         IOException last = null;
-        Socket s = new Socket();
-        try {
-            s.connect(new InetSocketAddress(host, port), 6000);
-            use(s);
-            return;
-        } catch (IOException e) {
-            last = e;
-            try { s.close(); } catch (Throwable ignored) { }
+        // 2.52 (#137): Android 5+ con la Wi-Fi del escáner que no es la red por defecto (pantallas con chip 4G o con otra
+        // red con internet): primero por la red Wi-Fi misma; así Android no manda los datos por la otra red ni la cambia
+        android.content.Context ctx = Obd.ctx();
+        boolean wifiFirst = false;
+        if (android.os.Build.VERSION.SDK_INT >= 21 && ctx != null) {
+            try { wifiFirst = WifiNet.wifiNotDefault(ctx); } catch (Throwable ignored) { }
         }
+        // si la Wi-Fi ya es la red por defecto, salir «por la Wi-Fi» es lo mismo que lo normal: un solo intento
+        for (int attempt = wifiFirst ? 0 : 1; attempt < 2; attempt++) {
+            boolean viaWifi = attempt == 0;
+            Socket s = null;
+            Obd.beat();
+            try {
+                if (viaWifi) {
+                    if (android.os.Build.VERSION.SDK_INT < 21 || ctx == null) continue;
+                    s = WifiNet.socket(ctx);
+                    if (s == null) continue;
+                } else s = new Socket();
+                s.connect(new InetSocketAddress(host, port), 6000);
+                use(s);
+                if (viaWifi) Obd.log("conectado por la red Wi-Fi del escáner");
+                return;
+            } catch (Throwable e) {
+                last = e instanceof IOException ? (IOException) e : new IOException(e.toString());
+                try { if (s != null) s.close(); } catch (Throwable ignored) { }
+            }
+        }
+        Socket s;
         InetAddress target = null;
         try { target = InetAddress.getByName(host); } catch (Throwable ignored) { }
         for (InetAddress local : localAddresses(target)) {
             s = new Socket();
+            Obd.beat();
             try {
                 s.bind(new InetSocketAddress(local, 0));
                 s.connect(new InetSocketAddress(host, port), 4000);
@@ -199,6 +240,9 @@ public class Elm {
     private void use(Socket s) throws IOException {
         tcp = s;
         s.setSoTimeout(8000);
+        // 2.52 (#137): cada consulta es un mensaje corto; sin esperas de Nagle y con aviso si la conexión se cae
+        try { s.setTcpNoDelay(true); } catch (Throwable ignored) { }
+        try { s.setKeepAlive(true); } catch (Throwable ignored) { }
         in = s.getInputStream();
         out = s.getOutputStream();
     }
@@ -230,9 +274,22 @@ public class Elm {
 
     void protocol(String p) { protocolPref = p != null ? p : "auto"; }
 
+    /** Paso de la conexión en el que va (para el registro: dice dónde se cortó). */
+    volatile String step = "";
+    /**
+     * 2.52 (#137): no reiniciar el escáner con ATZ. Hay escáneres Wi-Fi que con ATZ se reinician enteros y cortan la
+     * conexión (se conectaba y se desconectaba sin parar); con estos se usa ATD (valores de fábrica, sin reiniciar).
+     */
+    boolean noReset;
+    /** La conexión se cortó justo en una consulta de varios datos (el escáner no la aguanta). */
+    volatile boolean groupDied;
+
     private void init() throws IOException {
-        String z = cmd("ATZ", 4000);          // reinicio: responde «ELM327 v1.5»
-        version = z.replace("ATZ", "").trim();
+        step = noReset ? "ATI" : "ATZ";
+        String z = noReset ? cmd("ATI", 2000) : cmd("ATZ", 4000);   // reinicio: responde «ELM327 v1.5»
+        version = z.replace("ATZ", "").replace("ATI", "").trim();
+        step = "ATE0";
+        if (noReset) cmd("ATD", 1500);
         cmd("ATE0", 1500);                    // sin eco
         cmd("ATL0", 1500);                    // sin saltos de línea extra
         cmd("ATS0", 1500);                    // sin espacios
@@ -243,6 +300,7 @@ public class Elm {
             : "8".equals(protocolPref) ? "ATSP8" : "9".equals(protocolPref) ? "ATSP9" : "ATSP0";
         cmd(sp, 1500);
         // la primera consulta busca el protocolo del auto (puede tardar varios segundos)
+        step = "0100";
         String r = cmd("0100", 15000);
         if (r.contains("UNABLETOCONNECT") || r.contains("NODATA") || r.contains("ERROR"))
             throw new IOException("El escáner no logra hablar con el auto. ¿Está el contacto puesto?");
@@ -258,6 +316,7 @@ public class Elm {
         }
         multi = can;
         counted = true;
+        step = "lectura";
     }
 
     /**
@@ -341,14 +400,21 @@ public class Elm {
      * que el escáner sigue vivo. Solo lanza la excepción si tampoco contesta a eso.
      */
     private synchronized String soft(String c, int timeoutMs) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Sin conexión");
-        while (in.available() > 0) in.read();
-        out.write((c + "\r").getBytes("US-ASCII"));
-        out.flush();
-        String r = readPrompt(timeoutMs);
+        String r;
+        try {
+            while (in.available() > 0) in.read();
+            out.write((c + "\r").getBytes("US-ASCII"));
+            out.flush();
+            r = readPrompt(timeoutMs);
+        } catch (IOException e) {
+            groupDied = true;                      // 2.52 (#137): el escáner cortó la conexión con la consulta agrupada
+            throw e;
+        }
         if (r == null) {
-            if (!resync()) throw new IOException("El escáner no responde");
+            if (!resync()) { groupDied = true; throw new IOException("El escáner no responde"); }
             return null;
         }
         String s = r.toUpperCase(Locale.US).replace("SEARCHING...", "").replace(" ", "");
@@ -419,7 +485,9 @@ public class Elm {
             case 0x04: case 0x11: case 0x2E: case 0x2F: case 0x45: case 0x47: case 0x49: case 0x4A: case 0x4C:
                 return a * 100f / 255f;
             case 0x43: return (a * 256 + c) * 100f / 255f;
-            case 0x05: case 0x0F: case 0x46: case 0x5C: return a - 40f;
+            // #133: 0xFF y 0xFE quieren decir «no disponible» (algunos autos o escáneres contestan así un PID que no
+            // tienen): darían 215 y 214 °C, que no existen; mejor sin dato que una alerta falsa
+            case 0x05: case 0x0F: case 0x46: case 0x5C: return a >= 0xFE ? null : a - 40f;
             case 0x06: case 0x07: case 0x55: case 0x56: return (a - 128) * 100f / 128f;
             case 0x0B: case 0x30: case 0x33: return (float) a;
             case 0x0C: return (a * 256 + c) / 4f;
@@ -428,7 +496,7 @@ public class Elm {
             case 0x10: return (a * 256 + c) / 100f;
             case 0x14: case 0x15: return a / 200f;
             case 0x1F: case 0x21: case 0x31: case 0x4D: case 0x4E: return (float) (a * 256 + c);
-            case 0x3C: case 0x3E: return (a * 256 + c) / 10f - 40f;
+            case 0x3C: case 0x3E: return a == 0xFF && c >= 0xFE ? null : (a * 256 + c) / 10f - 40f;   // #133: igual que arriba
             case 0x44: return (a * 256 + c) / 32768f;
             case 0x42: return b.length >= 2 ? (a * 256 + c) / 1000f : null;
             case 0x5E: return (a * 256 + c) / 20f;
@@ -539,6 +607,7 @@ public class Elm {
 
     /** Envía un comando y lee hasta el «>» del ELM327. Devuelve la respuesta en mayúsculas, sin espacios. */
     synchronized String cmd(String c, int timeoutMs) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Sin conexión");
         while (in.available() > 0) in.read();                      // restos de la respuesta anterior

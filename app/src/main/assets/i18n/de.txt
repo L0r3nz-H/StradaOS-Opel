@@ -1338,7 +1338,7 @@ Este equipo no tiene Bluetooth	Dieses Gerät hat kein Bluetooth
 No se pudo conectar	Verbindung fehlgeschlagen
 Motor sobrecalentado: {}	Motor überhitzt: {}
 Refrigerante alto: {}	Kühlmittel hoch: {}
-El refrigerante sube rápido: {} °C	Kühlmittel steigt schnell: {} °C
+El refrigerante sube rápido: {}	Kühlmittel steigt schnell: {}
 Voltaje alto: {}	Spannung hoch: {}
 Voltaje bajo: {}	Spannung niedrig: {}
 RPM muy altas: {}	Drehzahl sehr hoch: {}
@@ -2028,7 +2028,6 @@ Teléfono	Telefon
 Todas las apps	Alle Apps
 Cuatro accesos grandes	Vier große Schnellzugriffe
 Radio · CarPlay · Teléfono · Todas las apps	Radio · CarPlay · Telefon · Alle Apps
-Anterior	Zurück
 Reproducir / pausa	Wiedergabe / Pause
 Mostrar velocidad GPS	GPS-Geschwindigkeit anzeigen
 En la vista compacta del vehículo o del mapa	In der kompakten Fahrzeug- oder Kartenansicht
@@ -2332,3 +2331,133 @@ Como la navegación	Wie die Navigation
 Como notificación (antes)	Wie eine Benachrichtigung (bisher)
 Probar el pitido	Piepton testen
 Suena como al pasarte del límite	Klingt wie beim Überschreiten des Limits
+Estilo del mapa de día	Kartenstil am Tag
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	Wenn die Karte hell ist. Klar: fast ohne Farben. Kontrast: deutlichere Straßen und Namen
+Estilo del mapa de noche	Kartenstil bei Nacht
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	Wenn die Karte dunkel ist. Mitternacht: fast schwarz, ohne Blendung. Kontrast: deutlichere Straßen und Namen
+Limpio	Klar
+Medianoche	Mitternacht
+Contraste	Kontrast
+Quitar la alerta	Warnung ausblenden
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	Sie verschwindet von selbst (und piept nicht mehr), wenn du so lange darüber bist; sie kommt wieder, wenn du langsamer wirst und sie erneut überschreitest
+No, mientras sigas por encima	Nein, solange du darüber bist
+A los 30 s	Nach 30 s
+Al minuto	Nach 1 Minute
+Cobalto con tu color de acento	Cobalto mit deiner Akzentfarbe
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Leuchten, Kartenglas und Leiste nehmen diese Farbe statt Blau an
+Sonido del saludo	Ton der Begrüßung
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Wenn die Begrüßung nicht zu hören ist, probiere „Wie die Navigation“ und tippe auf „Begrüßung ansehen“
+Última vez: {}	Letztes Mal: {}
+empezó	gestartet
+terminó	beendet
+error del motor de voz	Fehler der Sprachausgabe
+enviada al motor de voz, sin respuesta	an die Sprachausgabe gesendet, keine Antwort
+Como la música	Wie Musik
+Bluetooth con la misma canción de otra fuente: {}	Bluetooth mit demselben Lied wie eine andere Quelle: {}
+Nombres siempre al derecho	Namen immer aufrecht
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	Straßen, Viertel und Orte bleiben lesbar, wenn sich die Karte dreht oder neigt. Wird der Bildschirm langsam, schalte es aus
+Nombres al derecho: {} ms por cuadro	Aufrechte Namen: {} ms pro Bild
+# 2.51: probar un tema de pago con un anuncio en el celular
+Puedes probar un tema con el carro detenido.	Du kannst ein Design testen, wenn das Auto steht.
+Probar {}	{} testen
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	Du hast {} heute auf diesem Bildschirm schon getestet. Jedes Design kann einmal am Tag getestet werden.
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar.	Sieh dir auf dem Handy eine kurze Werbung an und teste {} {1} Minuten lang kostenlos auf diesem Bildschirm. So unterstützt du StradaOS, ohne zu zahlen.
+Solo hay anuncio cuando tú lo pides: StradaOS nunca muestra anuncios en la pantalla principal.	Werbung gibt es nur, wenn du sie anforderst: StradaOS zeigt auf dem Startbildschirm nie Werbung.
+El anuncio lo pone Google en tu celular. StradaOS no recibe tus datos.	Die Werbung zeigt Google auf deinem Handy. StradaOS erhält keine Daten von dir.
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	Jedes Design kann einmal am Tag getestet werden. Die Minuten zählen nur bei eingeschaltetem Bildschirm.
+Ver el anuncio en el celular	Werbung auf dem Handy ansehen
+1. Escanea el código con la cámara de tu celular.	1. Scanne den Code mit der Kamera deines Handys.
+2. Mira el anuncio en la página que se abre.	2. Sieh dir die Werbung auf der geöffneten Seite an.
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. {} wird auf diesem Bildschirm von selbst aktiviert, wenn er Internet hat. Sonst tippe auf „Code eingeben“.
+Esperando el anuncio…	Warte auf die Werbung…
+Escribir el código	Code eingeben
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	Dieser Bildschirm hat kein Internet: Wenn dir das Handy den Code zeigt, tippe auf „Code eingeben“.
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	Das ist der 8-stellige Code aus Buchstaben und Zahlen, den dein Handy nach der Werbung zeigt.
+Escribe el código de la prueba	Testcode eingeben
+No se pudo activar	Aktivierung nicht möglich
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	Der Code ist abgelaufen. Tippe erneut auf „Testen“, um einen neuen zu bekommen.
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	Dieser Code gehört nicht zu diesem Test. Prüfe, ob er richtig eingegeben ist und vom letzten QR-Code stammt.
+Ver el código QR	QR-Code anzeigen
+¡Listo! Prueba de {} por {1} minutos.	Fertig! {} wird {1} Minuten lang getestet.
+Quedan 2 minutos de la prueba de {}.	Noch 2 Minuten Test für {}.
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	Der Test von {} ist vorbei. Das Design wechselt, wenn das Auto steht.
+Terminó la prueba de {}	Test von {} beendet
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	Danke fürs Testen. Wenn es dir gefällt, kannst du es auf diesem Bildschirm dauerhaft behalten.
+Prueba · {} min	Test · {} Min.
+Probar {} min gratis	{} Min. gratis testen
+Quedan {} min de prueba · Comprar	Noch {} Min. Test · Kaufen
+Prueba: el código no coincide	Test: Der Code passt nicht
+Ver el anuncio en esta pantalla	Werbung auf diesem Bildschirm ansehen
+No se pudo abrir el navegador de esta pantalla.	Der Browser dieses Bildschirms konnte nicht geöffnet werden.
+Consumo instantáneo	Momentanverbrauch
+Consumo promedio	Durchschnittsverbrauch
+Nivel de combustible	Tankfüllstand
+Encendida	Ein
+Datos del motor en la barra	Motordaten in der Leiste
+Datos del motor arriba	Motordaten oben
+Datos del motor ocultos	Motordaten ausgeblendet
+En pantalla	Auf dem Bildschirm
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	Bis zu 4 Live-Motordaten oben, in jedem Design
+Para los datos del escáner, los gráficos y las alertas	Für Scannerdaten, Diagramme und Warnungen
+Automáticas	Automatisch
+Automáticas: como el resto de StradaOS	Automatisch: wie im übrigen StradaOS
+Métricas	Metrisch
+EE. UU.	USA
+Reino Unido	Großbritannien
+Esperando datos del escáner	Warte auf Scannerdaten
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	In der oberen Leiste jedes Designs. Antippen öffnet das Fahrzeugfenster
+Botón en la barra	Schaltfläche in der Leiste
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Neben dem WLAN: antippen zeigt oder verbirgt die Daten; gedrückt halten öffnet diese Seite
+Datos (hasta 4)	Daten (bis zu 4)
+Lugar {}	Position {}
+Ya hay {}: quita uno para elegir este	Es sind schon {}: entferne einen, um diesen zu wählen
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Sie erscheinen in der Reihenfolge, in der du sie wählst. Passen nicht alle zusammen auf deinen Bildschirm, wechseln sie sich alle paar Sekunden ab
+Reiniciar el consumo promedio	Durchschnittsverbrauch zurücksetzen
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	Beginnt auch von selbst bei null, wenn das Auto mehr als 30 Minuten aus war
+Consumo promedio en cero	Durchschnittsverbrauch zurückgesetzt
+Reiniciar el escáner al conectar	Scanner beim Verbinden zurücksetzen
+Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Dein Scanner trennte sich beim Zurücksetzen: StradaOS verbindet sich ohne Zurücksetzen. Einschalten, um es erneut zu versuchen
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Normalfall. Schalte es aus, wenn sich dein Scanner ständig verbindet und trennt
+# 2.53: Cristal y mapa del inicio
+Acercar	Vergrößern
+Alejar	Verkleinern
+Centrar	Zentrieren
+Anterior	Zurück
+Mostrar el panel	Panel einblenden
+Ocultar el panel	Panel ausblenden
+Pasar el panel al otro lado	Panel auf die andere Seite verschieben
+También deslizándolo con el dedo hacia el otro lado	Auch durch Wischen auf die andere Seite
+Vidrio en vivo	Live-Glas
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	Die Karte wird hinter dem Glas Bild für Bild weichgezeichnet. Schalte es aus, wenn dein Gerät langsam ist
+Con {} el mapa llena toda la pantalla	Mit {} füllt die Karte den ganzen Bildschirm
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	Die Karte im Vollbild mit flüssigem Glas darüber. Ein großes Panel mit fünf Reitern: der Player mit großem Cover und wellenförmiger Zeitleiste, deine Wartungen, das Wetter, zwölf App-Verknüpfungen und die Geschwindigkeit mit den Motordaten. Wische es auf die andere Seite oder blende es aus, und alles ordnet sich neu. Unten ein Strich-Tacho mit dem Tempolimit und an der Seite die App-Leiste mit der Uhrzeit. Ab Android 9 kannst du anstelle der Karte auch Waze, Google Maps oder eine andere App anzeigen.
+Mapa del inicio	Karte auf dem Startbildschirm
+Mapa de StradaOS	StradaOS-Karte
+Qué mapa se ve	Welche Karte angezeigt wird
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Die von StradaOS oder eine App wie Waze oder Google Maps, die beim Einschalten von selbst startet
+Para poner otra app hace falta Android 9 o más nuevo	Für eine andere App ist Android 9 oder neuer nötig
+Falta encender las ventanas libres	Freie Fenster sind noch ausgeschaltet
+Toca para ver cómo	Tippen, um zu sehen, wie
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Damit eine andere App anstelle der Karte erscheint, muss Android freie Fenster erlauben. Das schaltest du nur einmal ein:\n\n1. Tippe in den Geräteeinstellungen → Über das Gerät 7-mal auf „Build-Nummer“.\n2. Geh zurück und öffne die „Entwickleroptionen“.\n3. Schalte „Freiform-Fenster zulassen“ (oder „Schwebende Fenster“) ein.\n4. Starte das Gerät neu.\n\nManche Geräte haben diese Option nicht: Dort bleibt die StradaOS-Karte.
+Opciones de desarrollador	Entwickleroptionen
+Probar de todas formas	Trotzdem versuchen
+Botón para cambiar de mapa	Schaltfläche zum Kartenwechsel
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tippen wechselt zwischen unserer Karte und der App, Ziehen verschiebt ihn, Halten wählt eine andere
+Restablecer su lugar	Position zurücksetzen
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Die App wurde im Vollbild geöffnet. Schließe sie unter „Zuletzt verwendet“ und versuche es von StradaOS aus erneut
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Damit sie verschoben und ausgeblendet werden kann, schließe die Karten-App unter „Zuletzt verwendet“ und öffne sie erneut über StradaOS
+Columnas	Spalten
+Tamaño del cajón de apps	Größe der App-Liste
+Textos de sus notificaciones: {}	Texte ihrer Benachrichtigungen: {}
+Avisos de Z-Link / NowaLink: {}	Meldungen von Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Musik vom Handy
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Hinweis: Waze, Google Maps oder eine andere App öffnen sich in einem Fenster im freien Bereich neben dem Panel, nicht im Vollbild unter dem Glas wie die StradaOS-Karte. Erfordert Android 9 oder neuer mit freien Fenstern.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Wartungen · die nächsten zuerst
+Vencido	Überfällig
+Tu foto	Dein Foto
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Ein großer Bogentacho in deiner Akzentfarbe: Beim Beschleunigen zieht er eine Lichtspur und alle 20 km/h sendet er einen Ring aus. Schieb ihn zur Seite und die Karte öffnet sich als Kreis; der Tacho bleibt klein darüber, in der Ecke und in der Größe, die du willst. Darunter deine Wartungen (die nächsten zuerst, mit Pfeilen) und der Player mit dem Cover und einer Zeitleiste als Welle. Rechts Android Auto und CarPlay, die Lautstärke und das Foto deines Fahrzeugs. Eine einzige App-Leiste an einer Seite.
+Con {} el reproductor va debajo del velocímetro	Bei {} ist der Player unter dem Tacho
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Das Auto, das angezeigt wird, solange du kein Foto deines Fahrzeugs gesetzt hast (Schaltfläche „Dein Foto“ auf der Karte).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Setzt ihn auf seine Größe und in die untere linke Ecke zurück. Auf der Karte lässt er sich verschieben und mit seinem Griff vergrößern oder verkleinern

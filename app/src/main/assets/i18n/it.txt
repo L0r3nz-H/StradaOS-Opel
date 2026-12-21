@@ -1338,7 +1338,7 @@ Este equipo no tiene Bluetooth	Questo dispositivo non ha il Bluetooth
 No se pudo conectar	Impossibile connettersi
 Motor sobrecalentado: {}	Motore surriscaldato: {}
 Refrigerante alto: {}	Refrigerante alto: {}
-El refrigerante sube rápido: {} °C	Il refrigerante sale veloce: {} °C
+El refrigerante sube rápido: {}	Il refrigerante sale veloce: {}
 Voltaje alto: {}	Tensione alta: {}
 Voltaje bajo: {}	Tensione bassa: {}
 RPM muy altas: {}	Giri molto alti: {}
@@ -2325,3 +2325,133 @@ Como la navegación	Come la navigazione
 Como notificación (antes)	Come notifica (prima)
 Probar el pitido	Prova il bip
 Suena como al pasarte del límite	Suona come quando superi il limite
+Estilo del mapa de día	Stile mappa di giorno
+Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados	Quando la mappa è chiara. Pulito: quasi senza colori. Contrasto: strade e nomi più marcati
+Estilo del mapa de noche	Stile mappa di notte
+Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados	Quando la mappa è scura. Mezzanotte: quasi nera, senza riflessi. Contrasto: strade e nomi più marcati
+Limpio	Pulito
+Medianoche	Mezzanotte
+Contraste	Contrasto
+Quitar la alerta	Nascondi l’avviso
+Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez	Sparisce da solo (e smette di suonare) dopo questo tempo sopra il limite; torna se rallenti e lo superi di nuovo
+No, mientras sigas por encima	No, finché resti sopra
+A los 30 s	Dopo 30 s
+Al minuto	Dopo 1 minuto
+Cobalto con tu color de acento	Cobalto con il tuo colore principale
+El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul	Il bagliore, il vetro delle schede e la barra prendono questo colore al posto del blu
+Sonido del saludo	Suono del saluto
+Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»	Se il saluto non si sente, prova «Come la navigazione» e tocca «Guarda il benvenuto»
+Última vez: {}	Ultima volta: {}
+empezó	iniziato
+terminó	terminato
+error del motor de voz	errore del motore vocale
+enviada al motor de voz, sin respuesta	inviato al motore vocale, nessuna risposta
+Como la música	Come la musica
+Bluetooth con la misma canción de otra fuente: {}	Bluetooth con la stessa canzone di un’altra sorgente: {}
+Nombres siempre al derecho	Nomi sempre dritti
+Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo	Strade, quartieri e luoghi restano dritti quando la mappa ruota o si inclina. Se lo schermo rallenta, disattivalo
+Nombres al derecho: {} ms por cuadro	Nomi dritti: {} ms per fotogramma
+# 2.51: probar un tema de pago con un anuncio en el celular
+Puedes probar un tema con el carro detenido.	Puoi provare un tema con l'auto ferma.
+Probar {}	Prova {}
+Ya probaste {} hoy en esta pantalla. Puedes probar cada tema 1 vez al día.	Hai già provato {} oggi su questo schermo. Puoi provare ogni tema 1 volta al giorno.
+Mira un anuncio corto en tu celular y prueba {} gratis durante {1} minutos en esta pantalla. Así apoyas a StradaOS sin pagar.	Guarda un breve annuncio sul telefono e prova {} gratis per {1} minuti su questo schermo. Così sostieni StradaOS senza pagare.
+Solo hay anuncio cuando tú lo pides: StradaOS nunca muestra anuncios en la pantalla principal.	L'annuncio c'è solo quando lo chiedi tu: StradaOS non mostra mai annunci nella schermata principale.
+El anuncio lo pone Google en tu celular. StradaOS no recibe tus datos.	L'annuncio è mostrato da Google sul tuo telefono. StradaOS non riceve i tuoi dati.
+Puedes probar cada tema 1 vez al día. Los minutos solo cuentan con la pantalla encendida.	Puoi provare ogni tema 1 volta al giorno. I minuti contano solo con lo schermo acceso.
+Ver el anuncio en el celular	Guarda l'annuncio sul telefono
+1. Escanea el código con la cámara de tu celular.	1. Scansiona il codice con la fotocamera del telefono.
+2. Mira el anuncio en la página que se abre.	2. Guarda l'annuncio nella pagina che si apre.
+3. {} se activa solo en esta pantalla si tiene internet. Si no tiene, toca «Escribir el código».	3. {} si attiva da solo su questo schermo se ha internet. Altrimenti tocca «Scrivi il codice».
+Esperando el anuncio…	In attesa dell'annuncio…
+Escribir el código	Scrivi il codice
+Esta pantalla no tiene internet: cuando el celular te dé el código, toca «Escribir el código».	Questo schermo non ha internet: quando il telefono ti dà il codice, tocca «Scrivi il codice».
+Es el código de 8 letras y números que te muestra el celular después del anuncio.	È il codice di 8 lettere e numeri che il telefono mostra dopo l'annuncio.
+Escribe el código de la prueba	Inserisci il codice della prova
+No se pudo activar	Impossibile attivare
+El código venció. Vuelve a tocar «Probar» para pedir uno nuevo.	Il codice è scaduto. Tocca di nuovo «Prova» per chiederne uno nuovo.
+Ese código no es el de esta prueba. Revisa que esté bien escrito y que sea el del último código QR.	Questo codice non è di questa prova. Controlla che sia scritto bene e che sia dell'ultimo codice QR.
+Ver el código QR	Mostra il codice QR
+¡Listo! Prueba de {} por {1} minutos.	Fatto! Prova di {} per {1} minuti.
+Quedan 2 minutos de la prueba de {}.	Mancano 2 minuti alla fine della prova di {}.
+La prueba de {} terminó. El tema cambia cuando el carro se detenga.	La prova di {} è finita. Il tema cambia quando l'auto si ferma.
+Terminó la prueba de {}	Prova di {} terminata
+Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla.	Grazie per averlo provato. Se ti è piaciuto, puoi averlo per sempre su questo schermo.
+Prueba · {} min	Prova · {} min
+Probar {} min gratis	Prova gratis {} min
+Quedan {} min de prueba · Comprar	Restano {} min di prova · Acquista
+Prueba: el código no coincide	Prova: il codice non corrisponde
+Ver el anuncio en esta pantalla	Guarda l'annuncio su questo schermo
+No se pudo abrir el navegador de esta pantalla.	Impossibile aprire il browser di questo schermo.
+Consumo instantáneo	Consumo istantaneo
+Consumo promedio	Consumo medio
+Nivel de combustible	Livello carburante
+Encendida	Attiva
+Datos del motor en la barra	Dati del motore nella barra
+Datos del motor arriba	Dati del motore in alto
+Datos del motor ocultos	Dati del motore nascosti
+En pantalla	Sullo schermo
+Hasta 4 datos del motor en vivo arriba, en cualquier tema	Fino a 4 dati del motore in tempo reale in alto, con qualsiasi tema
+Para los datos del escáner, los gráficos y las alertas	Per i dati dello scanner, i grafici e gli avvisi
+Automáticas	Automatiche
+Automáticas: como el resto de StradaOS	Automatiche: come il resto di StradaOS
+Métricas	Metriche
+EE. UU.	USA
+Reino Unido	Regno Unito
+Esperando datos del escáner	In attesa dei dati dello scanner
+En la barra de arriba de cualquier tema. Tócalos para abrir el panel del vehículo	Nella barra in alto di qualsiasi tema. Toccali per aprire il pannello del veicolo
+Botón en la barra	Pulsante nella barra
+Al lado del Wi-Fi: tócalo para mostrar u ocultar los datos; sostenlo para venir aquí	Accanto al Wi-Fi: toccalo per mostrare o nascondere i dati; tienilo premuto per venire qui
+Datos (hasta 4)	Dati (fino a 4)
+Lugar {}	Posizione {}
+Ya hay {}: quita uno para elegir este	Ce ne sono già {}: togline uno per scegliere questo
+Se muestran en el orden en que los eliges. Si en tu pantalla no caben todos juntos, se turnan cada pocos segundos	Appaiono nell'ordine in cui li scegli. Se non entrano tutti insieme nel tuo schermo, si alternano ogni pochi secondi
+Reiniciar el consumo promedio	Azzera il consumo medio
+También vuelve a cero solo al encender el auto si estuvo apagado más de 30 minutos	Riparte anche da zero da solo all'accensione se l'auto è rimasta spenta più di 30 minuti
+Consumo promedio en cero	Consumo medio azzerato
+Reiniciar el escáner al conectar	Reimposta lo scanner alla connessione
+Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Il tuo scanner si disconnetteva alla reimpostazione: StradaOS si connette senza reimpostarlo. Attivalo per riprovare
+Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	La norma. Disattivalo se il tuo scanner si connette e si disconnette di continuo
+# 2.53: Cristal y mapa del inicio
+Acercar	Ingrandisci
+Alejar	Riduci
+Centrar	Centra
+Anterior	Precedente
+Mostrar el panel	Mostra il pannello
+Ocultar el panel	Nascondi il pannello
+Pasar el panel al otro lado	Sposta il pannello dall’altro lato
+También deslizándolo con el dedo hacia el otro lado	Anche trascinandolo con il dito verso l’altro lato
+Vidrio en vivo	Vetro dal vivo
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	La mappa viene sfocata fotogramma per fotogramma dietro il vetro. Disattivalo se lo schermo è lento
+Con {} el mapa llena toda la pantalla	Con {} la mappa riempie tutto lo schermo
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	La mappa a schermo intero con vetro liquido sopra. Un pannello grande con cinque schede: il lettore con la copertina grande e la linea del tempo a onda, le tue manutenzioni, il meteo, dodici scorciatoie alle tue app e la velocità con i dati del motore. Spostalo dall’altro lato o nascondilo con il dito e tutto si riordina. In basso un tachimetro a tacche con il limite della strada e, di lato, la barra delle app con l’ora. Con Android 9 o più recente puoi anche vedere Waze, Google Maps o un’altra app al posto della mappa.
+Mapa del inicio	Mappa della home
+Mapa de StradaOS	Mappa di StradaOS
+Qué mapa se ve	Quale mappa si vede
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Quella di StradaOS o un’app come Waze o Google Maps, che si apre da sola all’accensione
+Para poner otra app hace falta Android 9 o más nuevo	Per mettere un’altra app serve Android 9 o successivo
+Falta encender las ventanas libres	Le finestre libere sono disattivate
+Toca para ver cómo	Tocca per vedere come
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Per vedere un’altra app al posto della mappa, Android deve consentire le finestre libere. Si attiva una sola volta:\n\n1. Nelle impostazioni dello schermo → Informazioni, tocca 7 volte «Numero build».\n2. Torna indietro ed entra in «Opzioni sviluppatore».\n3. Attiva «Attiva finestre a forma libera» (o «Finestre mobili»).\n4. Spegni e riaccendi lo schermo.\n\nAlcuni schermi non hanno questa opzione: lì resta la mappa di StradaOS.
+Opciones de desarrollador	Opzioni sviluppatore
+Probar de todas formas	Prova comunque
+Botón para cambiar de mapa	Pulsante per cambiare mappa
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Toccalo per passare dalla nostra mappa all’app, trascinalo per spostarlo, tienilo premuto per sceglierne un’altra
+Restablecer su lugar	Ripristina la posizione
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	L’app si è aperta a schermo intero. Chiudila da Recenti e riprova da StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Per poterla spostare e nascondere, chiudi l’app della mappa da Recenti e riaprila da StradaOS
+Columnas	Colonne
+Tamaño del cajón de apps	Dimensioni del cassetto delle app
+Textos de sus notificaciones: {}	Testi delle loro notifiche: {}
+Avisos de Z-Link / NowaLink: {}	Avvisi di Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Musica dal telefono
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Nota: Waze, Google Maps o un'altra app si aprono in una finestra nello spazio libero accanto al pannello, non a schermo intero sotto il vetro come la mappa di StradaOS. Richiede Android 9 o più recente con finestre libere.
+# 2.55: tema Arco (#88)
+Mantenimientos · próximos primero	Manutenzioni · prima le più vicine
+Vencido	Scaduta
+Tu foto	La tua foto
+Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima, en la esquina que quieras y del tamaño que quieras. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps a un costado.	Un grande tachimetro ad arco nel tuo colore d'accento: accelerando lascia una scia di luce e ogni 20 km/h lancia un anello. Fallo scorrere di lato e la mappa si apre in un cerchio; il tachimetro resta piccolo sopra, nell'angolo e della dimensione che vuoi. Sotto, le tue manutenzioni (prima le più vicine, con le frecce) e il lettore con la copertina e la barra del tempo a onda. A destra, Android Auto e CarPlay, il volume e la foto del tuo veicolo. Un'unica barra delle app su un lato.
+Con {} el reproductor va debajo del velocímetro	Con {} il lettore sta sotto il tachimetro
+El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	L'auto mostrata finché non metti la foto del tuo veicolo (pulsante «La tua foto» della scheda).
+Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Lo riporta alla sua dimensione e nell'angolo in basso a sinistra. Sulla mappa si trascina e si ingrandisce o rimpicciolisce con la sua maniglia
