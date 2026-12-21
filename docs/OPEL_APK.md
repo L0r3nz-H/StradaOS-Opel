@@ -915,3 +915,12 @@ performClick, with native click listeners preserving their actions and existing
 drag/hold/cancel paths. No lint category is disabled or baseline added. All
 build/lint/signing and complete emulator gates must pass on the corrected commit;
 real external-window interaction remains a documented test limit.
+
+### 2.55.1 window-button click type
+
+Hosted lint on `b52c1adc` cleared 20 of the 21 findings. One remained because
+the window-button touch listener's shared variable was typed as FrameLayout.
+Cristal.Glass and the plain fallback now share ClickFrameLayout as their explicit
+base/type, exposing the existing native performClick path to both Android and
+static analysis. Tap/drag/hold behavior stays the same; strict lint and all hosted
+release gates must pass on the corrected commit.

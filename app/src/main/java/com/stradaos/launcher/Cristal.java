@@ -208,7 +208,7 @@ final class Cristal {
      */
     // Constructed in Java with runtime geometry/theme state; never inflated from XML.
     @android.annotation.SuppressLint("ViewConstructor")
-    static class Glass extends FrameLayout {
+    static class Glass extends ClickFrameLayout {
         final float s, radius;
         final boolean light;
         private final Stage stage;

@@ -7605,7 +7605,7 @@ public class Main extends Activity {
     }
 
     private FrameLayout winBtnMake() {
-        final FrameLayout f;
+        final ClickFrameLayout f;
         if (crStage != null) f = new Cristal.Glass(this, s, 27, LIGHT, Cristal.veil(LIGHT, MAP_LIGHT), crStage);
         else {
             f = new ClickFrameLayout(this);
