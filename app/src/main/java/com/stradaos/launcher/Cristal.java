@@ -432,7 +432,8 @@ final class Cristal {
     static final class Cover extends PlayerArt {
         private final float radius;
         private final int accent;
-        private Bitmap art, own;
+        private Bitmap art, own, shaderBitmap;
+        private BitmapShader artShader;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG), edge = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
         private final Matrix m = new Matrix();
@@ -450,6 +451,14 @@ final class Cristal {
         void onArt(Runnable r) { onArt = r; }
         Bitmap shown() { return art != null && !art.isRecycled() ? art : null; }
 
+        private BitmapShader shaderFor(Bitmap bitmap) {
+            if (artShader == null || shaderBitmap != bitmap) {
+                shaderBitmap = bitmap;
+                artShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            }
+            return artShader;
+        }
+
         @Override public void setArt(Bitmap b) {
             if (b == art) return;
             art = b;
@@ -466,7 +475,7 @@ final class Cristal {
                 if (own == null || own.getWidth() != Math.min(w, 320)) own = sunset(Math.min(w, 320), accent);
                 b = own;
             }
-            BitmapShader sh = new BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            BitmapShader sh = shaderFor(b);
             float k = Math.max(w / (float) b.getWidth(), h / (float) b.getHeight());
             m.setScale(k, k);
             m.postTranslate((w - b.getWidth() * k) / 2f, (h - b.getHeight() * k) / 2f);
@@ -765,6 +774,7 @@ final class Cristal {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
         private Bitmap bmp, cover;
+        private BitmapShader previewShader;
 
         Thumb(Context c, float s, boolean portrait, boolean light) {
             super(c);
@@ -908,15 +918,24 @@ final class Cristal {
             }
         }
 
+        @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            bmp = null;
+            previewShader = null;
+            if (w <= 0 || h <= 0) return;
+            try {
+                bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                paint(new Canvas(bmp), w, h);
+                previewShader = new BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            } catch (Throwable e) { bmp = null; previewShader = null; }
+        }
+
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
-            if (bmp == null || bmp.getWidth() != w || bmp.getHeight() != h) {
-                try { bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); } catch (Throwable e) { c.drawColor(base(light)); return; }
-                paint(new Canvas(bmp), w, h);
-            }
+            if (previewShader == null) { c.drawColor(base(light)); return; }
             float k = Math.min(w, h) * 0.06f;
-            p.setShader(new BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+            p.setShader(previewShader);
             p.setStyle(Paint.Style.FILL);
             p.setColor(0xFFFFFFFF);
             r.set(0, 0, w, h);

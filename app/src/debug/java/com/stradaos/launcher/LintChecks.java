@@ -156,6 +156,20 @@ public final class LintChecks {
             Store.release(android.net.Uri.EMPTY);
         }
         report.put("legacy_document_guards", true);
+        if (Build.VERSION.SDK_INT < 28) {
+            require(!MapWin.possible(), "Free-form map windows unavailable before API28");
+            require(MapWin.mark(activity) == -1, "No task marker on unsupported Android");
+            android.graphics.Rect bounds = new android.graphics.Rect(0, 0, 200, 200);
+            require(MapWin.options(MapWin.FREE, bounds).isEmpty(), "No newer ActivityOptions on old Android");
+            require("no compatible".equals(MapWin.open(activity, "com.android.settings", bounds, MapWin.FREE)),
+                "Legacy window request must not launch another app");
+            require("no compatible".equals(MapWin.full(activity, "com.android.settings", true))
+                && "no compatible".equals(MapWin.corner(activity, "com.android.settings", MapWin.FREE)),
+                "No legacy window repositioning");
+            if (Build.VERSION.SDK_INT < 17)
+                require(MapWin.global(activity, "enable_freeform_support") == -1, "No Settings.Global on API16");
+        }
+        report.put("legacy_map_window_guards", true);
 
         byte[] first = new byte[16], second = new byte[16];
         KernelEntropy.fill(first); KernelEntropy.fill(second);

@@ -897,3 +897,21 @@ The hosted translation check found an identical duplicate `Anterior` key in
 German, English and Chinese after the sync. The duplicate entries are removed
 while retaining the existing translations. Translation validation remains enabled;
 build/lint/signing and both complete emulator matrices still gate integration.
+
+### 2.55.1 lint/API/rendering corrections
+
+Hosted strict Opel lint on `e4690d6c` reported 21 findings: newer window APIs
+without explicit SDK guards, a direct onDraw call for the glass snapshot, two
+draw-time allocations and new touch handlers without native clicks. Window
+helpers now reject unsupported Android versions before newer calls; Settings.Global
+has an API17 guard, geometry/tasks/options require API28 and animation updates
+have an API19 guard. Real-framework checks exercise these fallbacks on legacy
+APIs without launching an external app or creating a task.
+
+Live-map view drawing and glass snapshots share a renderer without calling
+onDraw directly. Cristal cover shaders are reused per bitmap; gallery bitmap/
+canvas/shader setup runs on size changes. Map-toggle and Arco-mini taps invoke
+performClick, with native click listeners preserving their actions and existing
+drag/hold/cancel paths. No lint category is disabled or baseline added. All
+build/lint/signing and complete emulator gates must pass on the corrected commit;
+real external-window interaction remains a documented test limit.

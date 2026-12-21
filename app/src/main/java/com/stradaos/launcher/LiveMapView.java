@@ -767,7 +767,7 @@ public class LiveMapView extends View {
     /** Cristal: pinta el mapa tal como está en otro lienzo (la foto chica para el vidrio), sin pedir otro cuadro. */
     void snapshot(Canvas c) {
         snapping = true;
-        try { onDraw(c); } finally { snapping = false; }
+        try { renderMap(c); } finally { snapping = false; }
     }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
@@ -1453,7 +1453,10 @@ public class LiveMapView extends View {
     void setZoom(int z) { userZoom = true; zoomTo(Math.max(10, Math.min(18, z)), false); }
 
     @Override
-    protected void onDraw(Canvas c) {
+    protected void onDraw(Canvas c) { renderMap(c); }
+
+    /** Shared map renderer for the view and Cristal's off-screen glass snapshot. */
+    private void renderMap(Canvas c) {
         float w = getWidth(), h = getHeight();
         boolean bd = syncBackdrop();
         if (bd) c.drawRect(0, 0, w, h, back);

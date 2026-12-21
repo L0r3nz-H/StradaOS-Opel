@@ -7502,6 +7502,7 @@ public class Main extends Activity {
 
     /** El hueco en píxeles de la pantalla, sin las barras del sistema y con aire hacia lo que se toca. null si aún no hay medidas. */
     private android.graphics.Rect winHole() {
+        if (android.os.Build.VERSION.SDK_INT < 28) return null;
         if (board == null || board.getWidth() <= 0 || root.getWidth() <= 0) return null;
         android.graphics.RectF a = winArea();
         int[] o = new int[2];
@@ -7607,7 +7608,7 @@ public class Main extends Activity {
         final FrameLayout f;
         if (crStage != null) f = new Cristal.Glass(this, s, 27, LIGHT, Cristal.veil(LIGHT, MAP_LIGHT), crStage);
         else {
-            f = new FrameLayout(this);
+            f = new ClickFrameLayout(this);
             GradientDrawable g = new GradientDrawable();
             g.setShape(GradientDrawable.OVAL);
             g.setColor(LIGHT ? 0xFFFFFFFF : 0xFF23262E);
@@ -7620,6 +7621,7 @@ public class Main extends Activity {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (34 * s), (int) (34 * s));
         lp.gravity = Gravity.CENTER;
         f.addView(iv, lp);
+        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { winToggle(); } });
         f.setOnTouchListener(new View.OnTouchListener() {
             float x0, y0, tx, ty;
             boolean drag, held;
@@ -7655,7 +7657,7 @@ public class Main extends Activity {
                         float[] p = winSpot((v.getTranslationX() + v.getWidth() / 2f) / root.getWidth(), (v.getTranslationY() + v.getHeight() / 2f) / root.getHeight());
                         prefs.edit().putString(winBtnKey(), p[0] + "," + p[1]).apply();
                         winBtnPlace(true);
-                    } else if (!held && a == MotionEvent.ACTION_UP) winToggle();
+                    } else if (!held && a == MotionEvent.ACTION_UP) v.performClick();
                 }
                 return true;
             }
@@ -7694,7 +7696,7 @@ public class Main extends Activity {
         winBtn.setScaleX(1); winBtn.setScaleY(1);
         if (anim && Math.hypot(tx - winBtn.getTranslationX(), ty - winBtn.getTranslationY()) > 2) {
             android.view.ViewPropertyAnimator an = winBtn.animate().translationX(tx).translationY(ty).setDuration(380).setInterpolator(new android.view.animation.DecelerateInterpolator(1.8f));
-            if (winBtn instanceof Cristal.Glass) an.setUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            if (android.os.Build.VERSION.SDK_INT >= 19 && winBtn instanceof Cristal.Glass) an.setUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
                 public void onAnimationUpdate(android.animation.ValueAnimator a) { if (winBtn != null) winBtn.invalidate(); }
             });
         } else { winBtn.setTranslationX(tx); winBtn.setTranslationY(ty); crDirty(winBtn); }
@@ -10940,6 +10942,8 @@ public class Main extends Activity {
         // el chico se agarra aquí: moverlo, cambiarle el tamaño o tocarlo para volver al grande
         arHandle = new View(this);
         place(stage, arHandle, 0, 0, 100, 80);
+        arHandle.setContentDescription(I18n.t("Velocímetro"));
+        arHandle.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { arSetWide(false, true); } });
         arHandle.setOnTouchListener(new View.OnTouchListener() {
             float rx, ry, bx0, by0, ms0;
             boolean grip, moved;
@@ -10965,7 +10969,7 @@ public class Main extends Activity {
                         return true;
                     }
                     case MotionEvent.ACTION_UP:
-                        if (!moved) arSetWide(false, true);
+                        if (!moved) v.performClick();
                         else prefs.edit().putFloat("ar_ms", arMs).putFloat("ar_mx", arMfx).putFloat("ar_my", arMfy).apply();
                         return true;
                     case MotionEvent.ACTION_CANCEL:

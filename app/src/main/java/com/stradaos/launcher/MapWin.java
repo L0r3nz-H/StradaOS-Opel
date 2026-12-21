@@ -36,6 +36,7 @@ final class MapWin {
 
     /** Opción de desarrollador (1 encendida, 0 apagada, -1 no se pudo leer o nunca se tocó). */
     static int global(Context c, String key) {
+        if (Build.VERSION.SDK_INT < 17) return -1;
         try { return Settings.Global.getInt(c.getContentResolver(), key, -1); }
         catch (Throwable e) { return -1; }
     }
@@ -91,6 +92,7 @@ final class MapWin {
      * antes de abrir la app y otra después encierran el número de la tarea nueva.
      */
     static int mark(Activity a) {
+        if (Build.VERSION.SDK_INT < 28) return -1;
         long t0 = android.os.SystemClock.uptimeMillis();
         try {
             ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
@@ -124,6 +126,7 @@ final class MapWin {
 
     /** Lleva la ventana ya abierta a ese hueco. Sin su número (se abrió por fuera de StradaOS) Android no la mueve. */
     static String move(Context c, String pkg, Rect r, int form) {
+        if (Build.VERSION.SDK_INT < 28) return "no compatible";
         return known(c, pkg) ? place(c, pkg, r, form) : open(c, pkg, r, form);
     }
 
@@ -143,6 +146,7 @@ final class MapWin {
      * start: pidiendo la app otra vez, que es la forma que queda si no se sabe su número (en Android 12 y 14 no la cambia).
      */
     static String full(Activity a, String pkg, boolean start) {
+        if (Build.VERSION.SDK_INT < 28) return "no compatible";
         try {
             android.graphics.Point z = new android.graphics.Point();
             a.getWindowManager().getDefaultDisplay().getRealSize(z);
@@ -165,6 +169,7 @@ final class MapWin {
      * abajo a la derecha. Mover la ventana con su número sí funciona en Samsung. Android deja a la vista una puntica (48 x 32 dp).
      */
     static String corner(Activity a, String pkg, int form) {
+        if (Build.VERSION.SDK_INT < 28) return "no compatible";
         if (!known(a, pkg)) return "sin número";
         android.graphics.Point z = new android.graphics.Point();
         a.getWindowManager().getDefaultDisplay().getRealSize(z);
@@ -172,6 +177,7 @@ final class MapWin {
     }
 
     private static String place(Context c, String pkg, Rect r, int form) {
+        if (Build.VERSION.SDK_INT < 28) return "no compatible";
         try {
             each(c, pkg, options(form, r));
             return null;
@@ -192,6 +198,7 @@ final class MapWin {
     }
 
     static Bundle options(int form, Rect r) {
+        if (Build.VERSION.SDK_INT < 28) return new Bundle();
         ActivityOptions o = ActivityOptions.makeBasic();
         o.setLaunchBounds(r);
         Bundle b = o.toBundle();
@@ -203,6 +210,7 @@ final class MapWin {
 
     /** Abre la app en ese hueco de la pantalla, o la acomoda ahí si ya estaba abierta. Devuelve null o el error. */
     static String open(Context c, String pkg, Rect r, int form) {
+        if (Build.VERSION.SDK_INT < 28) return "no compatible";
         try {
             PackageManager pm = c.getPackageManager();
             Intent i = pm.getLaunchIntentForPackage(pkg);
