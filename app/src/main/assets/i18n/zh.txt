@@ -2439,7 +2439,6 @@ Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	常规�
 Acercar	放大
 Alejar	缩小
 Centrar	居中
-Anterior	上一首
 Mostrar el panel	显示面板
 Ocultar el panel	隐藏面板
 Pasar el panel al otro lado	把面板移到另一侧

@@ -2445,7 +2445,6 @@ Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Normalfa
 Acercar	Vergrößern
 Alejar	Verkleinern
 Centrar	Zentrieren
-Anterior	Zurück
 Mostrar el panel	Panel einblenden
 Ocultar el panel	Panel ausblenden
 Pasar el panel al otro lado	Panel auf die andere Seite verschieben

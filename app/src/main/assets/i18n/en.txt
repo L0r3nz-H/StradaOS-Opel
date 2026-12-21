@@ -2449,7 +2449,6 @@ Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	The usua
 Acercar	Zoom in
 Alejar	Zoom out
 Centrar	Center
-Anterior	Previous
 Mostrar el panel	Show the panel
 Ocultar el panel	Hide the panel
 Pasar el panel al otro lado	Move the panel to the other side

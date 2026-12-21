@@ -890,3 +890,10 @@ checks are pending before main integration/publication. API17, actual NWD/vehicl
 projection/OBD hardware, exhaustive new theme gestures/old-device rendering,
 external free-form app focus/firmware, real map rerouting/offline file failures,
 app-drawer stress and separate screenshot/ELM/Play regressions remain test limits.
+
+### 2.55.1 translation merge correction
+
+The hosted translation check found an identical duplicate `Anterior` key in
+German, English and Chinese after the sync. The duplicate entries are removed
+while retaining the existing translations. Translation validation remains enabled;
+build/lint/signing and both complete emulator matrices still gate integration.
