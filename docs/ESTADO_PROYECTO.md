@@ -1,6 +1,6 @@
 # Estado del proyecto StradaOS
 
-Última actualización: 2026-12-25 (**2.57.0 «Halo» PUBLICADA**) · Versión publicada: **2.57.0** (versionCode 97) en GitHub (Release v2.57.0, ef68758 + update.json c9ba972), **.aab 97 SUBIDO y EN REVISIÓN de Google para PRODUCCIÓN (Andrés lo envió el 25 dic., 20:53; sale sola al aprobarse)** · Anterior: **2.56.0** (versionCode 96) en GitHub (Release v2.56.0, 4c72de3 + update.json ee1afa8), **.aab 96 SUBIDO (prueba interna, cerrada y PRODUCCIÓN)** · StradaOS Link 1.1.0 (GitHub) / **1.2.0 (código 8) en la prueba cerrada de Play**
+Última actualización: 2026-12-25 (**2.57.0 «Halo» PUBLICADA**) · Versión publicada: **2.57.0** (versionCode 97) en GitHub (Release v2.57.0, ef68758 + update.json c9ba972), **.aab 97 SUBIDO y EN REVISIÓN de Google para PRODUCCIÓN (Andrés lo envió el 25 dic., 20:53; sale sola al aprobarse)** · Anterior: **2.56.0** (versionCode 96) en GitHub (Release v2.56.0, 4c72de3 + update.json ee1afa8), **.aab 96 SUBIDO (prueba interna, cerrada y PRODUCCIÓN)** · StradaOS Link **1.2.0 (código 8) en GitHub y en Google Play (producción)**
 
 ## Publicado
 - Release v2.8.0 en GitHub, firmado con la llave de publicación (secretos de GitHub). La firma coincide con las versiones instaladas a mano, así que se instala encima sin perder la configuración.
@@ -60,8 +60,8 @@
   1. Andrés confirma que la ficha abre en incógnito: https://play.google.com/store/apps/details?id=com.stradaos.link
   2. ~~Imágenes nuevas de la ficha de Link a revisión~~ **ENVIADAS el 25 dic., 22:01** (capturas y gráfico, es y en). Copia en `docs/play/link/`. Falta que Google las apruebe.
   3. ~~Botón de Google Play de StradaOS Link~~ **HECHO (25 dic., noche):** portada, Descargar y guía de Link (6 idiomas), los dos README y `link/README.md`; el APK queda de segunda opción.
-  4. Claude revisa `link/StradaOS-Link.apk` y su README: en GitHub sigue la 1.1.0 y en Play va la 1.2.0 (código 8). Las dos tiendas deben quedar en la misma versión.
-  5. Claude prepara el anuncio de Link (imágenes y textos por red) y el correo a los testers; en el del lanzamiento se les pidió quedarse en la prueba de Link hasta avisarles.
+  4. ~~Igualar StradaOS Link en GitHub~~ **HECHO (26 dic., 02:13):** `link/StradaOS-Link.apk` = 1.2.0 (código 8, compilada de fc7a8ce del privado, firma 1B:8B…5D:99; commit bf0b7b1) y también en el Release v2.57.0, de donde bajan la página y los README (workflow manual nuevo `link.yml`, corrida 51913949356 verde; el enlace público se bajó y es idéntico). La 1.1.0 llevaba 605 descargas en ese Release; el contador empezó de cero. Para volver atrás: APK 1.1.0 en 038e144 y lanzar `link.yml`.
+  5. Anuncio de Link: va dentro del anuncio de fin de año (`docs/promo/2.57/`, imagen 3). **Correo a los testers ENTREGADO en el chat (26 dic.); falta que Andrés lo mande al grupo.**
   6. En StradaOS no hay que tocar código: `Updates.LINK_PLAY_URL` ya apunta a la ficha.
   - Si Google la rechaza: ver primero el correo; no reenviar sin revisar el motivo.
 - **REDISEÑO DE STRADAOS.ORG → PUBLICADO (21 dic., 23:00; unión 3103a18, `pages.yml` en verde), aprobado por Andrés tras 3 rondas de vista previa.** Qué trae: 10 temas dibujados en vivo (`site/vivo.js`, `vivo-textos.js`, `vivo.css`; ciudad, canciones, artistas y carátulas inventados), modo claro (`web.css`/`web.js`), galería de fotos que pasa de lado al bajar, tarjetas Ko-fi y GitHub (`site/datos.json`, lo escribe `paginas.py`; `pages.yml` corre también a diario, 10:23 UTC, para refrescarlo), botón para volver arriba, portada nueva (`portada.css`/`portada.js`) y páginas de contenido rediseñadas (`paginas.py`: `arma()`, `ilustra()`, `galeria()`, `apoyo()`; `doc.css`). Las direcciones y los textos de las guías no cambiaron.
