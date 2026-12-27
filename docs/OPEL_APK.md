@@ -924,3 +924,47 @@ Cristal.Glass and the plain fallback now share ClickFrameLayout as their explici
 base/type, exposing the existing native performClick path to both Android and
 static analysis. Tap/drag/hold behavior stays the same; strict lint and all hosted
 release gates must pass on the corrected commit.
+
+## Completed 2.55.1 and pending 2.58.0 sync — 2026-12-27
+
+[Opel 2.55.1 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.55.1-preview.1)
+was published from `89b29d4c81c17429452be5e05fec89f077c31a2b` by successful hosted
+workflow `50878156235`. Build/unit/lint/signature/certificate/metadata checks and
+both complete eight-API emulator matrices passed. Actual Opel lint XML had zero
+findings. The immutable tag and published APK/checksum digests match the signed
+final-run artifacts. APK SHA256:
+`dd63f7737c46abb96e40b287b10933fb0442695e53abbf213f45c32917d475c4`.
+Existing stable Latest remains Opel 2.47.0. No old publication is restarted.
+
+The candidate merges only published stable `v2.58.0`, release ID 499264280,
+resolved commit `067f12ccf5969c9ea7e4f76d4a0daad1c04bec6a`, onto that Opel main
+baseline. Version `2.58.0-opel`, code 98, includes released 2.56–2.58 changes:
+custom shortcuts and Android 8+ pinned shortcuts, the paid Halo multitasking
+theme, Japanese translation (14th language), Microntek/nFore/Goodocom/NWD USB
+and FYT TS18 factory Bluetooth/audio-source support, hotter-weather OBD intake
+alerts, Cristal navigation-button toggle, offline weather retry backoff and
+"Not Provided" title filtering.
+
+Merge resolutions retain Opel compact layout/settings/migrations, fixed palette,
+Astra fallback, projection selection, package/name and official-update isolation.
+Offline weather backoff keeps separate Opel current-temperature freshness.
+Map/video settings keep Opel visibility rules while adopting upstream video
+permission and Halo video-card checks. Receiver registration retains explicit
+API 33+ exported flags for both NowPlaying and FactoryBt alongside legacy
+Android compatibility; Halo window bounds keep an API 28 guard, Halo custom
+views keep runtime-constructor annotations, cached draw shaders/thumbnails,
+API 17 mipmap guard and native click paths, and Accesos removes an obsolete
+API 16 guard.
+
+The API30 transition gate adds actual Halo Face views → Opel → restart → Halo,
+including preserved independent theme/projection settings. All prior themes,
+gallery/control/OBD/video checks, both complete emulator matrices and strict
+lint/unit/signing/certificate/metadata gates remain. Pages stays removed;
+inherited stable/debug/license/Play/key-export/registration/Cloudflare/cleanup
+and the new Link release-update workflow are restricted to the original
+repository. Official `update.json` is unchanged. No Android tooling/builds or
+key exports occur on the VPS. Candidate hosted checks are pending before main
+integration and publication. API17, physical vehicle/head-unit/OBD/projection
+hardware, manufacturer Bluetooth/FYT audio restoration, pinned third-party
+shortcuts, Halo/Cristal external window focus/firmware, exhaustive UI/theme
+gestures and separate screenshot/ELM/Play regressions remain test limits.

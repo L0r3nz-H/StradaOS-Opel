@@ -37,7 +37,7 @@ assert prefs.get('opel_projection')=='aa', 'Opel projection setting lost'
 assert prefs.get('opel_theme')=='light', 'Opel theme setting lost'
 PY
 }
-for theme in aurora cobalto carbono cards cockpit mirage arco cristal; do
+for theme in aurora cobalto carbono cards cockpit mirage arco cristal halo; do
   go idioma:en
   go pref:home_layout=standard
   go pref:design=stradaos
@@ -67,6 +67,9 @@ for theme in aurora cobalto carbono cards cockpit mirage arco cristal; do
   fi
   if [ "$theme" = cristal ]; then
     grep -Fq 'class="com.stradaos.launcher.Cristal$Stage"' "$OUT/theme-$theme-standard.xml"
+  fi
+  if [ "$theme" = halo ]; then
+    grep -Fq 'class="com.stradaos.launcher.Halo$Face"' "$OUT/theme-$theme-standard.xml"
   fi
   go pref:home_layout=compact_7
   go pref:design=opel_navi_900_modern
@@ -111,6 +114,9 @@ for theme in aurora cobalto carbono cards cockpit mirage arco cristal; do
   fi
   if [ "$theme" = cristal ]; then
     grep -Fq 'class="com.stradaos.launcher.Cristal$Stage"' "$OUT/theme-$theme-standard-restored.xml"
+  fi
+  if [ "$theme" = halo ]; then
+    grep -Fq 'class="com.stradaos.launcher.Halo$Face"' "$OUT/theme-$theme-standard-restored.xml"
   fi
   if grep -q 'OPEL · STRADAOS' "$OUT/theme-$theme-standard-restored.xml"; then
     echo '::error::Opel layout persisted after returning to standard'; exit 1
@@ -234,4 +240,4 @@ adb logcat -b crash -d > "$OUT/opel-theme-crashes.txt"
 if grep -q "$PKG" "$OUT/opel-theme-crashes.txt"; then
   echo '::error::Opel/standard theme transition crashed'; exit 1
 fi
-printf 'Aurora/Cobalto/Carbono/Cards/Cockpit/Mirage/Arco/Cristal: Opel layout, projection, theme settings, restart preservation, brightness isolation and FYT light/delay checks passed.\n' > "$OUT/opel-theme-result.txt"
+printf 'Aurora/Cobalto/Carbono/Cards/Cockpit/Mirage/Arco/Cristal/Halo: Opel layout, projection, theme settings, restart preservation, brightness isolation and FYT light/delay checks passed.\n' > "$OUT/opel-theme-result.txt"
