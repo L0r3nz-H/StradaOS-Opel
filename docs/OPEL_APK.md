@@ -968,3 +968,14 @@ integration and publication. API17, physical vehicle/head-unit/OBD/projection
 hardware, manufacturer Bluetooth/FYT audio restoration, pinned third-party
 shortcuts, Halo/Cristal external window focus/firmware, exhaustive UI/theme
 gestures and separate screenshot/ELM/Play regressions remain test limits.
+
+### 2.58.0 strict lint corrections
+
+Hosted strict lint on `6c688c1c` reported four findings in newly merged upstream
+code: two raw URI-grant flag literals (`0x40`/`0x80`) and one external-package
+`getIdentifier` lookup in `Accesos`, plus `Halo.Wheel#onTouchEvent` not invoking
+`performClick()` on direct scrollbar jumps. `Accesos` now clears the named API
+19/21 URI-grant constants behind explicit SDK guards and carries the same scoped
+external-package resource annotation as `IconPack`/`NotifArt`, and `Halo.Wheel`
+routes scrollbar jump taps through `performClick()` without double-advancing.
+All strict lint, build, signing and full emulator gates remain unchanged.

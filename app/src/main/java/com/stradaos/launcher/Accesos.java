@@ -347,6 +347,8 @@ final class Accesos {
         return a;
     }
 
+    // Resource names belong to another package and cannot be compiled into our R class.
+    @android.annotation.SuppressLint("DiscouragedApi")
     static Bitmap iconFromResult(Context c, Intent data) {
         try {
             Object b = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON);
@@ -420,8 +422,10 @@ final class Accesos {
         Intent i = Intent.parseUri(a.uri, Intent.URI_INTENT_SCHEME);
         i.setSelector(null);
         i.setClipData(null);
-        i.setFlags(i.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            | 0x40 /* PERSISTABLE */ | 0x80 /* PREFIX */));
+        int flags = i.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        if (Build.VERSION.SDK_INT >= 19) flags &= ~Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;
+        if (Build.VERSION.SDK_INT >= 21) flags &= ~Intent.FLAG_GRANT_PREFIX_URI_PERMISSION;
+        i.setFlags(flags);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PackageManager pm = c.getPackageManager();
         ResolveInfo r = pm.resolveActivity(i, 0);

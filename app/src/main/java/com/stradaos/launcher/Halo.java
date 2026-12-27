@@ -547,6 +547,7 @@ final class Halo {
         // ── deslizar ──
         private static final int BAR = 1, NUM = 2;
         private int down, drag;   // dónde empezó el toque y qué se está arrastrando
+        private boolean barJump;
         private float y0, at0;
 
         private float barAt(float y) { return Math.max(0, Math.min(1, (y / (q * s) - 67) / 138f)) * (l.size() - 1); }
@@ -577,7 +578,12 @@ final class Halo {
                 case android.view.MotionEvent.ACTION_UP:
                     if (drag == 0 && down == BAR) {
                         int k = Math.round(barAt(y)), n = l.size();
-                        if (k != ((idx % n) + n) % n) { quit(e); idx = k; last = 0; down = 0; invalidate(); return true; }
+                        if (k != ((idx % n) + n) % n) {
+                            quit(e); idx = k; last = 0; down = 0; invalidate();
+                            barJump = true;
+                            performClick();
+                            return true;
+                        }
                     }
                     // sigue
                 case android.view.MotionEvent.ACTION_CANCEL:
@@ -589,7 +595,10 @@ final class Halo {
             return super.onTouchEvent(e);
         }
 
-        @Override public boolean performClick() { return super.performClick(); }
+        @Override public boolean performClick() {
+            if (barJump) { barJump = false; return true; }
+            return super.performClick();
+        }
 
         @Override public boolean performLongClick() { down = 0; return super.performLongClick(); }   // al soltar no pasa a otro
 
