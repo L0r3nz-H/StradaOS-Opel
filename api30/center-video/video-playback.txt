@@ -1,0 +1,11 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-31 19:23:21.377  8507  8507 I StradaVideo: Open sample.mp4 · 312 KB
+12-31 19:23:21.391  8507  9365 I StradaVideo: sample.mp4 · 480×270 · H.264 Baseline 3.0 · 24 fps · audio mp4a-latm · OK
+12-31 19:23:21.581  8507  8507 I StradaVideo: Ready 480×270 · 0:12 · 206 ms
+12-31 19:23:21.717  8507  8507 I StradaVideo: First frame · 341 ms
+12-31 19:23:24.318  8507  9396 I StradaVideo: Thumbnail taken from the video · sample.mp4
+12-31 19:23:34.245  8507  8507 I StradaVideo: Open sample.mp4 · 312 KB
+12-31 19:23:34.283  8507  8507 I StradaVideo: Ready 480×270 · 0:12 · 39 ms
+12-31 19:23:34.653  8507  8507 I StradaVideo: First frame · 409 ms
