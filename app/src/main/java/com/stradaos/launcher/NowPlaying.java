@@ -503,6 +503,9 @@ public class NowPlaying {
     static long avrcpAt;
     static int avrcpCount;
 
+    /** Solo StradaOS Prueba: el mismo aviso del Bluetooth, sin pasar por el sistema. */
+    void simAvrcp(Intent i) { handleAvrcp(i.getExtras()); }
+
     /** Aviso TRACK_EVENT del Bluetooth del sistema: canción (MediaMetadata) y/o estado (PlaybackState). */
     private boolean handleAvrcp(Bundle x) {
         if (android.os.Build.VERSION.SDK_INT < 21) return false;

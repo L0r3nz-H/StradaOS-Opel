@@ -979,3 +979,46 @@ code: two raw URI-grant flag literals (`0x40`/`0x80`) and one external-package
 external-package resource annotation as `IconPack`/`NotifArt`, and `Halo.Wheel`
 routes scrollbar jump taps through `performClick()` without double-advancing.
 All strict lint, build, signing and full emulator gates remain unchanged.
+
+## Completed 2.58.0 and pending 2.61.0 sync — 2026-12-31
+
+[Opel 2.58.0 Preview](https://github.com/L0r3nz-H/StradaOS-Opel/releases/tag/opel-2.58.0-preview.1)
+was published from `a4a6deff62f7e9f3ce154cef832a16302a5ed195` by successful hosted
+workflow `52186827333`. Build/unit/lint/signature/certificate/metadata checks and
+both complete eight-API emulator matrices passed (including Halo → Opel → restart
+→ Halo). Actual Opel lint XML had zero findings. The immutable tag and published
+APK/checksum digests match the signed final-run artifacts. APK SHA256:
+`4466c4434e5677f06cad8c779c7a03c4274a4dfe3f24cbaa003af4ea027d943a`.
+Existing stable Latest remains Opel 2.47.0. No old publication is restarted.
+
+The candidate merges only published stable `v2.61.0`, release ID 503532182,
+resolved commit `f934c2f1123672c6b2d9ea6fee891251803c1d69`, onto that Opel main
+baseline. Version `2.61.0-opel`, code 101, includes released 2.59–2.61 changes:
+offline 20-minute free paid-theme trials (no ad service or trial key needed),
+custom read-only OBD-II PIDs with Torque Pro CSV import and alerts, selectable
+player source app (API 21+), backup license merging and mismatched-ID reporting,
+optional circle-filling dock icons in Classic theme, Halo GPS fallback and data
+toggle, Arabic OBD bar visibility, async app-label loading, safer GPS teardown
+and Topway blank-track filtering.
+
+Merge resolutions retain Opel compact layout/settings/migrations, fixed palette,
+Astra fallback, projection selection, package/name and official-update isolation.
+Backup exclusions preserve `opel_theme_last_dark` alongside upstream per-device
+keys. Setup combines the one-time phone tip with the Opel projection selector.
+Dock icon and circle-fill controls stay hidden when fixed Opel shortcuts are
+active. GPS startup/teardown adopts upstream's delayed satellite registration and
+callback-first stop while retaining the `SecurityException` handler. Newly added
+`SharedPreferences` edits in `Main`, `Trial` and `AppCache` use `apply()` to keep
+strict lint clean without blocking the UI thread.
+
+All existing release gates remain: strict lint XML comparison, unit tests,
+original debug UI tests (including all nine standard/premium themes + Opel
+transitions/OBD/video/gallery/controls) and signed Opel installation/three cold
+starts across APIs 16, 19, 21, 23, 24, 28, 30 and 34. Pages stays removed;
+inherited stable/debug/license/Play/key-export/registration/Cloudflare/cleanup/
+Link workflows remain original-repo-only. Official `update.json` is unchanged.
+No Android tooling/builds or key exports occur on the VPS. Candidate hosted
+checks are pending before main integration and publication. API17, physical
+vehicle/head-unit/OBD/projection hardware, custom PIDs/Torque CSVs on real ECUs,
+manufacturer Bluetooth/FYT audio restoration, pinned shortcuts, external window
+focus/firmware and separate screenshot/ELM/Play regressions remain test limits.
